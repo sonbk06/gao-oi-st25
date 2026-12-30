@@ -188,7 +188,7 @@
       display: flex; align-items: center; justify-content: center;
     }
 
-    /* ===== THẺ KHUYẾN MÃI TỰ ĐỘNG CỘNG DỒN ===== */
+    /* ===== THẺ KHUYẾN MÃI TỰ ĐỘNG ÁP DỤNG ĐỒNG THỜI ===== */
     .voucher-head {
       display: flex; justify-content: space-between; align-items: center;
       margin: 14px 0 8px; font-size: 12.5px; font-weight: 800; color: var(--green);
@@ -203,10 +203,6 @@
     }
     .voucher-row {
       display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%;
-    }
-    .voucher-card.eligible {
-      background: #ffffff; border-color: #86c9a5;
-      box-shadow: 0 2px 6px rgba(40, 99, 70, 0.08);
     }
     .voucher-card.applied {
       background: linear-gradient(135deg, #eef9f2 0%, #fef9e3 100%);
@@ -381,7 +377,7 @@
     <div style="font-size:14px;color:var(--muted);font-weight:600">Đang tải bảng giá gạo ST25 & ưu đãi khai trương...</div>
   </div>
 
-  <!-- TAB 1: KHÁCH CHỌN GẠO & TỰ ĐỘNG ÁP KHUYẾN MÃI -->
+  <!-- TAB 1: KHÁCH CHỌN GẠO & TỰ ĐỘNG ÁP KHUYẾN MÃI ĐỒNG THỜI -->
   <div id="tabShop" class="hidden">
     <form id="orderForm" onsubmit="submitPublicOrder(event)">
       <div class="card">
@@ -403,9 +399,9 @@
         </div>
         <div id="cartContainer"></div>
 
-        <!-- KHU VỰC KHUYẾN MÃI TỰ ĐỘNG CỘNG DỒN (CHỈ HIỆN CÁC KM ĐANG ACTIVE) -->
+        <!-- KHU VỰC KHUYẾN MÃI TỰ ĐỘNG ÁP DỤNG ĐỒNG THỜI -->
         <div class="voucher-head">
-          <span>🎁 Ưu đãi tự động áp dụng khi đủ ĐK</span>
+          <span>🎁 Ưu đãi tự động áp dụng đồng thời</span>
           <span id="voucherEligibleCount" style="font-size:11px;color:var(--brown-ink)"></span>
         </div>
         <div id="voucherList" class="voucher-list"></div>
@@ -490,7 +486,7 @@
     </div>
 
     <div style="text-align:center;padding:6px 0 10px">
-      <a href="admin.html" style="font-size:12px;color:#8c8266;text-decoration:none">🔒 Quản trị cửa hàng (Dành cho chủ shop)</a>
+      <a href="admin.html" style="font-size:12px;color:#8c8266;text-decoration:none">🔒 Quản trị cửa hàng (Dành cho chủ shop) • v2.9.1</a>
     </div>
   </div>
 </div>
@@ -831,7 +827,7 @@
       FIRST_ORDER_STATE = { phone: norm, status: "idle", isFirstOrder: false, orderCount: 0 };
       hint.textContent = norm.length > 0 ? "Nhập đủ 10 số để kiểm tra ưu đãi tặng 2kg lần đầu..." : "";
       hint.style.color = "#646051";
-      updatePromosAndSummary(true);
+      updatePromosAndSummary();
       return;
     }
 
@@ -853,7 +849,7 @@
     const hint = document.getElementById("sdtCheckHint");
     hint.textContent = "⏳ Đang kiểm tra SĐT " + norm + "...";
     hint.style.color = "#b45309";
-    updatePromosAndSummary(true);
+    updatePromosAndSummary();
 
     try {
       let res;
@@ -882,10 +878,10 @@
 
       const m = getCartMetrics();
       if (res.isFirstOrder) {
-        hint.textContent = "🎉 SĐT " + norm + " đặt lần đầu — Tự động áp dụng tặng 2kg gạo cùng loại!";
+        hint.textContent = "🎉 SĐT " + norm + " đặt lần đầu — Đang áp dụng tặng 2kg gạo cùng loại!";
         hint.style.color = "#15803d";
         if (notifyUser) {
-          showToast(m.totalBags > 0 ? ("🎉 Đã tự động áp dụng: " + resolveSameTypeGift("Tặng 2kg gạo cùng loại")) : ("✓ SĐT " + norm + " đủ ĐK tặng 2kg lần đầu — chọn gạo để tự áp dụng!"));
+          showToast(m.totalBags > 0 ? ("🎉 Đang áp dụng: " + resolveSameTypeGift("Tặng 2kg gạo cùng loại")) : ("✓ SĐT " + norm + " đủ ĐK tặng 2kg lần đầu — chọn gạo để tự áp dụng!"));
         }
       } else {
         hint.textContent = "SĐT " + norm + " đã có " + FIRST_ORDER_STATE.orderCount + " đơn trước đó (không áp dụng tặng 2kg lần đầu).";
@@ -894,12 +890,12 @@
           showToast("SĐT " + norm + " đã từng đặt hàng (không áp dụng quà đơn đầu)");
         }
       }
-      updatePromosAndSummary(true);
+      updatePromosAndSummary();
     } catch (err) {
       FIRST_ORDER_STATE = { phone: norm, status: "error", isFirstOrder: false, orderCount: 0 };
       hint.textContent = "Không kiểm tra được SĐT lúc này. Vui lòng thử lại.";
       hint.style.color = "#b91c1c";
-      updatePromosAndSummary(true);
+      updatePromosAndSummary();
     }
   }
 
@@ -1046,74 +1042,49 @@
       const rem = metrics.totalKg % params.stepKg;
       const nextNeed = rem > 0 ? (params.stepKg - rem) : 0;
       const extraHint = nextNeed > 0 ? (" • Mua thêm " + nextNeed + "kg tặng thêm " + params.giftPerStep + "kg") : "";
-      return { ok: true, reason: "✓ " + giftTxt + extraHint, cls: "ok", btnText: "✓ Đã tự áp dụng" };
+      return { ok: true, reason: "✓ " + giftTxt + extraHint, cls: "ok", btnText: "✓ Đang áp dụng" };
     }
 
     if (isFirstOrderPromo(k)) {
       const resolvedGift = resolveSameTypeGift(k.quaTang || "Tặng 2kg gạo cùng loại");
-      return { ok: true, reason: "✓ SĐT " + FIRST_ORDER_STATE.phone + " đặt lần đầu — " + resolvedGift, cls: "ok", btnText: "✓ Đã tự áp dụng" };
+      return { ok: true, reason: "✓ SĐT " + FIRST_ORDER_STATE.phone + " đặt lần đầu — " + resolvedGift, cls: "ok", btnText: "✓ Đang áp dụng" };
     }
-    return { ok: true, reason: "✓ Đủ điều kiện — đã tự động áp dụng!", cls: "ok", btnText: "✓ Đã tự áp dụng" };
+    return { ok: true, reason: "✓ Đủ điều kiện — hệ thống đang tự áp dụng!", cls: "ok", btnText: "✓ Đang áp dụng" };
   }
 
   /**
-   * Tự động cộng dồn toàn bộ khuyến mãi Active thỏa điều kiện:
-   * - Freeship: tự động trừ phí ship về 0đ
-   * - Quà tặng: tự động cộng dồn (Tặng 2kg cùng loại đơn đầu + Cứ 30kg tặng 1kg giá trị lớn nhất...)
-   * - Giảm tiền: tự động áp mức giảm tiền cao nhất đủ ĐK
+   * Tự động áp dụng ĐỒNG THỜI tất cả chương trình khuyến mãi Active thỏa điều kiện
+   * (không giới hạn chỉ chọn 1): cộng dồn Freeship + toàn bộ Quà tặng + toàn bộ Giảm tiền.
    */
   function computeAutoPromos(metrics) {
     const activePromos = APP.promos.filter(k => k.maKM !== "KM-NONE");
-    const eligible = activePromos.filter(k => checkPromoEligibility(k, metrics).ok);
-
     const appliedCodes = [];
     const giftParts = [];
     let hasFreeship = false;
-    let bestMoneyPromo = null;
+    let giamGia = 0;
 
-    eligible.forEach(k => {
+    activePromos.forEach(k => {
+      if (!checkPromoEligibility(k, metrics).ok) return;
+
+      if (appliedCodes.indexOf(k.maKM) === -1) appliedCodes.push(k.maKM);
+
       const isFs = isFreeshipPromo(k);
       const isStepMax = isStepMaxValueGiftPromo(k);
       const moneyVal = Math.max(0, Number(k.giaTriGiam) || 0);
-      const hasGift = (k.quaTang && k.quaTang !== "Không") || isStepMax;
-
-      if (moneyVal > 0 && !isFs && !hasGift) {
-        if (!bestMoneyPromo || moneyVal > (Number(bestMoneyPromo.giaTriGiam) || 0)) {
-          bestMoneyPromo = k;
-        }
-        return;
-      }
+      if (moneyVal > 0) giamGia += moneyVal;
 
       if (isFs) {
-        if (!hasFreeship) {
-          hasFreeship = true;
-          if (appliedCodes.indexOf(k.maKM) === -1) appliedCodes.push(k.maKM);
-          const fsLbl = (k.quaTang && k.quaTang !== "Không") ? k.quaTang : "Freeship";
-          if (giftParts.indexOf(fsLbl) === -1) giftParts.push(fsLbl);
-        }
-        if (moneyVal > 0 && (!bestMoneyPromo || moneyVal > (Number(bestMoneyPromo.giaTriGiam) || 0))) {
-          bestMoneyPromo = k;
-        }
-        return;
-      }
-
-      if (hasGift) {
-        if (appliedCodes.indexOf(k.maKM) === -1) appliedCodes.push(k.maKM);
-        const resolved = isStepMax
-          ? resolveStepMaxValueGift(k, metrics.totalKg)
-          : resolveSameTypeGift(k.quaTang);
+        hasFreeship = true;
+        const fsLbl = (k.quaTang && k.quaTang !== "Không") ? k.quaTang : "Freeship";
+        if (giftParts.indexOf(fsLbl) === -1) giftParts.push(fsLbl);
+      } else if (isStepMax) {
+        const resolved = resolveStepMaxValueGift(k, metrics.totalKg);
         if (resolved && giftParts.indexOf(resolved) === -1) giftParts.push(resolved);
-        if (moneyVal > 0 && (!bestMoneyPromo || moneyVal > (Number(bestMoneyPromo.giaTriGiam) || 0))) {
-          bestMoneyPromo = k;
-        }
+      } else if (k.quaTang && k.quaTang !== "Không") {
+        const resolved = resolveSameTypeGift(k.quaTang);
+        if (resolved && giftParts.indexOf(resolved) === -1) giftParts.push(resolved);
       }
     });
-
-    let giamGia = 0;
-    if (bestMoneyPromo) {
-      giamGia = Math.max(0, Number(bestMoneyPromo.giaTriGiam) || 0);
-      if (appliedCodes.indexOf(bestMoneyPromo.maKM) === -1) appliedCodes.push(bestMoneyPromo.maKM);
-    }
 
     return {
       appliedCodes: appliedCodes,
@@ -1152,10 +1123,10 @@
       }).join("");
     }
 
-    updatePromosAndSummary(false);
+    updatePromosAndSummary();
   }
 
-  function updatePromosAndSummary(silent) {
+  function updatePromosAndSummary() {
     const m = getCartMetrics();
     APPLIED_PROMO_RES = computeAutoPromos(m);
     renderVouchers(m, APPLIED_PROMO_RES);
@@ -1181,7 +1152,7 @@
       const chk = checkPromoEligibility(k, metrics);
       const isApplied = appliedSet.indexOf(k.maKM) !== -1;
       if (isApplied) appliedCount++;
-      const cardCls = isApplied ? "applied" : (chk.ok ? "eligible" : "locked");
+      const cardCls = isApplied ? "applied" : "locked";
 
       const phoneBarHtml = chk.showPhoneInput
         ? '<div class="first-check-bar">' +
@@ -1191,8 +1162,8 @@
         : '';
 
       const badgeHtml = isApplied
-        ? '<span class="v-btn applied">✓ Đã tự áp dụng</span>'
-        : '<span class="v-btn locked">' + esc(chk.ok ? "Có ưu đãi tốt hơn" : (chk.btnText || "Chưa đủ ĐK")) + '</span>';
+        ? '<span class="v-btn applied">✓ Đang áp dụng</span>'
+        : '<span class="v-btn locked">' + esc(chk.btnText || "Chưa đủ ĐK") + '</span>';
 
       return '<div class="voucher-card ' + cardCls + '">' +
         '<div class="voucher-row">' +
@@ -1237,7 +1208,7 @@
 
     const giftBox = document.getElementById("lblGiftBox");
     if (m.tamTinh > 0 && res.quaTangText && res.quaTangText !== "Không") {
-      giftBox.textContent = "🎁 Ưu đãi tự động áp dụng: " + res.quaTangText;
+      giftBox.textContent = "🎁 Ưu đãi đang áp dụng: " + res.quaTangText;
       giftBox.classList.remove("hidden");
     } else {
       giftBox.classList.add("hidden");
