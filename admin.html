@@ -518,11 +518,12 @@
         <div class="grid-2">
           <div>
             <label>Phí vận chuyển (VNĐ)</label>
-            <input type="number" id="phiVanChuyen" inputmode="numeric" value="12000" min="0" step="1" oninput="recalc()">
+            <input type="number" id="phiVanChuyen" inputmode="numeric" value="20000" min="0" step="1" oninput="recalc()">
             <div class="quick-chips">
               <button type="button" class="q-chip" onclick="setShipQuick(0)">0đ (Free)</button>
-              <button type="button" class="q-chip" onclick="setShipQuick(12000)">12k</button>
               <button type="button" class="q-chip" onclick="setShipQuick(20000)">20k</button>
+              <button type="button" class="q-chip" onclick="setShipQuick(25000)">25k</button>
+              <button type="button" class="q-chip" onclick="setShipQuick(30000)">30k</button>
             </div>
           </div>
           <div>
@@ -548,7 +549,7 @@
 
         <div class="summary-box">
           <div class="sum-line"><span>Tạm tính:</span><strong id="lblTamTinh">0 ₫</strong></div>
-          <div class="sum-line"><span>Phí vận chuyển:</span><strong id="lblPhiShip">+12.000 ₫</strong></div>
+          <div class="sum-line"><span>Phí vận chuyển:</span><strong id="lblPhiShip">+20.000 ₫</strong></div>
           <div class="sum-line"><span>Giảm giá theo CT:</span><strong id="lblGiamGia">-0 ₫</strong></div>
           <div class="sum-line"><span>KM đặc biệt:</span><strong id="lblKmDacBiet" style="color:#15803d">-0 ₫</strong></div>
           <div class="sum-total"><span>THÀNH TIỀN:</span><span id="lblThanhTien">0 ₫</span></div>
@@ -632,7 +633,7 @@
       </div>
     </div>
 
-    <!-- MỤC MỚI: THỐNG KÊ DOANH THU THEO SĐT -->
+    <!-- THỐNG KÊ DOANH THU THEO SĐT -->
     <div class="card">
       <div class="sec-head">
         <span class="sec-title">📱 Thống kê doanh thu theo SĐT</span>
@@ -748,8 +749,9 @@
         <input type="number" id="edShip" inputmode="numeric" min="0" step="1" oninput="recalcEditModal()">
         <div class="quick-chips">
           <button type="button" class="q-chip" onclick="document.getElementById('edShip').value=0;recalcEditModal()">0đ</button>
-          <button type="button" class="q-chip" onclick="document.getElementById('edShip').value=getDefaultShip();recalcEditModal()">12k</button>
-          <button type="button" class="q-chip" onclick="document.getElementById('edShip').value=20000;recalcEditModal()">20k</button>
+          <button type="button" class="q-chip" onclick="document.getElementById('edShip').value=getDefaultShip();recalcEditModal()">20k</button>
+          <button type="button" class="q-chip" onclick="document.getElementById('edShip').value=25000;recalcEditModal()">25k</button>
+          <button type="button" class="q-chip" onclick="document.getElementById('edShip').value=30000;recalcEditModal()">30k</button>
         </div>
       </div>
       <div>
@@ -840,15 +842,15 @@
     config: {
       Ten_Cua_Hang: "Gạo Ơi! - Đại Lý Gạo ST25",
       Dia_Chi_Cua_Hang: DEFAULT_ADDR,
-      Email_Chu_Shop: "nhanduong08tc117@gmail.com",
+      Email_Chu_Shop: "nhanduong08tc117@gmail.com, sonbk06@gmail.com",
       SDT_Zalo_Chu_Shop: "0899992978",
       Link_ZaloPay_Hoac_VietQR: "TPB-0899992978",
       Chu_Tai_Khoan: "NGUYEN THI YEN PHI",
-      Phi_Ship_Mac_Dinh: 12000,
+      Phi_Ship_Mac_Dinh: 20000,
       pinEnabled: true
     },
     orders: [
-      { maDon: "DH-261229-03", ngayGio: "29/12/2026 09:40", sdt: "0909555666", tenKhach: "Chị Hương", diaChi: "210 Xô Viết Nghệ Tĩnh, Bình Thạnh", loaiGao: "Gạo ST25 Lúa Tôm", soLuong: 1, donViTinh: "Bao 10kg", donGia: 350000, giamGia: 20000, quaTang: "Không", tamTinh: 350000, thanhTien: 342000, hinhThucTT: "Tiền mặt (COD)", trangThaiGiao: "Chờ duyệt", trangThaiTT: "Chưa thanh toán", ghiChu: "[Khách tự đặt]", phiVanChuyen: 12000, kmDacBiet: 0 },
+      { maDon: "DH-261229-03", ngayGio: "29/12/2026 09:40", sdt: "0909555666", tenKhach: "Chị Hương", diaChi: "210 Xô Viết Nghệ Tĩnh, Bình Thạnh", loaiGao: "Gạo ST25 Lúa Tôm", soLuong: 1, donViTinh: "Bao 10kg", donGia: 350000, giamGia: 20000, quaTang: "Không", tamTinh: 350000, thanhTien: 350000, hinhThucTT: "Tiền mặt (COD)", trangThaiGiao: "Chờ duyệt", trangThaiTT: "Chưa thanh toán", ghiChu: "[Khách tự đặt]", phiVanChuyen: 20000, kmDacBiet: 0 },
       { maDon: "DH-261229-02", ngayGio: "29/12/2026 09:15", sdt: "0912345678", tenKhach: "Quán Cơm Tấm Minh", diaChi: "45 Trường Chinh, Tân Phú, TP.HCM", loaiGao: "Gạo ST25 Daklak", soLuong: 2, donViTinh: "Bao 20kg", donGia: 580000, giamGia: 50000, quaTang: "Không", tamTinh: 1160000, thanhTien: 1110000, hinhThucTT: "Chuyển khoản ngân hàng", trangThaiGiao: "Đã duyệt", trangThaiTT: "Chưa thanh toán", ghiChu: "Khách sỉ lấy định kỳ", phiVanChuyen: 0, kmDacBiet: 0 },
       { maDon: "DH-261229-01", ngayGio: "29/12/2026 08:30", sdt: "0901234567", tenKhach: "Chị Lan", diaChi: "123 Cộng Hòa, P.13, Tân Bình, TP.HCM", loaiGao: "Gạo ST25 Lúa Tôm", soLuong: 1, donViTinh: "Bao 10kg", donGia: 350000, giamGia: 20000, quaTang: "Không", tamTinh: 350000, thanhTien: 330000, hinhThucTT: "ZaloPay / VietQR", trangThaiGiao: "Đang giao", trangThaiTT: "Đã thanh toán", ghiChu: "Giao giờ hành chính", phiVanChuyen: 0, kmDacBiet: 0 }
     ],
@@ -883,9 +885,9 @@
   function getShopAddr() { return (APP.config.Dia_Chi_Cua_Hang || DEFAULT_ADDR).trim(); }
   function getDefaultShip() {
     const raw = APP.config.Phi_Ship_Mac_Dinh;
-    if (raw === undefined || raw === null || raw === "") return 12000;
+    if (raw === undefined || raw === null || raw === "") return 20000;
     const n = Number(raw);
-    return isNaN(n) ? 12000 : Math.max(0, Math.round(n));
+    return isNaN(n) ? 20000 : Math.max(0, Math.round(n));
   }
   function isFreeshipPromo(k) {
     if (!k || k.maKM === "KM-NONE") return false;
