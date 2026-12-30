@@ -292,7 +292,6 @@
     .b-unpaid { background: #ffedd5; color: #c2410c; }
     .order-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--gold-border); }
 
-    /* ===== STATS DASHBOARD & DOANH THU THEO SĐT ===== */
     .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
     .stat-card { background: #fff; border-radius: 15px; padding: 14px; border: 1px solid var(--gold-border); }
     .stat-card.highlight { background: linear-gradient(135deg, var(--green-dark), var(--green)); color: #fff; border: 1.5px solid var(--green-dark); }
@@ -324,6 +323,28 @@
     .ps-m-lbl { font-size: 11px; color: var(--muted); font-weight: 600; }
     .ps-m-val { font-size: 14px; font-weight: 900; color: var(--green-dark); margin-top: 2px; }
     .ps-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+
+    .promo-mgmt-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 0; border-bottom: 1px solid #f4ecd5;
+    }
+    .promo-mgmt-row:last-child { border-bottom: none; padding-bottom: 2px; }
+    .pm-info { flex: 1; min-width: 0; }
+    .pm-name { font-size: 13.5px; font-weight: 800; color: var(--text); }
+    .pm-desc { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .pm-toggle-lbl {
+      display: inline-flex; align-items: center; gap: 6px; margin: 0; cursor: pointer;
+      padding: 6px 10px; border-radius: 99px; font-size: 12px; font-weight: 800;
+      border: 1.5px solid #d6d3d1; background: #f5f5f4; color: #57534e;
+      white-space: nowrap; flex-shrink: 0; user-select: none;
+    }
+    .pm-toggle-lbl.is-active {
+      border-color: #16a34a; background: #dcfce7; color: #166534;
+    }
+    .pm-toggle-lbl input[type="checkbox"] {
+      width: 17px; height: 17px; margin: 0; padding: 0; accent-color: #16a34a;
+      -webkit-appearance: checkbox; appearance: checkbox; cursor: pointer;
+    }
 
     .link-box {
       background: #fffdf5; border: 1.5px dashed var(--green); border-radius: 12px;
@@ -481,7 +502,7 @@
 
         <label>Số điện thoại *</label>
         <div class="phone-wrap">
-          <input type="tel" id="sdt" inputmode="numeric" placeholder="VD: 0901234567" autocomplete="off" required oninput="onPhoneInput()">
+          <input type="tel" id="sdt" inputmode="numeric" placeholder="VD: 0987766092" autocomplete="off" required oninput="onPhoneInput()">
           <div id="suggestBox" class="suggest-box hidden"></div>
         </div>
         <div id="khHint" class="hint"></div>
@@ -633,7 +654,6 @@
       </div>
     </div>
 
-    <!-- THỐNG KÊ DOANH THU THEO SĐT -->
     <div class="card">
       <div class="sec-head">
         <span class="sec-title">📱 Thống kê doanh thu theo SĐT</span>
@@ -654,16 +674,27 @@
     </div>
   </div>
 
-  <!-- TAB 4: CỬA HÀNG & LINK GỬI KHÁCH -->
+  <!-- TAB 4: CỬA HÀNG, BẬT/TẮT KHUYẾN MÃI & LINK GỬI KHÁCH -->
   <div id="tabSettings" class="hidden">
     <div class="card" style="background:linear-gradient(180deg,#eef8f2 0%,#ffffff 100%);border-color:#9cd1b4">
       <div class="sec-head"><span class="sec-title">🔗 Link gửi khách tự đặt gạo (Không cần PIN)</span></div>
-      <div style="font-size:12.5px;color:#334155">Gửi đường link này lên Zalo/Facebook để khách tự xem 6 ảnh gạo, chọn khuyến mãi đủ ĐK và đặt đơn về trạng thái <b>Chờ duyệt</b>:</div>
+      <div style="font-size:12.5px;color:#334155">Gửi đường link này lên Zalo/Facebook để khách tự xem 6 ảnh gạo, tự động nhận ưu đãi đủ ĐK và đặt đơn về trạng thái <b>Chờ duyệt</b>:</div>
       <div id="customerLinkText" class="link-box"></div>
       <div style="display:flex;gap:8px">
         <button type="button" class="btn-soft btn-green-soft" style="flex:1;justify-content:center;padding:10px" onclick="copyCustomerLink()">📋 Copy link khách</button>
         <a id="openCustomerLink" class="btn-soft" style="flex:1;justify-content:center;padding:10px" href="index.html" target="_blank">↗ Mở trang khách</a>
       </div>
+    </div>
+
+    <!-- QUẢN LÝ BẬT / TẮT KHUYẾN MÃI (ACTIVE / INACTIVE) -->
+    <div class="card" style="border-color:#e6be4c;background:#fffdf7">
+      <div class="sec-head">
+        <span class="sec-title">🎁 Bật / Tắt Khuyến Mãi (Active / Inactive)</span>
+      </div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:8px">
+        Tích chọn <b>Active</b> để tự động áp dụng trên trang khách đặt; bỏ tích (<b>Inactive</b>) để tạm ẩn ngay lập tức.
+      </div>
+      <div id="promoMgmtList"></div>
     </div>
 
     <div class="card" style="text-align:center;background:linear-gradient(180deg,#fef6d8 0%,#ffffff 45%)">
@@ -817,7 +848,7 @@
   let CART = [];
   let FIRST_LOAD_DONE = false;
 
-  let APP = { products: [], promos: [], customers: {}, config: {}, orders: [], stats: {} };
+  let APP = { products: [], promos: [], allPromos: [], customers: {}, config: {}, orders: [], stats: {} };
 
   const DEMO_DATA = {
     products: [
@@ -829,11 +860,19 @@
       { maGao: "ST25-DL-20KG", tenGao: "Gạo ST25 Daklak",  quyCach: "Bao 20kg", donGia: 580000, soKg: 20, hinhAnh: "img-daklak-20kg.jpg" }
     ],
     promos: [
-      { maKM: "KM-NONE", tenCT: "Không áp dụng", loaiKM: "Không", giaTriGiam: 0, quaTang: "Không", dieuKien: "Mặc định", minKg: 0, minTien: 0 },
-      { maKM: "KM-20K", tenCT: "Giảm 20.000đ đơn từ 10kg", loaiKM: "Giảm tiền", giaTriGiam: 20000, quaTang: "Không", dieuKien: "Đơn từ 10kg trở lên", minKg: 10, minTien: 0 },
-      { maKM: "KM-50K", tenCT: "Giảm 50.000đ khách sỉ", loaiKM: "Giảm tiền", giaTriGiam: 50000, quaTang: "Không", dieuKien: "Đơn từ 40kg (2 bao 20kg) trở lên", minKg: 40, minTien: 0 },
-      { maKM: "KM-TANG1KG", tenCT: "Mua 20kg tặng 1kg ST25", loaiKM: "Quà tặng", giaTriGiam: 0, quaTang: "Tặng 1kg gạo ST25", dieuKien: "Đơn từ 20kg trở lên", minKg: 20, minTien: 0 },
-      { maKM: "KM-FREESHIP", tenCT: "Miễn phí giao hàng nội thành", loaiKM: "Quà tặng", giaTriGiam: 0, quaTang: "Freeship nội thành", dieuKien: "Đơn từ 10kg trở lên", minKg: 10, minTien: 0 }
+      { maKM: "KM-NONE", tenCT: "Không áp dụng", loaiKM: "Không", giaTriGiam: 0, quaTang: "Không", dieuKien: "Mặc định", minKg: 0, minTien: 0, active: true, chiDonDau: false },
+      { maKM: "KM-FREESHIP", tenCT: "Freeship cho mọi đơn hàng", loaiKM: "Freeship", giaTriGiam: 0, quaTang: "Freeship mọi đơn", dieuKien: "Áp dụng cho mọi đơn hàng", minKg: 0, minTien: 0, active: true, chiDonDau: false },
+      { maKM: "KM-FIRST-2KG", tenCT: "Tặng 2kg gạo cùng loại (đơn đầu)", loaiKM: "Quà tặng", giaTriGiam: 0, quaTang: "Tặng 2kg gạo cùng loại", dieuKien: "Áp dụng cho SĐT đặt hàng lần đầu tiên", minKg: 0, minTien: 0, active: true, chiDonDau: true },
+      { maKM: "KM-30KG-1KG", tenCT: "Cứ mỗi 30kg tặng 1kg gạo giá trị lớn nhất", loaiKM: "Quà tặng", giaTriGiam: 0, quaTang: "Mỗi 30kg tặng 1kg gạo giá trị lớn nhất", dieuKien: "Mua từ 30kg trở lên (không phân biệt loại, cứ mỗi 30kg tặng 1kg)", minKg: 30, minTien: 0, active: true, chiDonDau: false }
+    ],
+    allPromos: [
+      { maKM: "KM-NONE", tenCT: "Không áp dụng", loaiKM: "Không", giaTriGiam: 0, quaTang: "Không", dieuKien: "Mặc định", minKg: 0, minTien: 0, active: true, chiDonDau: false },
+      { maKM: "KM-FREESHIP", tenCT: "Freeship cho mọi đơn hàng", loaiKM: "Freeship", giaTriGiam: 0, quaTang: "Freeship mọi đơn", dieuKien: "Áp dụng cho mọi đơn hàng", minKg: 0, minTien: 0, active: true, chiDonDau: false },
+      { maKM: "KM-FIRST-2KG", tenCT: "Tặng 2kg gạo cùng loại (đơn đầu)", loaiKM: "Quà tặng", giaTriGiam: 0, quaTang: "Tặng 2kg gạo cùng loại", dieuKien: "Áp dụng cho SĐT đặt hàng lần đầu tiên", minKg: 0, minTien: 0, active: true, chiDonDau: true },
+      { maKM: "KM-30KG-1KG", tenCT: "Cứ mỗi 30kg tặng 1kg gạo giá trị lớn nhất", loaiKM: "Quà tặng", giaTriGiam: 0, quaTang: "Mỗi 30kg tặng 1kg gạo giá trị lớn nhất", dieuKien: "Mua từ 30kg trở lên (không phân biệt loại, cứ mỗi 30kg tặng 1kg)", minKg: 30, minTien: 0, active: true, chiDonDau: false },
+      { maKM: "KM-20K", tenCT: "Giảm 20.000đ đơn từ 10kg", loaiKM: "Giảm tiền", giaTriGiam: 20000, quaTang: "Không", dieuKien: "Đơn từ 10kg trở lên", minKg: 10, minTien: 0, active: false, chiDonDau: false },
+      { maKM: "KM-50K", tenCT: "Giảm 50.000đ khách sỉ", loaiKM: "Giảm tiền", giaTriGiam: 50000, quaTang: "Không", dieuKien: "Đơn từ 40kg (2 bao 20kg) trở lên", minKg: 40, minTien: 0, active: false, chiDonDau: false },
+      { maKM: "KM-TANG1KG", tenCT: "Mua 20kg tặng 1kg ST25", loaiKM: "Quà tặng", giaTriGiam: 0, quaTang: "Tặng 1kg gạo ST25", dieuKien: "Đơn từ 20kg trở lên", minKg: 20, minTien: 0, active: false, chiDonDau: false }
     ],
     customers: {
       "0901234567": { sdt: "0901234567", tenKhach: "Chị Lan", diaChi: "123 Cộng Hòa, P.13, Tân Bình, TP.HCM", loaiKhach: "Khách lẻ" },
@@ -850,26 +889,27 @@
       pinEnabled: true
     },
     orders: [
-      { maDon: "DH-261229-03", ngayGio: "29/12/2026 09:40", sdt: "0909555666", tenKhach: "Chị Hương", diaChi: "210 Xô Viết Nghệ Tĩnh, Bình Thạnh", loaiGao: "Gạo ST25 Lúa Tôm", soLuong: 1, donViTinh: "Bao 10kg", donGia: 350000, giamGia: 20000, quaTang: "Không", tamTinh: 350000, thanhTien: 350000, hinhThucTT: "Tiền mặt (COD)", trangThaiGiao: "Chờ duyệt", trangThaiTT: "Chưa thanh toán", ghiChu: "[Khách tự đặt]", phiVanChuyen: 20000, kmDacBiet: 0 },
-      { maDon: "DH-261229-02", ngayGio: "29/12/2026 09:15", sdt: "0912345678", tenKhach: "Quán Cơm Tấm Minh", diaChi: "45 Trường Chinh, Tân Phú, TP.HCM", loaiGao: "Gạo ST25 Daklak", soLuong: 2, donViTinh: "Bao 20kg", donGia: 580000, giamGia: 50000, quaTang: "Không", tamTinh: 1160000, thanhTien: 1110000, hinhThucTT: "Chuyển khoản ngân hàng", trangThaiGiao: "Đã duyệt", trangThaiTT: "Chưa thanh toán", ghiChu: "Khách sỉ lấy định kỳ", phiVanChuyen: 0, kmDacBiet: 0 },
-      { maDon: "DH-261229-01", ngayGio: "29/12/2026 08:30", sdt: "0901234567", tenKhach: "Chị Lan", diaChi: "123 Cộng Hòa, P.13, Tân Bình, TP.HCM", loaiGao: "Gạo ST25 Lúa Tôm", soLuong: 1, donViTinh: "Bao 10kg", donGia: 350000, giamGia: 20000, quaTang: "Không", tamTinh: 350000, thanhTien: 330000, hinhThucTT: "ZaloPay / VietQR", trangThaiGiao: "Đang giao", trangThaiTT: "Đã thanh toán", ghiChu: "Giao giờ hành chính", phiVanChuyen: 0, kmDacBiet: 0 }
+      { maDon: "DH-261230-01", ngayGio: "30/12/2026 09:40", sdt: "0987766092", tenKhach: "Chị Hương", diaChi: "210 Xô Viết Nghệ Tĩnh, Bình Thạnh", loaiGao: "Gạo ST25 Lúa Tôm (Bao 10kg ×1) + Gạo ST25 Daklak (Bao 20kg ×1)", soLuong: 2, donViTinh: "Combo (2 loại)", donGia: 465000, giamGia: 0, quaTang: "Freeship mọi đơn + Tặng 2kg gạo cùng loại (Gạo ST25 Lúa Tôm / Gạo ST25 Daklak) + Tặng 1kg Gạo ST25 Lúa Tôm (đơn 30kg)", tamTinh: 930000, thanhTien: 930000, hinhThucTT: "Tiền mặt (COD)", trangThaiGiao: "Chờ duyệt", trangThaiTT: "Chưa thanh toán", ghiChu: "[Khách tự đặt]", phiVanChuyen: 0, kmDacBiet: 0 }
     ],
     stats: {
-      todayRevenue: 1440000, todayOrders: 2, monthRevenue: 1440000, monthOrders: 2,
-      unpaidAmount: 1110000, unpaidCount: 1, pendingDelivery: 2, pendingApproval: 1,
-      topProducts: [
-        { name: "Gạo ST25 Daklak", revenue: 1110000 },
-        { name: "Gạo ST25 Lúa Tôm", revenue: 330000 }
-      ],
-      revenueByPhone: [
-        { sdt: "0912345678", tenKhach: "Quán Cơm Tấm Minh", loaiKhach: "Khách sỉ", diaChi: "45 Trường Chinh, Tân Phú", totalRevenue: 1110000, totalOrders: 1, totalKg: 40, monthRevenue: 1110000, monthOrders: 1, monthKg: 40, unpaidAmount: 1110000, unpaidOrders: 1, lastOrderDate: "29/12/2026 09:15" },
-        { sdt: "0901234567", tenKhach: "Chị Lan", loaiKhach: "Khách lẻ", diaChi: "123 Cộng Hòa, Tân Bình", totalRevenue: 330000, totalOrders: 1, totalKg: 10, monthRevenue: 330000, monthOrders: 1, monthKg: 10, unpaidAmount: 0, unpaidOrders: 0, lastOrderDate: "29/12/2026 08:30" }
-      ]
+      todayRevenue: 0, todayOrders: 0, monthRevenue: 0, monthOrders: 0,
+      unpaidAmount: 0, unpaidCount: 0, pendingDelivery: 0, pendingApproval: 1,
+      topProducts: [],
+      revenueByPhone: []
     }
   };
 
   function vnd(n) { return Math.round(Number(n) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " ₫"; }
   function esc(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function normalizePhone(raw) {
+    let s = String(raw || "").replace(/[^0-9]/g, "");
+    if (s.indexOf("84") === 0 && (s.length === 11 || s.length === 12)) {
+      s = s.slice(2);
+      if (s.charAt(0) !== "0") s = "0" + s;
+    }
+    if (s.length === 9 && s.charAt(0) !== "0") s = "0" + s;
+    return s;
+  }
   function getProductImage(p) { return (p && p.hinhAnh && String(p.hinhAnh).trim()) || (p && DEFAULT_IMG_MAP[p.maGao]) || "logo.png"; }
   function getProductKg(p) {
     if (!p) return 0;
@@ -891,8 +931,30 @@
   }
   function isFreeshipPromo(k) {
     if (!k || k.maKM === "KM-NONE") return false;
-    const txt = (String(k.maKM || "") + " " + String(k.tenCT || "") + " " + String(k.quaTang || "")).toLowerCase();
-    return txt.indexOf("freeship") !== -1 || txt.indexOf("miễn phí giao") !== -1 || txt.indexOf("mien phi giao") !== -1;
+    const txt = (String(k.maKM || "") + " " + String(k.loaiKM || "") + " " + String(k.tenCT || "") + " " + String(k.quaTang || "")).toLowerCase();
+    return txt.indexOf("freeship") !== -1 || txt.indexOf("miễn phí giao") !== -1 || txt.indexOf("mien phi giao") !== -1 || txt.indexOf("miễn phí ship") !== -1;
+  }
+  function isStepMaxValueGiftPromo(k) {
+    if (!k || k.maKM === "KM-NONE") return false;
+    if (k.maKM === "KM-30KG-1KG") return true;
+    const txt = (String(k.tenCT || "") + " " + String(k.quaTang || "") + " " + String(k.dieuKien || "")).toLowerCase();
+    return (txt.indexOf("mỗi") !== -1 || txt.indexOf("cứ") !== -1) &&
+           (txt.indexOf("giá trị lớn nhất") !== -1 || txt.indexOf("giá trị cao nhất") !== -1 || txt.indexOf("đắt nhất") !== -1);
+  }
+  function getAdminHighestValueRiceName() {
+    let bestName = "", bestPpk = -1;
+    CART.forEach(it => {
+      const p = APP.products.find(x => x.maGao === it.maGao);
+      if (!p) return;
+      const unitKg = getProductKg(p);
+      const price = Number(it.donGia) || Number(p.donGia) || 0;
+      const ppk = unitKg > 0 ? (price / unitKg) : price;
+      if (p.tenGao && ppk > bestPpk) {
+        bestPpk = ppk;
+        bestName = p.tenGao;
+      }
+    });
+    return bestName || "gạo ST25 giá trị lớn nhất";
   }
   function setShipQuick(val) {
     document.getElementById("phiVanChuyen").value = val;
@@ -1054,7 +1116,8 @@
     document.getElementById("loadingView").classList.add("hidden");
     if (!FIRST_LOAD_DONE) {
       FIRST_LOAD_DONE = true;
-      document.getElementById("phiVanChuyen").value = getDefaultShip();
+      const hasAllFreeship = APP.promos.some(k => isFreeshipPromo(k) && (Number(k.minKg) || 0) === 0 && !k.chiDonDau);
+      document.getElementById("phiVanChuyen").value = hasAllFreeship ? 0 : getDefaultShip();
       document.getElementById("kmDacBiet").value = 0;
       recalc();
       if (waitCount > 0) setFilter("waiting", document.getElementById("pillWait"));
@@ -1161,7 +1224,7 @@
     const box = document.getElementById("cartContainer");
     if (!CART.length) {
       box.innerHTML = '<div class="cart-empty">Chưa chọn gạo — chạm vào hình bao gạo phía trên để thêm vào đơn.</div>';
-      recalc();
+      onPromoChange();
       return;
     }
     box.innerHTML = CART.map((item, idx) => {
@@ -1188,7 +1251,7 @@
         '</div>' +
       '</div>';
     }).join("");
-    recalc();
+    onPromoChange();
   }
 
   function populatePromos() {
@@ -1203,11 +1266,22 @@
     const k = APP.promos.find(x => x.maKM === code);
     if (k) {
       document.getElementById("giamGia").value = k.giaTriGiam;
-      document.getElementById("quaTang").value = k.quaTang || "Không";
+      let totalKg = 0;
+      CART.forEach(x => {
+        const p = APP.products.find(pr => pr.maGao === x.maGao);
+        totalKg += getProductKg(p) * (Number(x.soLuong) || 0);
+      });
+      if (isStepMaxValueGiftPromo(k)) {
+        const stepKg = Number(k.minKg) || 30;
+        const steps = Math.floor(totalKg / Math.max(1, stepKg));
+        document.getElementById("quaTang").value = steps > 0
+          ? ("Tặng " + steps + "kg " + getAdminHighestValueRiceName() + " (đơn " + totalKg + "kg)")
+          : (k.quaTang || "Không");
+      } else {
+        document.getElementById("quaTang").value = k.quaTang || "Không";
+      }
       if (isFreeshipPromo(k)) {
         document.getElementById("phiVanChuyen").value = 0;
-      } else if (Number(document.getElementById("phiVanChuyen").value) === 0) {
-        document.getElementById("phiVanChuyen").value = getDefaultShip();
       }
     }
     recalc();
@@ -1227,7 +1301,7 @@
   }
 
   function onPhoneInput() {
-    const raw = document.getElementById("sdt").value.replace(/[^0-9]/g, "");
+    const raw = normalizePhone(document.getElementById("sdt").value);
     const hint = document.getElementById("khHint");
     const badge = document.getElementById("custBadge");
     const sBox = document.getElementById("suggestBox");
@@ -1249,7 +1323,12 @@
       }
     }
     sBox.classList.add("hidden");
-    hint.textContent = raw.length >= 10 ? "Khách mới — sẽ tự lưu danh bạ" : "";
+    if (raw.length >= 10) {
+      const priorCnt = APP.orders.filter(o => o.sdt === raw && o.trangThaiGiao !== "Đã hủy").length;
+      hint.textContent = priorCnt === 0 ? "🎁 Khách mới đặt lần đầu (đủ ĐK tặng 2kg cùng loại)" : "Khách mới danh bạ — đã có " + priorCnt + " đơn trước";
+    } else {
+      hint.textContent = "";
+    }
   }
   function pickCustomerByPhone(sdt) { const c = APP.customers[sdt]; if (c) selectCustomer(c); document.getElementById("suggestBox").classList.add("hidden"); }
   function selectCustomer(c) {
@@ -1276,7 +1355,7 @@
       return { maGao: it.maGao, loaiGao: p.tenGao || it.maGao, donViTinh: p.quyCach || "", soLuong: Math.max(1, Number(it.soLuong) || 1), donGia: Math.max(0, Number(it.donGia) || 0) };
     });
     const payload = {
-      sdt: document.getElementById("sdt").value.trim(),
+      sdt: normalizePhone(document.getElementById("sdt").value),
       tenKhach: document.getElementById("tenKhach").value.trim(),
       diaChi: document.getElementById("diaChi").value.trim(),
       items: items,
@@ -1295,7 +1374,7 @@
       if (IS_DEMO) {
         const tam = items.reduce((s, x) => s + x.soLuong * x.donGia, 0);
         const tt = Math.max(0, tam + payload.phiVanChuyen - payload.giamGia - payload.kmDacBiet);
-        res = { ok: true, maDon: "DH-DEMO-" + String(Date.now()).slice(-4), thanhTien: tt, emailStatus: "Demo" };
+        res = { ok: true, maDon: "DH-DEMO-" + String(Date.now()).slice(-4), thanhTien: tt, quaTang: payload.quaTang, emailStatus: "Demo" };
         APP.orders.unshift({
           maDon: res.maDon, ngayGio: "Vừa xong", sdt: payload.sdt, tenKhach: payload.tenKhach, diaChi: payload.diaChi,
           loaiGao: items.map(x => x.loaiGao).join(" + "), soLuong: items.reduce((s, x) => s + x.soLuong, 0),
@@ -1310,6 +1389,7 @@
       }
 
       const itemLines = items.map(x => "  • " + x.loaiGao + " (" + x.donViTinh + ") × " + x.soLuong + " = " + vnd(x.soLuong * x.donGia)).join("\n");
+      const finalGift = res.quaTang || payload.quaTang;
       const receipt =
         "🌾 GẠO ƠI! — ST25 NGUYÊN CHẤT\n📍 " + getShopAddr() + "\n----------------------------\n" +
         "Mã đơn: " + res.maDon + "\nKhách: " + payload.tenKhach + " (" + payload.sdt + ")\nGiao đến: " + payload.diaChi + "\n" +
@@ -1317,6 +1397,7 @@
         "Phí ship: " + (payload.phiVanChuyen > 0 ? ("+" + vnd(payload.phiVanChuyen)) : "Miễn phí") + "\n" +
         (payload.giamGia > 0 ? "Giảm giá KM: -" + vnd(payload.giamGia) + "\n" : "") +
         (payload.kmDacBiet > 0 ? "KM đặc biệt: -" + vnd(payload.kmDacBiet) + "\n" : "") +
+        (finalGift && finalGift !== "Không" ? "Quà tặng / Ưu đãi: " + finalGift + "\n" : "") +
         "=> TỔNG TIỀN: " + vnd(res.thanhTien) + " (" + payload.hinhThucTT + ")\nCK TPBank: 0899992978 - NGUYEN THI YEN PHI";
 
       openQrModal({ title: "Đã lưu đơn (Đã duyệt)!", icon: "✅", maDon: res.maDon, amount: res.thanhTien, emailNote: "Email: " + res.emailStatus, receiptText: receipt, resetAfterClose: true });
@@ -1346,7 +1427,9 @@
       if (ORDER_FILTER === "done" && o.trangThaiGiao !== "Đã giao") return false;
       if (ORDER_FILTER === "canceled" && o.trangThaiGiao !== "Đã hủy") return false;
       if (!kw) return true;
-      return (o.maDon + " " + o.tenKhach + " " + o.sdt + " " + o.diaChi + " " + o.loaiGao).toLowerCase().indexOf(kw) !== -1;
+      const kwNum = kw.replace(/[^0-9]/g, "");
+      const hay = (o.maDon + " " + o.tenKhach + " " + o.sdt + " " + o.diaChi + " " + o.loaiGao).toLowerCase();
+      return hay.indexOf(kw) !== -1 || (kwNum.length >= 3 && o.sdt.indexOf(kwNum) !== -1);
     });
 
     const box = document.getElementById("ordersList");
@@ -1517,7 +1600,9 @@
     const receipt =
       "🌾 GẠO ƠI! — ST25 NGUYÊN CHẤT\n📍 " + getShopAddr() + "\n----------------------------\n" +
       "Mã đơn: " + o.maDon + "\nKhách: " + o.tenKhach + " (" + o.sdt + ")\nGiao đến: " + o.diaChi + "\n" +
-      "Hàng: " + o.loaiGao + " × " + o.soLuong + " " + o.donViTinh + "\n=> THÀNH TIỀN: " + vnd(o.thanhTien) + " (" + o.trangThaiTT + ")\nCK TPBank: 0899992978 - NGUYEN THI YEN PHI";
+      "Hàng: " + o.loaiGao + " × " + o.soLuong + " " + o.donViTinh + "\n" +
+      (o.quaTang && o.quaTang !== "Không" ? "Ưu đãi / Quà tặng: " + o.quaTang + "\n" : "") +
+      "=> THÀNH TIỀN: " + vnd(o.thanhTien) + " (" + o.trangThaiTT + ")\nCK TPBank: 0899992978 - NGUYEN THI YEN PHI";
     openQrModal({ title: "Mã QR Thu Tiền Đơn Hàng", icon: "📱", maDon: o.maDon, amount: o.thanhTien, emailNote: o.tenKhach + " • " + o.sdt, receiptText: receipt, resetAfterClose: false });
   }
 
@@ -1531,13 +1616,15 @@
 
   function renderPhoneStats() {
     const kw = (document.getElementById("searchPhoneStats").value || "").toLowerCase().trim();
+    const kwNum = kw.replace(/[^0-9]/g, "");
     const raw = (APP.stats && Array.isArray(APP.stats.revenueByPhone)) ? APP.stats.revenueByPhone : [];
 
     let list = raw.filter(item => {
       if (PHONE_STAT_MODE === "month" && (item.monthOrders || 0) <= 0) return false;
       if (PHONE_STAT_MODE === "unpaid" && (item.unpaidAmount || 0) <= 0) return false;
       if (!kw) return true;
-      return (item.sdt + " " + item.tenKhach + " " + (item.diaChi || "")).toLowerCase().indexOf(kw) !== -1;
+      const hay = (item.sdt + " " + item.tenKhach + " " + (item.diaChi || "")).toLowerCase();
+      return hay.indexOf(kw) !== -1 || (kwNum.length >= 3 && item.sdt.indexOf(kwNum) !== -1);
     });
 
     list.sort((a, b) => {
@@ -1625,6 +1712,67 @@
     }).join("");
   }
 
+  /* ==================== TAB CỬA HÀNG & BẬT/TẮT KHUYẾN MÃI ==================== */
+  function renderPromoManagement() {
+    const list = (Array.isArray(APP.allPromos) && APP.allPromos.length ? APP.allPromos : APP.promos)
+      .filter(k => k.maKM !== "KM-NONE");
+    const box = document.getElementById("promoMgmtList");
+    if (!box) return;
+    if (!list.length) {
+      box.innerHTML = '<div style="font-size:13px;color:var(--muted)">Chưa có chương trình khuyến mãi nào.</div>';
+      return;
+    }
+    box.innerHTML = list.map(k => {
+      const isAct = k.active !== false;
+      const metaParts = [];
+      if (k.dieuKien) metaParts.push(k.dieuKien);
+      if (k.giaTriGiam > 0) metaParts.push("Giảm " + vnd(k.giaTriGiam));
+      if (k.quaTang && k.quaTang !== "Không") metaParts.push(k.quaTang);
+      return '<div class="promo-mgmt-row">' +
+        '<div class="pm-info">' +
+          '<div class="pm-name">' + esc(k.tenCT) + '</div>' +
+          '<div class="pm-desc">' + esc(metaParts.join(" • ")) + '</div>' +
+        '</div>' +
+        '<label class="pm-toggle-lbl' + (isAct ? ' is-active' : '') + '">' +
+          '<input type="checkbox" ' + (isAct ? 'checked' : '') + ' onchange="onTogglePromo(\'' + esc(k.maKM) + '\', this)">' +
+          '<span>' + (isAct ? 'Active' : 'Inactive') + '</span>' +
+        '</label>' +
+      '</div>';
+    }).join("");
+  }
+
+  async function onTogglePromo(maKM, checkboxEl) {
+    const newActive = !!checkboxEl.checked;
+    checkboxEl.disabled = true;
+    const lbl = checkboxEl.closest(".pm-toggle-lbl");
+    const span = lbl ? lbl.querySelector("span") : null;
+    if (span) span.textContent = "Đang lưu...";
+
+    try {
+      if (IS_DEMO) {
+        const list = APP.allPromos || APP.promos;
+        const item = list.find(x => x.maKM === maKM);
+        if (item) { item.active = newActive; item.trangThai = newActive ? "Active" : "Inactive"; }
+        APP.promos = list.filter(x => x.active !== false);
+        populatePromos();
+        renderPromoManagement();
+        showToast("✓ Đã chuyển sang " + (newActive ? "Active" : "Inactive") + " (Demo)");
+        return;
+      }
+      const res = await apiPost("togglePromo", { maKM: maKM, active: newActive });
+      if (!res.ok) throw new Error(res.error || "Không cập nhật được khuyến mãi");
+      if (Array.isArray(res.allPromos)) APP.allPromos = res.allPromos;
+      if (Array.isArray(res.promos)) APP.promos = res.promos;
+      populatePromos();
+      renderPromoManagement();
+      showToast(newActive ? "✓ Đã BẬT (Active) — tự động hiện trên trang khách" : "✓ Đã TẮT (Inactive) — đã ẩn khỏi trang khách");
+    } catch (err) {
+      checkboxEl.checked = !newActive;
+      renderPromoManagement();
+      alert("Lỗi cập nhật khuyến mãi: " + err.message);
+    }
+  }
+
   function renderSettings() {
     const c = APP.config || {};
     const zalo = getOwnerZalo();
@@ -1642,6 +1790,8 @@
       '<div><b>Tài khoản VietQR:</b> ' + esc(c.Link_ZaloPay_Hoac_VietQR || "TPB-0899992978") + ' (' + esc(c.Chu_Tai_Khoan || "NGUYEN THI YEN PHI") + ')</div>' +
       '<div><b>Phí ship mặc định:</b> ' + vnd(getDefaultShip()) + '</div>' +
       '<div><b>Bảo mật PIN:</b> ' + (c.pinEnabled ? '<span class="badge b-done">Đang bật</span>' : '<span class="badge b-unpaid">Đang tắt</span>') + '</div>';
+
+    renderPromoManagement();
 
     document.getElementById("priceListBox").innerHTML = APP.products.map(p =>
       '<div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #f4ecd5">' +
@@ -1687,7 +1837,8 @@
       document.getElementById("khHint").textContent = "";
       document.getElementById("custBadge").classList.add("hidden");
       CART = [];
-      document.getElementById("phiVanChuyen").value = getDefaultShip();
+      const hasAllFreeship = APP.promos.some(k => isFreeshipPromo(k) && (Number(k.minKg) || 0) === 0 && !k.chiDonDau);
+      document.getElementById("phiVanChuyen").value = hasAllFreeship ? 0 : getDefaultShip();
       document.getElementById("kmDacBiet").value = 0;
       renderProductGrid();
       renderCart();
