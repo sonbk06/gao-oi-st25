@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="app-version" content="4.2">
+  <meta name="app-version" content="4.3">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
@@ -700,7 +700,7 @@
       <button type="button" class="db-btn" id="dbBtn">Nhập ngay</button>
     </div>
 
-    <form id="orderForm" onsubmit="submitPublicOrder(event)">
+    <form id="orderForm" onsubmit="reviewBeforeSubmitOrder(event)">
       <div class="card">
         <div class="sec-head">
           <span class="sec-title">🌾 Chọn gạo ST25 (5kg / 10kg / 20kg)</span>
@@ -734,9 +734,6 @@
           <div class="sum-line"><span>Giảm giá khuyến mãi:</span><strong id="lblGiamGia" style="color:#15803d">-0 ₫</strong></div>
           <div id="lblGiftBox" class="sum-gift hidden"></div>
           <div class="sum-total"><span>TỔNG THANH TOÁN:</span><span id="lblThanhTien">0 ₫</span></div>
-          <button type="button" id="btnPreviewDraft" class="btn-soft btn-green-soft hidden" style="width:100%;justify-content:center;margin-top:10px;padding:9px" onclick="openDraftPrintModal()">
-            🧾 Xem phiếu xác nhận đơn hàng
-          </button>
         </div>
 
         <div class="checkout-mini">
@@ -747,7 +744,7 @@
           </div>
           <input type="hidden" id="hinhThucTT" value="Tiền mặt (COD)">
           <textarea id="ghiChu" rows="2" placeholder="📝 Ghi chú giao hàng (không bắt buộc, VD: giao sau 17h, liên hệ SĐT của ai thay thế...)" style="padding:10px 12px;font-size:14px;resize:none"></textarea>
-          <button type="submit" id="btnSubmit" class="btn-primary">GỬI ĐƠN ĐẶT GẠO NGAY</button>
+          <button type="submit" id="btnSubmit" class="btn-primary">🧾 KIỂM TRA XÁC NHẬN ĐƠN ĐẶT GẠO</button>
           <div style="text-align:center;font-size:12px;color:var(--muted);margin-top:8px">
             Đơn hàng sẽ ở trạng thái <b>Chờ duyệt</b> — chị Phi sẽ liên hệ xác nhận giao hàng ngay.
           </div>
@@ -850,7 +847,7 @@
       </select>
 
       <label>Ghi chú giao hàng quen thuộc (không bắt buộc)</label>
-      <input type="text" id="profGhiChu" placeholder="VD: Gọi trước 15 phút, gửi bảo vệ...">
+      <input type="text" id="profGhiChu" placeholder="VD: giao sau 17h, liên hệ SĐT của ai thay thế...">
 
       <button type="submit" class="btn-primary">💾 LƯU THÔNG TIN & VÀO CHỌN GẠO</button>
       <button type="button" id="btnClearProfile" class="btn-soft hidden" style="width:100%;justify-content:center;margin-top:9px;padding:10px;color:#b91c1c;border-color:#fecaca;background:#fef2f2" onclick="clearSavedProfile()">
@@ -891,7 +888,7 @@
     </div>
 
     <div style="text-align:center;padding:6px 0 10px">
-      <a href="admin.html" style="font-size:12px;color:#8c8266;text-decoration:none">🔒 Quản trị cửa hàng (Dành cho chủ shop) • v4.2</a>
+      <a href="admin.html" style="font-size:12px;color:#8c8266;text-decoration:none">🔒 Quản trị cửa hàng (Dành cho chủ shop) • v4.3</a>
     </div>
   </div>
 </div>
@@ -947,7 +944,7 @@
     <div id="printPreviewWrap" class="print-preview-wrap"></div>
     <div style="display:flex;gap:8px;margin-top:8px">
       <button type="button" class="btn-soft" style="flex:1;justify-content:center;padding:12px" onclick="closePrintOrderModal()">Đóng</button>
-      <button type="button" id="btnSlipPrimary" class="btn-primary" style="flex:2;margin:0;padding:12px" onclick="onSlipPrimaryAction()">GỬI ĐƠN ĐẶT GẠO NGAY</button>
+      <button type="button" id="btnSlipPrimary" class="btn-primary" style="flex:2;margin:0;padding:12px" onclick="onSlipPrimaryAction()">✅ XÁC NHẬN & GỬI ĐƠN</button>
     </div>
   </div>
 </div>
@@ -994,7 +991,7 @@
 <div id="toast" class="toast hidden"></div>
 
 <script>
-  const APP_BUILD_ID = "4.2";
+  const APP_BUILD_ID = "4.3";
   let WEB_APP_URL = (window.GAO_OI_WEB_APP_URL || "").trim();
   let IS_DEMO = !WEB_APP_URL || WEB_APP_URL.indexOf("http") !== 0;
   let LAST_UPDATE_CHECK_TS = 0;
@@ -1363,9 +1360,9 @@
     const skipEl = document.getElementById("pmSkipBtn");
 
     if (submitAfter) {
-      titleEl.textContent = "Nhập địa chỉ nhận gạo để gửi đơn";
+      titleEl.textContent = "Nhập địa chỉ nhận gạo để xác nhận đơn";
       descEl.textContent = "Chỉ cần nhập 1 lần duy nhất — máy sẽ tự lưu lại để lần sau đặt gạo cực nhanh!";
-      btnEl.textContent = "💾 Lưu vào máy & Gửi đơn ngay";
+      btnEl.textContent = "💾 Lưu vào máy & Xem phiếu xác nhận";
       skipEl.textContent = "Quay lại giỏ hàng";
     } else if (isFirstWelcome) {
       titleEl.textContent = "Chào bạn đến với Gạo Ơi!";
@@ -1422,11 +1419,11 @@
       MY_ORDERS_SYNC_OK = false;
       fetchCustomerOrders(false);
       checkFirstOrderPhone(sdt, !shouldSubmit).then(() => {
-        if (shouldSubmit) submitPublicOrder();
+        if (shouldSubmit) openDraftPrintModal();
       });
     } else {
       fetchCustomerOrders(false);
-      if (shouldSubmit) submitPublicOrder();
+      if (shouldSubmit) openDraftPrintModal();
     }
   }
 
@@ -2031,9 +2028,6 @@
     document.getElementById("lblGiamGia").textContent = "-" + vnd(gg);
     document.getElementById("lblThanhTien").textContent = vnd(tt);
 
-    const draftBtn = document.getElementById("btnPreviewDraft");
-    if (draftBtn) draftBtn.classList.toggle("hidden", m.totalBags === 0);
-
     const giftBox = document.getElementById("lblGiftBox");
     if (m.tamTinh > 0 && res.quaTangText && res.quaTangText !== "Không") {
       giftBox.textContent = "🎁 Ưu đãi đang áp dụng: " + res.quaTangText;
@@ -2041,6 +2035,20 @@
     } else {
       giftBox.classList.add("hidden");
     }
+  }
+
+  function reviewBeforeSubmitOrder(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    if (!CART.length) {
+      showToast("⚠️ Bạn chưa chọn loại gạo nào!");
+      document.getElementById("productGrid").scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    if (!isProfileComplete()) {
+      openProfileModal(true, false);
+      return;
+    }
+    openDraftPrintModal();
   }
 
   async function submitPublicOrder(e) {
@@ -2181,7 +2189,7 @@
       alert("Có lỗi xảy ra: " + err.message);
     } finally {
       btn.disabled = false;
-      btn.textContent = "GỬI ĐƠN ĐẶT GẠO NGAY";
+      btn.textContent = "🧾 KIỂM TRA XÁC NHẬN ĐƠN ĐẶT GẠO";
     }
   }
 
@@ -2906,11 +2914,11 @@
     _previewOrder = orderObj;
     const isDraft = !!(orderObj && orderObj.isDraft);
     document.getElementById("slipModalTitle").textContent = isDraft
-      ? "🧾 Kiểm Tra Phiếu Đơn Hàng"
+      ? "🧾 Kiểm Tra & Xác Nhận Đơn Đặt Gạo"
       : "🧾 Phiếu Đơn Hàng";
     const btn = document.getElementById("btnSlipPrimary");
     if (isDraft) {
-      btn.textContent = "GỬI ĐƠN ĐẶT GẠO NGAY";
+      btn.textContent = "✅ XÁC NHẬN & GỬI ĐƠN";
       btn.className = "btn-primary";
       btn.style.margin = "0";
       btn.style.padding = "12px";
