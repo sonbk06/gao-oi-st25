@@ -537,6 +537,11 @@
     }
     .mo-phone-lbl { font-size: 13px; font-weight: 800; color: var(--green-dark); }
     .mo-sync-meta { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .mo-sync-err {
+      margin-top: 8px; padding: 8px 10px; border-radius: 9px;
+      background: #fef2f2; border: 1px solid #fca5a5; color: #b91c1c;
+      font-size: 12px; font-weight: 700; line-height: 1.4;
+    }
     .mo-lookup-bar {
       display: flex; gap: 6px; margin-top: 9px;
     }
@@ -696,12 +701,16 @@
           <div class="mo-phone-lbl" id="moPhoneLabel">📦 Tất cả đơn hàng của bạn</div>
           <div class="mo-sync-meta" id="moSyncMeta">Cập nhật trạng thái trực tiếp từ cửa hàng</div>
         </div>
-        <button type="button" id="btnRefreshMyOrders" class="btn-soft btn-green-soft" style="padding:7px 10px;font-size:12px;flex-shrink:0" onclick="fetchCustomerOrders(true)">
-          ↻ Cập nhật
-        </button>
+        <div style="display:flex;gap:5px;flex-shrink:0">
+          <button type="button" id="btnToggleLookup" class="btn-soft" style="padding:7px 9px;font-size:12px" onclick="toggleLookupPhoneBar()">🔍 SĐT khác</button>
+          <button type="button" id="btnRefreshMyOrders" class="btn-soft btn-green-soft" style="padding:7px 10px;font-size:12px" onclick="fetchCustomerOrders(true)">
+            ↻ Cập nhật
+          </button>
+        </div>
       </div>
+      <div id="moSyncErr" class="mo-sync-err hidden"></div>
       <div id="moLookupBar" class="mo-lookup-bar hidden">
-        <input type="tel" id="moLookupPhone" inputmode="numeric" placeholder="Nhập SĐT (10 số) để xem tất cả đơn...">
+        <input type="tel" id="moLookupPhone" inputmode="numeric" placeholder="Nhập SĐT (10 số) để xem tất cả đơn..." onkeydown="if(event.key==='Enter'){event.preventDefault();runLookupCustomerOrders();}">
         <button type="button" onclick="runLookupCustomerOrders()">Xem đơn</button>
       </div>
     </div>
@@ -786,7 +795,7 @@
     </div>
 
     <div style="text-align:center;padding:6px 0 10px">
-      <a href="admin.html" style="font-size:12px;color:#8c8266;text-decoration:none">🔒 Quản trị cửa hàng (Dành cho chủ shop) • v3.5</a>
+      <a href="admin.html" style="font-size:12px;color:#8c8266;text-decoration:none">🔒 Quản trị cửa hàng (Dành cho chủ shop) • v3.6</a>
     </div>
   </div>
 </div>
@@ -920,6 +929,9 @@
   let MY_ORDERS_LAST_SYNC_TS = 0;
   let MY_ORDERS_SYNC_TIME = "";
   let MY_ORDERS_ACTIVE_PHONE = "";
+  let MY_ORDERS_SYNC_OK = false;
+  let MY_ORDERS_LAST_ERROR = "";
+  let MY_ORDERS_LOOKUP_OPEN = false;
   let CURRENT_TAB = "shop";
 
   const DEMO_PUBLIC = {
@@ -1297,6 +1309,9 @@
     showToast("✓ Đã lưu thông tin trên điện thoại này!");
 
     if (sdt !== prevSdt || FIRST_ORDER_STATE.phone !== sdt) {
+      MY_ORDERS_ACTIVE_PHONE = "";
+      LIVE_CUSTOMER_ORDERS = [];
+      MY_ORDERS_SYNC_OK = false;
       fetchCustomerOrders(false);
       checkFirstOrderPhone(sdt, !shouldSubmit).then(() => {
         if (shouldSubmit) submitPublicOrder();
@@ -1327,6 +1342,9 @@
 
     persistProfile({ sdt, tenKhach, diaChi, hinhThucTT, ghiChu });
     showToast("✓ Đã lưu vào máy! Lần sau bạn không cần nhập lại.");
+    MY_ORDERS_ACTIVE_PHONE = "";
+    LIVE_CUSTOMER_ORDERS = [];
+    MY_ORDERS_SYNC_OK = false;
     checkFirstOrderPhone(sdt, false);
     fetchCustomerOrders(false);
     switchTab("shop");
@@ -1932,15 +1950,36 @@
     try {
       const list = JSON.parse(localStorage.getItem(MY_ORDERS_KEY) || "[]");
       const filtered = list.filter(x => x.maDon !== ord.maDon);
-      filtered.unshift(ord);
+      const stamped = Object.assign({ _savedAt: Date.now() }, ord);
+      filtered.unshift(stamped);
       localStorage.setItem(MY_ORDERS_KEY, JSON.stringify(filtered.slice(0, 50)));
     } catch (e) {}
+  }
+
+  function extractPhoneFromLocalOrder(lo) {
+    if (!lo) return "";
+    if (lo.sdt) return normalizePhone(lo.sdt);
+    const rec = String(lo.receipt || "");
+    const m = rec.match(/\((0[0-9.\-\s]{8,13})\)/);
+    if (m) return normalizePhone(m[1]);
+    return "";
   }
 
   function getActiveLookupPhone() {
     const inp = document.getElementById("moLookupPhone");
     const typed = inp ? normalizePhone(inp.value) : "";
-    return normalizePhone(CUSTOMER_PROFILE.sdt) || MY_ORDERS_ACTIVE_PHONE || typed;
+    return MY_ORDERS_ACTIVE_PHONE || normalizePhone(CUSTOMER_PROFILE.sdt) || typed;
+  }
+
+  function toggleLookupPhoneBar() {
+    MY_ORDERS_LOOKUP_OPEN = !MY_ORDERS_LOOKUP_OPEN;
+    const bar = document.getElementById("moLookupBar");
+    const inp = document.getElementById("moLookupPhone");
+    if (bar) bar.classList.toggle("hidden", !MY_ORDERS_LOOKUP_OPEN && !!getActiveLookupPhone());
+    if (MY_ORDERS_LOOKUP_OPEN && inp) {
+      inp.value = getActiveLookupPhone();
+      inp.focus();
+    }
   }
 
   function runLookupCustomerOrders() {
@@ -1952,6 +1991,10 @@
       return;
     }
     MY_ORDERS_ACTIVE_PHONE = norm;
+    MY_ORDERS_LOOKUP_OPEN = false;
+    LIVE_CUSTOMER_ORDERS = [];
+    MY_ORDERS_SYNC_OK = false;
+    MY_ORDERS_LAST_ERROR = "";
     fetchCustomerOrders(true);
   }
 
@@ -2036,6 +2079,8 @@
     const phone = getActiveLookupPhone();
     if (!phone || phone.length < 9) {
       LIVE_CUSTOMER_ORDERS = [];
+      MY_ORDERS_SYNC_OK = false;
+      MY_ORDERS_LAST_ERROR = "";
       renderMyOrders();
       return;
     }
@@ -2048,7 +2093,6 @@
     const metaEl = document.getElementById("moSyncMeta");
     if (metaEl) metaEl.textContent = "⏳ Đang đồng bộ tất cả đơn hàng của SĐT " + phone + "...";
 
-    // Hiện trước cache server (nếu có) trong lúc chờ mạng
     if (!LIVE_CUSTOMER_ORDERS.length) {
       LIVE_CUSTOMER_ORDERS = loadCachedServerOrders(phone);
       renderMyOrders();
@@ -2079,6 +2123,8 @@
       }
 
       LIVE_CUSTOMER_ORDERS = (Array.isArray(res.orders) ? res.orders : []).map(convertServerOrderToClient);
+      MY_ORDERS_SYNC_OK = true;
+      MY_ORDERS_LAST_ERROR = "";
       MY_ORDERS_LAST_SYNC_TS = Date.now();
       const dNow = new Date();
       MY_ORDERS_SYNC_TIME = String(dNow.getHours()).padStart(2, "0") + ":" + String(dNow.getMinutes()).padStart(2, "0");
@@ -2092,11 +2138,18 @@
       } catch (e) {}
 
       if (notifyUser) {
-        showToast("✓ Đã cập nhật " + LIVE_CUSTOMER_ORDERS.length + " đơn hàng mới nhất!");
+        showToast("✓ Đã cập nhật " + LIVE_CUSTOMER_ORDERS.length + " đơn hàng mới nhất của " + phone + "!");
       }
     } catch (err) {
+      MY_ORDERS_SYNC_OK = false;
+      const msg = String((err && err.message) || "Lỗi kết nối máy chủ");
+      if (msg.indexOf("getCustomerOrders") !== -1 || msg.indexOf("Action không hợp lệ") !== -1) {
+        MY_ORDERS_LAST_ERROR = "Google Apps Script chưa cập nhật bản v3.5 (hoặc chưa Deploy 'Phiên bản mới'), nên đang tạm hiển thị dữ liệu cũ lưu trên điện thoại.";
+      } else {
+        MY_ORDERS_LAST_ERROR = "Chưa đồng bộ được trạng thái từ cửa hàng: " + msg;
+      }
       if (notifyUser) {
-        showToast("⚠️ Chưa đồng bộ được trạng thái mới: " + err.message);
+        showToast("⚠️ " + MY_ORDERS_LAST_ERROR);
       }
     } finally {
       MY_ORDERS_LOADING = false;
@@ -2117,13 +2170,24 @@
       merged.push(o);
     });
 
-    // Bổ sung đơn vừa đặt trên máy này nếu chưa kịp đồng bộ lên server
+    // Bổ sung đơn cục bộ:
+    // - Nếu đã đồng bộ thành công với server: chỉ giữ đơn vừa đặt dưới 2 phút của đúng SĐT đang xem (tránh lẫn đơn cũ khác SĐT gây hiển thị sai 'Chờ duyệt')
+    // - Nếu chưa đồng bộ được (lỗi mạng / Apps Script cũ): hiển thị đơn cục bộ khớp SĐT đang xem
     let localList = [];
     try { localList = JSON.parse(localStorage.getItem(MY_ORDERS_KEY) || "[]"); } catch (e) {}
+    const nowTs = Date.now();
     localList.forEach(lo => {
       if (!lo || !lo.maDon || map[lo.maDon]) return;
-      if (phone && lo.sdt && normalizePhone(lo.sdt) !== phone) return;
+      const loPhone = extractPhoneFromLocalOrder(lo);
+      if (phone) {
+        if (loPhone && loPhone !== phone) return;
+        if (MY_ORDERS_SYNC_OK) {
+          const isJustPlaced = lo._savedAt && (nowTs - Number(lo._savedAt) < 120000);
+          if (!loPhone || !isJustPlaced) return;
+        }
+      }
       const copy = Object.assign({
+        sdt: loPhone || phone,
         trangThaiGiao: "Chờ duyệt",
         trangThaiTT: "Chưa thanh toán"
       }, lo);
@@ -2160,6 +2224,7 @@
     const phone = getActiveLookupPhone();
     const phoneLbl = document.getElementById("moPhoneLabel");
     const syncMeta = document.getElementById("moSyncMeta");
+    const syncErr = document.getElementById("moSyncErr");
     const lookupBar = document.getElementById("moLookupBar");
 
     if (phoneLbl) {
@@ -2168,7 +2233,15 @@
         : "📦 Nhập SĐT để xem tất cả đơn hàng của bạn";
     }
     if (lookupBar) {
-      lookupBar.classList.toggle("hidden", !!normalizePhone(CUSTOMER_PROFILE.sdt));
+      lookupBar.classList.toggle("hidden", !MY_ORDERS_LOOKUP_OPEN && !!phone);
+    }
+    if (syncErr) {
+      if (MY_ORDERS_LAST_ERROR) {
+        syncErr.textContent = "⚠️ " + MY_ORDERS_LAST_ERROR;
+        syncErr.classList.remove("hidden");
+      } else {
+        syncErr.classList.add("hidden");
+      }
     }
 
     const allList = getMergedCustomerOrders();
@@ -2197,8 +2270,10 @@
     if (syncMeta && !MY_ORDERS_LOADING) {
       if (!phone) {
         syncMeta.textContent = "Lưu SĐT ở tab Thông Tin hoặc nhập nhanh bên dưới để theo dõi trạng thái đơn";
-      } else if (MY_ORDERS_SYNC_TIME) {
+      } else if (MY_ORDERS_SYNC_OK && MY_ORDERS_SYNC_TIME) {
         syncMeta.textContent = "✓ Trạng thái trực tiếp từ cửa hàng • Cập nhật lúc " + MY_ORDERS_SYNC_TIME;
+      } else if (MY_ORDERS_LAST_ERROR) {
+        syncMeta.textContent = "Đang tạm hiển thị đơn lưu cục bộ trên máy (chưa đồng bộ được server)";
       } else {
         syncMeta.textContent = "Bấm Cập nhật để xem trạng thái giao hàng mới nhất";
       }
