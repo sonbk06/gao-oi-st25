@@ -466,21 +466,25 @@
     .slip-box.mode-k80 { max-width: 300px; font-size: 12.5px; }
     .slip-box.mode-a5 { max-width: 100%; font-size: 13.5px; padding: 16px 18px; }
     .slip-center { text-align: center; }
-    .slip-head-k80 { text-align: center; }
+    .slip-head-row {
+      display: flex; align-items: center; text-align: left;
+      padding-bottom: 5px;
+    }
+    .slip-head-row.is-k80 { gap: 8px; }
+    .slip-head-row.is-a5 { gap: 12px; }
     .slip-logo-k80 {
-      width: 58px; height: 58px; border-radius: 50%; object-fit: cover;
-      display: block; margin: 0 auto 6px; border: 1.5px solid #1a4430;
+      width: 46px; height: 46px; border-radius: 50%; object-fit: cover;
+      flex-shrink: 0; border: 1.5px solid #1a4430;
       -webkit-print-color-adjust: exact; print-color-adjust: exact;
     }
-    .slip-head-a5 {
-      display: flex; align-items: center; gap: 12px; text-align: left;
-      padding-bottom: 6px;
-    }
     .slip-logo-a5 {
-      width: 66px; height: 66px; border-radius: 50%; object-fit: cover;
+      width: 60px; height: 60px; border-radius: 50%; object-fit: cover;
       flex-shrink: 0; border: 2px solid #286346;
       -webkit-print-color-adjust: exact; print-color-adjust: exact;
     }
+    .mode-k80 .slip-shop { font-size: 13px; line-height: 1.2; }
+    .mode-k80 .slip-tagline { font-size: 10px; }
+    .mode-k80 .slip-sub { font-size: 10px; line-height: 1.3; }
     .slip-head-info { flex: 1; min-width: 0; }
     .slip-shop { font-size: 15px; font-weight: 900; letter-spacing: 0.2px; text-transform: uppercase; color: #1a4430; }
     .slip-tagline { font-size: 11px; font-weight: 700; color: #4a3910; margin: 1px 0 2px; }
@@ -537,7 +541,7 @@
       #printArea .slip-box { border: none !important; padding: 0 !important; margin: 0 auto !important; }
       #printArea.print-k80 { width: 72mm !important; margin: 0 auto !important; }
       #printArea.print-k80 .slip-box { max-width: 72mm !important; font-size: 11.5px !important; }
-      #printArea.print-k80 .slip-logo-k80 { width: 52px !important; height: 52px !important; filter: contrast(1.15); }
+      #printArea.print-k80 .slip-logo-k80 { width: 42px !important; height: 42px !important; filter: contrast(1.15); }
       #printArea.print-a5 .slip-box { max-width: 148mm !important; font-size: 13px !important; }
       #printArea * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
       #printArea.print-report { width: 100% !important; }
@@ -1057,7 +1061,7 @@
       pinEnabled: true
     },
     orders: [
-      { maDon: "DH-261230-01", ngayGio: "30/12/2026 09:40", sdt: "0987766092", tenKhach: "Chị Hương", diaChi: "210 Xô Viết Nghệ Tĩnh, Bình Thạnh", loaiGao: "Gạo ST25 Lúa Tôm (Bao 10kg ×1) + Gạo ST25 Daklak (Bao 20kg ×1)", soLuong: 2, donViTinh: "Combo (2 loại)", donGia: 465000, giamGia: 0, quaTang: "Freeship mọi đơn + Tặng 1kg Gạo ST25 Lúa Tôm (đơn 30kg)", tamTinh: 930000, thanhTien: 930000, hinhThucTT: "Tiền mặt (COD)", trangThaiGiao: "Chờ duyệt", trangThaiTT: "Chưa thanh toán", ghiChu: "[Khách tự đặt]", phiVanChuyen: 0, kmDacBiet: 0 }
+      { maDon: "DH-261230-01", ngayGio: "30/12/2026 09:40", sdt: "0987766092", tenKhach: "Chị Hương", diaChi: "210 Xô Viết Nghệ Tĩnh, Bình Thạnh", maGao: "ST25-LT-10KG, ST25-DL-20KG", loaiGao: "Gạo ST25 Lúa Tôm (Bao 10kg ×1) + Gạo ST25 Daklak (Bao 20kg ×1)", soLuong: 2, donViTinh: "Combo (2 loại)", donGia: 465000, giamGia: 0, quaTang: "Freeship mọi đơn + Tặng 1kg Gạo ST25 Lúa Tôm (đơn 30kg)", tamTinh: 930000, thanhTien: 930000, hinhThucTT: "Tiền mặt (COD)", trangThaiGiao: "Chờ duyệt", trangThaiTT: "Chưa thanh toán", ghiChu: "[Khách tự đặt]", phiVanChuyen: 0, kmDacBiet: 0 }
     ],
     stats: {
       todayRevenue: 0, todayOrders: 0, monthRevenue: 0, monthOrders: 0,
@@ -2074,18 +2078,67 @@
   let _printingOrder = null;
   let _printFormat = "k80";
 
+  function lookupProductPriceForItem(code, name, spec) {
+    const cleanCode = String(code || "").trim();
+    if (cleanCode) {
+      const byCode = APP.products.find(p => p.maGao === cleanCode);
+      if (byCode && Number(byCode.donGia) > 0) return Number(byCode.donGia);
+    }
+    const nLow = String(name || "").trim().toLowerCase();
+    const sLow = String(spec || "").trim().toLowerCase();
+    const byExact = APP.products.find(p =>
+      String(p.tenGao || "").trim().toLowerCase() === nLow &&
+      String(p.quyCach || "").trim().toLowerCase() === sLow
+    );
+    if (byExact && Number(byExact.donGia) > 0) return Number(byExact.donGia);
+
+    const mKg = sLow.match(/(\d+(?:\.\d+)?)\s*kg/i);
+    const kg = mKg ? Number(mKg[1]) : 0;
+    if (kg > 0) {
+      const byKg = APP.products.find(p =>
+        String(p.tenGao || "").trim().toLowerCase() === nLow && getProductKg(p) === kg
+      );
+      if (byKg && Number(byKg.donGia) > 0) return Number(byKg.donGia);
+    }
+    return 0;
+  }
+
   function parseOrderItemsForPrint(o) {
-    if (isComboOrder(o)) {
-      const parts = String(o.loaiGao || "").split(/\s*\+\s*/).filter(Boolean);
-      return parts.map(part => {
-        const m = part.match(/^(.+?)\s*\(([^×x]+?)\s*[×x]\s*(\d+)\)\s*$/);
-        if (m) {
-          return { name: m[1].trim(), spec: m[2].trim(), qty: Number(m[3]) || 1 };
-        }
-        return { name: part.trim(), spec: "", qty: "" };
+    if (Array.isArray(o.items) && o.items.length > 0) {
+      return o.items.map(it => {
+        const qty = Number(it.qty || it.soLuong) || 1;
+        const price = Number(it.price || it.donGia) || lookupProductPriceForItem(it.maGao, it.name || it.loaiGao, it.spec || it.donViTinh);
+        const sub = Number(it.sub || it.thanhTien) || (price * qty);
+        return { name: it.name || it.loaiGao || "", spec: it.spec || it.donViTinh || "", qty, price, sub };
       });
     }
-    return [{ name: o.loaiGao || "", spec: o.donViTinh || "", qty: o.soLuong || 1, price: o.donGia || 0, sub: o.tamTinh || 0 }];
+    if (isComboOrder(o)) {
+      const codes = String(o.maGao || "").split(",").map(s => s.trim()).filter(Boolean);
+      const parts = String(o.loaiGao || "").split(/\s*\+\s*/).filter(Boolean);
+      const items = parts.map((part, idx) => {
+        const m = part.match(/^(.+?)\s*\(([^×x]+?)\s*[×x]\s*(\d+)\)\s*$/);
+        const name = m ? m[1].trim() : part.trim();
+        const spec = m ? m[2].trim() : "";
+        const qty = m ? (Number(m[3]) || 1) : 1;
+        const price = lookupProductPriceForItem(codes[idx] || "", name, spec);
+        const sub = price > 0 ? (price * qty) : 0;
+        return { name, spec, qty, price, sub };
+      });
+      const tam = Number(o.tamTinh) || 0;
+      const missing = items.filter(it => !it.sub);
+      if (missing.length === 1 && tam > 0) {
+        const knownSum = items.reduce((s, it) => s + (it.sub || 0), 0);
+        const rem = Math.max(0, tam - knownSum);
+        missing[0].sub = rem;
+        missing[0].price = missing[0].qty > 0 ? Math.round(rem / missing[0].qty) : rem;
+      }
+      return items;
+    }
+    const qty = Number(o.soLuong) || 1;
+    const unitPrice = Number(o.donGia) || lookupProductPriceForItem(o.maGao, o.loaiGao, o.donViTinh);
+    const sub = Number(o.tamTinh) || (unitPrice * qty);
+    const finalPrice = unitPrice || (qty > 0 ? Math.round(sub / qty) : 0);
+    return [{ name: o.loaiGao || "", spec: o.donViTinh || "", qty, price: finalPrice, sub }];
   }
 
   function buildOrderSlipHtml(o, fmt, includeQr) {
@@ -2104,13 +2157,16 @@
     const kmDb = Number(o.kmDacBiet) || 0;
     const cleanNote = String(o.ghiChu || "").replace(/^\[Khách tự đặt\]\s*/i, "").trim();
 
-    const rowsHtml = items.map(it =>
-      '<tr>' +
-        '<td><b>' + esc(it.name) + '</b>' + (it.spec ? '<div style="font-size:11px;color:#475569">' + esc(it.spec) + '</div>' : '') + '</td>' +
-        '<td style="text-align:center;font-weight:800">' + (it.qty !== "" ? it.qty : "-") + '</td>' +
-        '<td style="text-align:right;font-weight:700">' + (it.sub ? vnd(it.sub) : "") + '</td>' +
-      '</tr>'
-    ).join("");
+    const rowsHtml = items.map(it => {
+      const subParts = [];
+      if (it.spec) subParts.push(esc(it.spec));
+      if (it.price > 0) subParts.push(vnd(it.price));
+      return '<tr>' +
+        '<td><b>' + esc(it.name) + '</b>' + (subParts.length ? '<div style="font-size:11px;color:#475569">' + subParts.join(" × ") + '</div>' : '') + '</td>' +
+        '<td style="text-align:center;font-weight:800;white-space:nowrap">' + (it.qty !== "" ? it.qty : "-") + '</td>' +
+        '<td style="text-align:right;font-weight:800;white-space:nowrap">' + (it.sub > 0 ? vnd(it.sub) : "-") + '</td>' +
+      '</tr>';
+    }).join("");
 
     let qrSection = "";
     if (includeQr && Number(o.thanhTien) > 0) {
@@ -2125,23 +2181,17 @@
       }
     }
 
-    const headerHtml = (fmt === "a5")
-      ? '<div class="slip-head-a5">' +
-          '<img class="slip-logo-a5" src="logo.png" alt="Logo Gạo Ơi!" onerror="this.style.display=\'none\'">' +
-          '<div class="slip-head-info">' +
-            '<div class="slip-shop">' + esc(shopName) + '</div>' +
-            '<div class="slip-tagline">Hết gạo kiếm em • ST25 nguyên chất không pha trộn</div>' +
-            '<div class="slip-sub">📍 ' + esc(addr) + '</div>' +
-            '<div class="slip-sub"><b>📞 Hotline / Zalo: ' + esc(zalo) + '</b></div>' +
-          '</div>' +
-        '</div>'
-      : '<div class="slip-head-k80">' +
-          '<img class="slip-logo-k80" src="logo.png" alt="Logo Gạo Ơi!" onerror="this.style.display=\'none\'">' +
+    const isA5 = fmt === "a5";
+    const headerHtml =
+      '<div class="slip-head-row ' + (isA5 ? 'is-a5' : 'is-k80') + '">' +
+        '<img class="' + (isA5 ? 'slip-logo-a5' : 'slip-logo-k80') + '" src="logo.png" alt="Logo Gạo Ơi!" onerror="this.style.display=\'none\'">' +
+        '<div class="slip-head-info">' +
           '<div class="slip-shop">' + esc(shopName) + '</div>' +
-          '<div class="slip-tagline">ST25 nguyên chất không pha trộn</div>' +
-          '<div class="slip-sub">' + esc(addr) + '</div>' +
-          '<div class="slip-sub"><b>Hotline / Zalo: ' + esc(zalo) + '</b></div>' +
-        '</div>';
+          '<div class="slip-tagline">' + (isA5 ? 'Hết gạo kiếm em • ST25 nguyên chất không pha trộn' : 'ST25 nguyên chất không pha trộn') + '</div>' +
+          '<div class="slip-sub">' + (isA5 ? '📍 ' : '') + esc(addr) + '</div>' +
+          '<div class="slip-sub"><b>' + (isA5 ? '📞 ' : '') + 'Hotline / Zalo: ' + esc(zalo) + '</b></div>' +
+        '</div>' +
+      '</div>';
 
     return '<div class="slip-box mode-' + fmt + '">' +
       headerHtml +
