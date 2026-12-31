@@ -427,6 +427,55 @@
       #printArea.print-a5 .slip-box { max-width: 148mm !important; font-size: 13px !important; }
       #printArea * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
     }
+
+    /* ===== THANH THÔNG TIN GIAO HÀNG GỌN & HỒ SƠ KHÁCH (v3.3) ===== */
+    .delivery-bar {
+      background: linear-gradient(135deg, #eef9f2 0%, #fffdf5 100%);
+      border: 1.5px solid #9cd1b4; border-radius: 14px;
+      padding: 10px 12px; margin-bottom: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      cursor: pointer; box-shadow: 0 2px 6px rgba(40, 99, 70, 0.08);
+    }
+    .delivery-bar.missing {
+      background: linear-gradient(135deg, #fff7ed 0%, #fef9e3 100%);
+      border: 1.5px dashed #ea580c;
+    }
+    .db-left { flex: 1; min-width: 0; }
+    .db-top { font-size: 13px; font-weight: 800; color: var(--green-dark); display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .delivery-bar.missing .db-top { color: #c2410c; }
+    .db-addr { font-size: 12px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .db-btn {
+      background: var(--green); color: #fef9c3; border: none; border-radius: 9px;
+      padding: 7px 11px; font-size: 12px; font-weight: 800; white-space: nowrap; flex-shrink: 0; cursor: pointer;
+    }
+    .delivery-bar.missing .db-btn { background: #ea580c; color: #fff; }
+
+    .checkout-mini {
+      margin-top: 12px; padding-top: 11px; border-top: 1.5px dashed #ead9a6;
+    }
+    .pay-pills { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 9px; }
+    .pay-pill {
+      border: 1.5px solid #dfd2aa; background: #fffdf6; color: var(--brown-ink);
+      border-radius: 11px; padding: 9px 8px; font-size: 12.5px; font-weight: 800;
+      cursor: pointer; text-align: center;
+    }
+    .pay-pill.active {
+      border-color: var(--green); background: #eef8f2; color: var(--green-dark);
+      box-shadow: 0 0 0 1.5px rgba(40, 99, 70, 0.2);
+    }
+    .profile-saved-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #dcfce7; color: #166534; border: 1px solid #86efac;
+      font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 99px;
+    }
+    .profile-unsaved-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #ffedd5; color: #c2410c; border: 1px solid #fdba74;
+      font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 99px;
+    }
+    .modal-form { text-align: left; }
+    .modal-form label { margin-top: 9px; font-size: 12.5px; }
+    .modal-form input, .modal-form select { padding: 10px 12px; font-size: 15px; }
   </style>
 </head>
 <body>
@@ -460,12 +509,20 @@
     <div style="font-size:14px;color:var(--muted);font-weight:600">Đang tải bảng giá gạo ST25 & ưu đãi khai trương...</div>
   </div>
 
-  <!-- TAB 1: KHÁCH CHỌN GẠO & TỰ ĐỘNG ÁP KHUYẾN MÃI ĐỒNG THỜI -->
+  <!-- TAB 1: CHỈ CHỌN GẠO & ĐẶT ĐƠN NHANH -->
   <div id="tabShop" class="hidden">
+    <div id="deliveryBar" class="delivery-bar missing" onclick="openProfileModal(false)">
+      <div class="db-left">
+        <div class="db-top" id="dbTop">📍 Chưa lưu thông tin nhận gạo</div>
+        <div class="db-addr" id="dbAddr">Nhập 1 lần — tự nhớ trên điện thoại này cho các lần sau</div>
+      </div>
+      <button type="button" class="db-btn" id="dbBtn">Nhập ngay</button>
+    </div>
+
     <form id="orderForm" onsubmit="submitPublicOrder(event)">
       <div class="card">
         <div class="sec-head">
-          <span class="sec-title">1. Chọn gạo ST25 (5kg / 10kg / 20kg)</span>
+          <span class="sec-title">🌾 Chọn gạo ST25 (5kg / 10kg / 20kg)</span>
         </div>
 
         <div class="cat-tabs" id="catTabs">
@@ -500,33 +557,19 @@
             🖨️ Xem / In thử phiếu đơn hàng
           </button>
         </div>
-      </div>
 
-      <div class="card">
-        <div class="sec-head"><span class="sec-title">2. Thông tin giao gạo</span></div>
-
-        <label>Số điện thoại nhận hàng * (tự kiểm tra tặng 2kg đơn đầu tiên)</label>
-        <input type="tel" id="sdt" inputmode="numeric" placeholder="VD: 0987766092" required oninput="onCustomerPhoneInput()">
-        <div id="sdtCheckHint" class="sdt-check-hint"></div>
-
-        <label>Tên người nhận *</label>
-        <input type="text" id="tenKhach" placeholder="VD: Chị Lan / Anh Minh" required>
-
-        <label>Địa chỉ giao hàng chi tiết *</label>
-        <input type="text" id="diaChi" placeholder="Số nhà, tên đường, phường, quận..." required>
-
-        <label>Hình thức thanh toán</label>
-        <select id="hinhThucTT">
-          <option value="Tiền mặt (COD)">Tiền mặt khi nhận gạo (COD)</option>
-          <option value="ZaloPay / VietQR">Chuyển khoản VietQR / ZaloPay</option>
-        </select>
-
-        <label>Ghi chú giao hàng (không bắt buộc)</label>
-        <textarea id="ghiChu" rows="2" placeholder="VD: Giao sau 17h, gọi trước 15 phút..."></textarea>
-
-        <button type="submit" id="btnSubmit" class="btn-primary">GỬI ĐƠN ĐẶT GẠO NGAY</button>
-        <div style="text-align:center;font-size:12px;color:var(--muted);margin-top:8px">
-          Đơn hàng sẽ ở trạng thái <b>Chờ duyệt</b> — chị Phi sẽ liên hệ xác nhận giao hàng ngay.
+        <div class="checkout-mini">
+          <div style="font-size:12px;font-weight:800;color:var(--brown-ink);margin-bottom:6px">Thanh toán khi giao:</div>
+          <div class="pay-pills">
+            <button type="button" id="payCodBtn" class="pay-pill active" onclick="setOrderPayMethod('Tiền mặt (COD)')">💵 Tiền mặt (COD)</button>
+            <button type="button" id="payQrBtn" class="pay-pill" onclick="setOrderPayMethod('ZaloPay / VietQR')">📱 VietQR / ZaloPay</button>
+          </div>
+          <input type="hidden" id="hinhThucTT" value="Tiền mặt (COD)">
+          <input type="text" id="ghiChu" placeholder="📝 Ghi chú giao hàng (không bắt buộc, VD: giao sau 17h...)" style="padding:10px 12px;font-size:14.5px">
+          <button type="submit" id="btnSubmit" class="btn-primary">GỬI ĐƠN ĐẶT GẠO NGAY</button>
+          <div style="text-align:center;font-size:12px;color:var(--muted);margin-top:8px">
+            Đơn hàng sẽ ở trạng thái <b>Chờ duyệt</b> — chị Phi sẽ liên hệ xác nhận giao hàng ngay.
+          </div>
         </div>
       </div>
     </form>
@@ -540,7 +583,44 @@
     <div id="myOrdersList"></div>
   </div>
 
-  <!-- TAB 3: THÔNG TIN CỬA HÀNG -->
+  <!-- TAB 3: THÔNG TIN KHÁCH HÀNG (LƯU CỤC BỘ TRÊN ĐIỆN THOẠI) -->
+  <div id="tabProfile" class="hidden">
+    <form class="card" onsubmit="saveProfileFromTab(event)">
+      <div class="sec-head">
+        <span class="sec-title">👤 Thông tin giao gạo của bạn</span>
+        <span id="profileStatusBadge" class="profile-unsaved-badge">Chưa lưu</span>
+      </div>
+      <div style="font-size:12.5px;color:var(--muted);line-height:1.45;margin-bottom:10px">
+        Thông tin dưới đây được <b>lưu riêng trên chính điện thoại này</b>. Lần sau mở lại, bạn chỉ cần chọn gạo và bấm đặt mà không phải nhập lại.
+      </div>
+
+      <label>Số điện thoại nhận hàng * (tự kiểm tra tặng 2kg đơn đầu)</label>
+      <input type="tel" id="sdt" inputmode="numeric" placeholder="VD: 0987766092" required oninput="onCustomerPhoneInput()">
+      <div id="sdtCheckHint" class="sdt-check-hint"></div>
+
+      <label>Tên người nhận *</label>
+      <input type="text" id="tenKhach" placeholder="VD: Chị Lan / Anh Minh" required>
+
+      <label>Địa chỉ giao hàng chi tiết *</label>
+      <input type="text" id="diaChi" placeholder="Số nhà, tên đường, phường, quận..." required>
+
+      <label>Hình thức thanh toán mặc định</label>
+      <select id="profHinhThucTT">
+        <option value="Tiền mặt (COD)">Tiền mặt khi nhận gạo (COD)</option>
+        <option value="ZaloPay / VietQR">Chuyển khoản VietQR / ZaloPay</option>
+      </select>
+
+      <label>Ghi chú giao hàng quen thuộc (không bắt buộc)</label>
+      <input type="text" id="profGhiChu" placeholder="VD: Gọi trước 15 phút, gửi bảo vệ...">
+
+      <button type="submit" class="btn-primary">💾 LƯU THÔNG TIN & VÀO CHỌN GẠO</button>
+      <button type="button" id="btnClearProfile" class="btn-soft hidden" style="width:100%;justify-content:center;margin-top:9px;padding:10px;color:#b91c1c;border-color:#fecaca;background:#fef2f2" onclick="clearSavedProfile()">
+        🗑️ Xóa thông tin đã lưu trên máy này
+      </button>
+    </form>
+  </div>
+
+  <!-- TAB 4: THÔNG TIN CỬA HÀNG -->
   <div id="tabStore" class="hidden">
     <div class="card" style="text-align:center;background:linear-gradient(180deg,#fef6d8 0%,#ffffff 45%)">
       <img src="logo.png" alt="Logo Gạo Ơi!" style="width:98px;height:98px;border-radius:50%;border:3px solid #fffdf5;box-shadow:0 5px 14px rgba(26,68,48,0.25);margin-bottom:8px" onerror="this.style.display='none'">
@@ -572,7 +652,7 @@
     </div>
 
     <div style="text-align:center;padding:6px 0 10px">
-      <a href="admin.html" style="font-size:12px;color:#8c8266;text-decoration:none">🔒 Quản trị cửa hàng (Dành cho chủ shop) • v3.2</a>
+      <a href="admin.html" style="font-size:12px;color:#8c8266;text-decoration:none">🔒 Quản trị cửa hàng (Dành cho chủ shop) • v3.3</a>
     </div>
   </div>
 </div>
@@ -643,9 +723,42 @@
 
 <div id="printArea"></div>
 
+<!-- MODAL THIẾT LẬP / SỬA NHANH THÔNG TIN KHÁCH (LƯU CỤC BỘ) -->
+<div id="profileModal" class="modal-bg hidden" onclick="if(event.target===this) closeProfileModal()">
+  <div class="modal" style="max-width:440px">
+    <div style="font-size:34px;line-height:1">📍</div>
+    <h2 id="pmTitle" style="margin:6px 0 4px;font-size:18px;color:var(--green-dark)">Lưu địa chỉ giao gạo 1 lần</h2>
+    <div id="pmDesc" style="font-size:12.5px;color:var(--muted);line-height:1.45;margin-bottom:10px">
+      Nhập 1 lần duy nhất để tự lưu trên điện thoại này — lần sau mở lại chỉ cần chọn gạo và bấm đặt!
+    </div>
+    <form class="modal-form" onsubmit="saveProfileFromModal(event)">
+      <label style="margin-top:0">Số điện thoại nhận hàng * (tự kiểm tra tặng 2kg đơn đầu)</label>
+      <input type="tel" id="pmSdt" inputmode="numeric" placeholder="VD: 0987766092" required>
+
+      <label>Tên người nhận *</label>
+      <input type="text" id="pmTen" placeholder="VD: Chị Lan / Anh Minh" required>
+
+      <label>Địa chỉ giao hàng chi tiết *</label>
+      <input type="text" id="pmDiaChi" placeholder="Số nhà, tên đường, phường, quận..." required>
+
+      <label>Thanh toán mặc định</label>
+      <select id="pmPay">
+        <option value="Tiền mặt (COD)">Tiền mặt khi nhận gạo (COD)</option>
+        <option value="ZaloPay / VietQR">Chuyển khoản VietQR / ZaloPay</option>
+      </select>
+
+      <button type="submit" id="pmSubmitBtn" class="btn-primary" style="margin-top:14px">💾 Lưu vào máy & Chọn gạo</button>
+      <button type="button" id="pmSkipBtn" class="btn-soft" style="width:100%;justify-content:center;margin-top:8px;padding:11px" onclick="closeProfileModal()">
+        Để sau, xem bảng giá gạo trước
+      </button>
+    </form>
+  </div>
+</div>
+
 <div class="bottom-nav">
   <button id="navShop" class="nav-btn active" onclick="switchTab('shop')"><span class="ico">🌾</span><span>Đặt Gạo</span></button>
   <button id="navMyOrders" class="nav-btn" onclick="switchTab('myOrders')"><span class="ico">📦</span><span>Đơn Của Tôi</span></button>
+  <button id="navProfile" class="nav-btn" onclick="switchTab('profile')"><span class="ico">👤</span><span>Thông Tin</span></button>
   <button id="navStore" class="nav-btn" onclick="switchTab('store')"><span class="ico">🏪</span><span>Cửa Hàng</span></button>
 </div>
 
@@ -673,6 +786,8 @@
   let LAST_RECEIPT = "";
   let PHONE_DEBOUNCE = null;
   let FIRST_ORDER_STATE = { phone: "", status: "idle", isFirstOrder: false, orderCount: 0 };
+  let CUSTOMER_PROFILE = { sdt: "", tenKhach: "", diaChi: "", hinhThucTT: "Tiền mặt (COD)", ghiChu: "" };
+  let _pendingSubmitAfterProfile = false;
 
   const DEMO_PUBLIC = {
     products: [
@@ -868,18 +983,8 @@
         (APP.config.Link_ZaloPay_Hoac_VietQR || "TPB-0899992978") + " • " + (APP.config.Chu_Tai_Khoan || "NGUYEN THI YEN PHI");
     }
 
-    let savedPhone = "";
-    try {
-      const saved = JSON.parse(localStorage.getItem(PROFILE_KEY) || "null");
-      if (saved) {
-        if (saved.sdt && !document.getElementById("sdt").value) {
-          document.getElementById("sdt").value = saved.sdt;
-          savedPhone = saved.sdt;
-        }
-        if (saved.tenKhach && !document.getElementById("tenKhach").value) document.getElementById("tenKhach").value = saved.tenKhach;
-        if (saved.diaChi && !document.getElementById("diaChi").value) document.getElementById("diaChi").value = saved.diaChi;
-      }
-    } catch (e) {}
+    loadSavedProfile();
+    syncProfileToUI();
 
     renderProductGrid();
     renderCart();
@@ -889,9 +994,219 @@
     document.getElementById("loadingView").classList.add("hidden");
     switchTab("shop");
 
-    if (savedPhone && normalizePhone(savedPhone).length >= 9) {
-      checkFirstOrderPhone(savedPhone, false);
+    if (CUSTOMER_PROFILE.sdt && normalizePhone(CUSTOMER_PROFILE.sdt).length >= 9) {
+      checkFirstOrderPhone(CUSTOMER_PROFILE.sdt, false);
+    } else {
+      // Khách mở lần đầu chưa có thông tin lưu cục bộ -> mở hộp thoại nhập trước (có nút bỏ qua để xem giá)
+      openProfileModal(false, true);
     }
+  }
+
+  /* ==================== LƯU & ĐỒNG BỘ HỒ SƠ KHÁCH CỤC BỘ (localStorage) ==================== */
+  function isProfileComplete(p) {
+    const prof = p || CUSTOMER_PROFILE;
+    return normalizePhone(prof.sdt).length >= 9 &&
+           String(prof.tenKhach || "").trim().length > 0 &&
+           String(prof.diaChi || "").trim().length > 0;
+  }
+
+  function loadSavedProfile() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(PROFILE_KEY) || "null");
+      if (saved && typeof saved === "object") {
+        CUSTOMER_PROFILE = {
+          sdt: normalizePhone(saved.sdt || ""),
+          tenKhach: String(saved.tenKhach || "").trim(),
+          diaChi: String(saved.diaChi || "").trim(),
+          hinhThucTT: saved.hinhThucTT === "ZaloPay / VietQR" ? "ZaloPay / VietQR" : "Tiền mặt (COD)",
+          ghiChu: String(saved.ghiChu || "").trim()
+        };
+      }
+    } catch (e) {}
+  }
+
+  function persistProfile(next) {
+    CUSTOMER_PROFILE = {
+      sdt: normalizePhone(next.sdt || ""),
+      tenKhach: String(next.tenKhach || "").trim(),
+      diaChi: String(next.diaChi || "").trim(),
+      hinhThucTT: next.hinhThucTT === "ZaloPay / VietQR" ? "ZaloPay / VietQR" : "Tiền mặt (COD)",
+      ghiChu: String(next.ghiChu || "").trim()
+    };
+    try {
+      localStorage.setItem(PROFILE_KEY, JSON.stringify(CUSTOMER_PROFILE));
+    } catch (e) {}
+    syncProfileToUI();
+  }
+
+  function setOrderPayMethod(method) {
+    const m = method === "ZaloPay / VietQR" ? "ZaloPay / VietQR" : "Tiền mặt (COD)";
+    const hiddenEl = document.getElementById("hinhThucTT");
+    if (hiddenEl) hiddenEl.value = m;
+    const codBtn = document.getElementById("payCodBtn");
+    const qrBtn = document.getElementById("payQrBtn");
+    if (codBtn) codBtn.classList.toggle("active", m === "Tiền mặt (COD)");
+    if (qrBtn) qrBtn.classList.toggle("active", m === "ZaloPay / VietQR");
+  }
+
+  function syncProfileToUI() {
+    const sdtEl = document.getElementById("sdt");
+    const tenEl = document.getElementById("tenKhach");
+    const dcEl = document.getElementById("diaChi");
+    const payProfEl = document.getElementById("profHinhThucTT");
+    const noteProfEl = document.getElementById("profGhiChu");
+    const noteOrderEl = document.getElementById("ghiChu");
+
+    if (sdtEl) sdtEl.value = CUSTOMER_PROFILE.sdt || "";
+    if (tenEl) tenEl.value = CUSTOMER_PROFILE.tenKhach || "";
+    if (dcEl) dcEl.value = CUSTOMER_PROFILE.diaChi || "";
+    if (payProfEl) payProfEl.value = CUSTOMER_PROFILE.hinhThucTT || "Tiền mặt (COD)";
+    if (noteProfEl) noteProfEl.value = CUSTOMER_PROFILE.ghiChu || "";
+    if (noteOrderEl && !noteOrderEl.value && CUSTOMER_PROFILE.ghiChu) {
+      noteOrderEl.value = CUSTOMER_PROFILE.ghiChu;
+    }
+    setOrderPayMethod(CUSTOMER_PROFILE.hinhThucTT || "Tiền mặt (COD)");
+
+    const complete = isProfileComplete();
+    const bar = document.getElementById("deliveryBar");
+    const dbTop = document.getElementById("dbTop");
+    const dbAddr = document.getElementById("dbAddr");
+    const dbBtn = document.getElementById("dbBtn");
+    if (bar && dbTop && dbAddr && dbBtn) {
+      bar.classList.toggle("missing", !complete);
+      if (complete) {
+        dbTop.textContent = "🚚 Giao đến: " + CUSTOMER_PROFILE.tenKhach + " • " + CUSTOMER_PROFILE.sdt;
+        dbAddr.textContent = "📍 " + CUSTOMER_PROFILE.diaChi;
+        dbBtn.textContent = "✏️ Đổi";
+      } else {
+        dbTop.textContent = "📍 Chưa lưu thông tin nhận gạo";
+        dbAddr.textContent = "Nhập 1 lần — tự nhớ trên điện thoại này cho các lần sau";
+        dbBtn.textContent = "Nhập ngay";
+      }
+    }
+
+    const badge = document.getElementById("profileStatusBadge");
+    const clearBtn = document.getElementById("btnClearProfile");
+    if (badge) {
+      badge.className = complete ? "profile-saved-badge" : "profile-unsaved-badge";
+      badge.textContent = complete ? "✓ Đã lưu trên máy" : "Chưa lưu";
+    }
+    if (clearBtn) {
+      clearBtn.classList.toggle("hidden", !complete && !CUSTOMER_PROFILE.sdt);
+    }
+  }
+
+  function openProfileModal(submitAfter, isFirstWelcome) {
+    _pendingSubmitAfterProfile = !!submitAfter;
+    document.getElementById("pmSdt").value = CUSTOMER_PROFILE.sdt || "";
+    document.getElementById("pmTen").value = CUSTOMER_PROFILE.tenKhach || "";
+    document.getElementById("pmDiaChi").value = CUSTOMER_PROFILE.diaChi || "";
+    document.getElementById("pmPay").value = CUSTOMER_PROFILE.hinhThucTT || "Tiền mặt (COD)";
+
+    const titleEl = document.getElementById("pmTitle");
+    const descEl = document.getElementById("pmDesc");
+    const btnEl = document.getElementById("pmSubmitBtn");
+    const skipEl = document.getElementById("pmSkipBtn");
+
+    if (submitAfter) {
+      titleEl.textContent = "Nhập địa chỉ nhận gạo để gửi đơn";
+      descEl.textContent = "Chỉ cần nhập 1 lần duy nhất — máy sẽ tự lưu lại để lần sau đặt gạo cực nhanh!";
+      btnEl.textContent = "💾 Lưu vào máy & Gửi đơn ngay";
+      skipEl.textContent = "Quay lại giỏ hàng";
+    } else if (isFirstWelcome) {
+      titleEl.textContent = "Chào bạn đến với Gạo Ơi!";
+      descEl.textContent = "Lưu trước SĐT và địa chỉ trên điện thoại này để hệ thống tự kiểm tra quà tặng 2kg đơn đầu & lần sau khỏi phải nhập lại.";
+      btnEl.textContent = "💾 Lưu vào máy & Chọn gạo";
+      skipEl.textContent = "Để sau, xem bảng giá gạo trước";
+    } else {
+      titleEl.textContent = "Cập nhật thông tin nhận gạo";
+      descEl.textContent = "Thay đổi của bạn sẽ tự lưu cục bộ trên điện thoại này cho những lần đặt tiếp theo.";
+      btnEl.textContent = "💾 Lưu thay đổi";
+      skipEl.textContent = "Đóng";
+    }
+
+    document.getElementById("profileModal").classList.remove("hidden");
+  }
+
+  function closeProfileModal() {
+    _pendingSubmitAfterProfile = false;
+    document.getElementById("profileModal").classList.add("hidden");
+  }
+
+  function saveProfileFromModal(e) {
+    e.preventDefault();
+    const sdt = normalizePhone(document.getElementById("pmSdt").value);
+    const tenKhach = document.getElementById("pmTen").value.trim();
+    const diaChi = document.getElementById("pmDiaChi").value.trim();
+    const hinhThucTT = document.getElementById("pmPay").value;
+
+    if (sdt.length < 9) {
+      showToast("⚠️ Vui lòng nhập đúng số điện thoại (10 số)!");
+      document.getElementById("pmSdt").focus();
+      return;
+    }
+    if (!tenKhach || !diaChi) {
+      showToast("⚠️ Vui lòng nhập đủ tên và địa chỉ giao hàng!");
+      return;
+    }
+
+    const shouldSubmit = _pendingSubmitAfterProfile;
+    const prevSdt = CUSTOMER_PROFILE.sdt;
+    persistProfile({
+      sdt: sdt,
+      tenKhach: tenKhach,
+      diaChi: diaChi,
+      hinhThucTT: hinhThucTT,
+      ghiChu: CUSTOMER_PROFILE.ghiChu
+    });
+    closeProfileModal();
+    showToast("✓ Đã lưu thông tin trên điện thoại này!");
+
+    if (sdt !== prevSdt || FIRST_ORDER_STATE.phone !== sdt) {
+      checkFirstOrderPhone(sdt, !shouldSubmit).then(() => {
+        if (shouldSubmit) submitPublicOrder();
+      });
+    } else if (shouldSubmit) {
+      submitPublicOrder();
+    }
+  }
+
+  function saveProfileFromTab(e) {
+    e.preventDefault();
+    const sdt = normalizePhone(document.getElementById("sdt").value);
+    const tenKhach = document.getElementById("tenKhach").value.trim();
+    const diaChi = document.getElementById("diaChi").value.trim();
+    const hinhThucTT = document.getElementById("profHinhThucTT").value;
+    const ghiChu = document.getElementById("profGhiChu").value.trim();
+
+    if (sdt.length < 9) {
+      showToast("⚠️ Vui lòng nhập đúng số điện thoại (10 số)!");
+      document.getElementById("sdt").focus();
+      return;
+    }
+    if (!tenKhach || !diaChi) {
+      showToast("⚠️ Vui lòng nhập đầy đủ tên và địa chỉ giao hàng!");
+      return;
+    }
+
+    persistProfile({ sdt, tenKhach, diaChi, hinhThucTT, ghiChu });
+    showToast("✓ Đã lưu vào máy! Lần sau bạn không cần nhập lại.");
+    checkFirstOrderPhone(sdt, false);
+    switchTab("shop");
+  }
+
+  function clearSavedProfile() {
+    if (!confirm("Xóa thông tin giao hàng đã lưu trên điện thoại này?")) return;
+    try { localStorage.removeItem(PROFILE_KEY); } catch (e) {}
+    CUSTOMER_PROFILE = { sdt: "", tenKhach: "", diaChi: "", hinhThucTT: "Tiền mặt (COD)", ghiChu: "" };
+    FIRST_ORDER_STATE = { phone: "", status: "idle", isFirstOrder: false, orderCount: 0 };
+    const noteOrderEl = document.getElementById("ghiChu");
+    if (noteOrderEl) noteOrderEl.value = "";
+    const hint = document.getElementById("sdtCheckHint");
+    if (hint) hint.textContent = "";
+    syncProfileToUI();
+    updatePromosAndSummary();
+    showToast("✓ Đã xóa thông tin đã lưu trên máy này");
   }
 
   /* ==================== KIỂM TRA SĐT ĐƠN ĐẦU TIÊN (TẶNG 2KG CÙNG LOẠI) ==================== */
@@ -900,9 +1215,10 @@
   }
 
   function syncQuickPhone(val) {
-    document.getElementById("sdt").value = val;
     const norm = normalizePhone(val);
+    document.getElementById("sdt").value = val;
     if (norm.length >= 10) {
+      CUSTOMER_PROFILE.sdt = norm;
       clearTimeout(PHONE_DEBOUNCE);
       PHONE_DEBOUNCE = setTimeout(() => checkFirstOrderPhone(norm, true), 350);
     }
@@ -910,13 +1226,14 @@
 
   function runQuickPhoneCheck() {
     const inp = document.getElementById("firstCheckPhone");
-    const raw = inp ? inp.value : document.getElementById("sdt").value;
+    const raw = inp ? inp.value : (CUSTOMER_PROFILE.sdt || document.getElementById("sdt").value);
     const norm = normalizePhone(raw);
     if (norm.length < 9) {
       showToast("⚠️ Vui lòng nhập đủ 10 số điện thoại để kiểm tra!");
       if (inp) inp.focus();
       return;
     }
+    CUSTOMER_PROFILE.sdt = norm;
     document.getElementById("sdt").value = norm;
     checkFirstOrderPhone(norm, true);
   }
@@ -978,7 +1295,7 @@
         if (!res.ok) throw new Error(res.error || "Không kiểm tra được SĐT");
       }
 
-      if (normalizePhone(document.getElementById("sdt").value) !== norm) return;
+      const activePhone = normalizePhone(CUSTOMER_PROFILE.sdt || document.getElementById("sdt").value); if (activePhone && activePhone !== norm) return;
 
       FIRST_ORDER_STATE = {
         phone: norm,
@@ -1098,7 +1415,7 @@
     if (!k || k.maKM === "KM-NONE") return { ok: true, reason: "", cls: "ok", btnText: "" };
 
     if (isFirstOrderPromo(k)) {
-      const curPhone = normalizePhone(document.getElementById("sdt").value);
+      const curPhone = normalizePhone(CUSTOMER_PROFILE.sdt || document.getElementById("sdt").value);
       if (curPhone.length < 9 || FIRST_ORDER_STATE.status === "idle") {
         return {
           ok: false,
@@ -1255,7 +1572,7 @@
       return;
     }
 
-    const curSdtRaw = document.getElementById("sdt").value || "";
+    const curSdtRaw = CUSTOMER_PROFILE.sdt || document.getElementById("sdt").value || "";
     const appliedSet = autoRes.appliedCodes || [];
     let appliedCount = 0;
 
@@ -1330,22 +1647,22 @@
   }
 
   async function submitPublicOrder(e) {
-    e.preventDefault();
+    if (e && e.preventDefault) e.preventDefault();
     if (!CART.length) {
       showToast("⚠️ Bạn chưa chọn loại gạo nào!");
       document.getElementById("productGrid").scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
 
-    const sdt = normalizePhone(document.getElementById("sdt").value);
-    if (sdt.length < 9) {
-      showToast("⚠️ Vui lòng nhập đúng số điện thoại (10 số)!");
-      document.getElementById("sdt").focus();
+    if (!isProfileComplete()) {
+      openProfileModal(true, false);
       return;
     }
-    const tenKhach = document.getElementById("tenKhach").value.trim();
-    const diaChi = document.getElementById("diaChi").value.trim();
-    const hinhThucTT = document.getElementById("hinhThucTT").value;
+
+    const sdt = normalizePhone(CUSTOMER_PROFILE.sdt);
+    const tenKhach = CUSTOMER_PROFILE.tenKhach.trim();
+    const diaChi = CUSTOMER_PROFILE.diaChi.trim();
+    const hinhThucTT = document.getElementById("hinhThucTT").value || CUSTOMER_PROFILE.hinhThucTT || "Tiền mặt (COD)";
     const ghiChu = document.getElementById("ghiChu").value.trim();
 
     const btn = document.getElementById("btnSubmit");
@@ -1353,7 +1670,7 @@
     btn.textContent = "Đang gửi đơn hàng...";
 
     try {
-      try { localStorage.setItem(PROFILE_KEY, JSON.stringify({ sdt, tenKhach, diaChi })); } catch (err) {}
+      persistProfile({ sdt, tenKhach, diaChi, hinhThucTT, ghiChu: CUSTOMER_PROFILE.ghiChu });
 
       let res;
       if (IS_DEMO) {
@@ -1565,7 +1882,7 @@
   function closeImgModal() { document.getElementById("imgModal").classList.add("hidden"); }
 
   function switchTab(tab) {
-    const map = { shop: ["tabShop", "navShop"], myOrders: ["tabMyOrders", "navMyOrders"], store: ["tabStore", "navStore"] };
+    const map = { shop: ["tabShop", "navShop"], myOrders: ["tabMyOrders", "navMyOrders"], profile: ["tabProfile", "navProfile"], store: ["tabStore", "navStore"] };
     Object.keys(map).forEach(k => {
       document.getElementById(map[k][0]).classList.toggle("hidden", k !== tab);
       document.getElementById(map[k][1]).classList.toggle("active", k === tab);
@@ -1743,9 +2060,9 @@
       isDraft: true,
       maDon: "NHÁP (CHƯA GỬI)",
       ngayGio: new Date().toLocaleString("vi-VN"),
-      tenKhach: document.getElementById("tenKhach").value.trim(),
-      sdt: normalizePhone(document.getElementById("sdt").value),
-      diaChi: document.getElementById("diaChi").value.trim(),
+      tenKhach: CUSTOMER_PROFILE.tenKhach || document.getElementById("tenKhach").value.trim(),
+      sdt: normalizePhone(CUSTOMER_PROFILE.sdt || document.getElementById("sdt").value),
+      diaChi: CUSTOMER_PROFILE.diaChi || document.getElementById("diaChi").value.trim(),
       items: items,
       totalBags: m.totalBags,
       tamTinh: m.tamTinh,
