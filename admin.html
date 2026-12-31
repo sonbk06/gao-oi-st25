@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="app-version" content="4.2">
+  <meta name="app-version" content="4.5">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
@@ -469,6 +469,67 @@
     .inv-notice-amber {
       background: #fffbeb; border: 1.5px solid #f59e0b; border-radius: 12px;
       padding: 10px 12px; margin-bottom: 11px; font-size: 12px; color: #92400e; line-height: 1.45;
+    }
+    /* ===== NHẬP KHO 6 LOẠI CÙNG LÚC & GIÁ VỐN TỰ ĐỘNG (v4.5) ===== */
+    .inv-batch-toolbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      margin: 10px 0 7px; flex-wrap: wrap;
+    }
+    .inv-batch-list { display: flex; flex-direction: column; gap: 7px; margin-bottom: 10px; }
+    .inv-batch-row {
+      background: #fffdf7; border: 1.5px solid #ead9a6; border-radius: 12px;
+      padding: 9px 10px; transition: all 0.14s;
+    }
+    .inv-batch-row.is-active {
+      background: #f2fbf5; border-color: var(--green);
+      box-shadow: 0 0 0 1.5px rgba(40, 99, 70, 0.16);
+    }
+    .inv-batch-row.is-active-minus {
+      background: #fff5f5; border-color: #ef4444;
+      box-shadow: 0 0 0 1.5px rgba(220, 38, 38, 0.14);
+    }
+    .inv-batch-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .inv-batch-info { flex: 1; min-width: 0; }
+    .inv-batch-name { font-size: 13px; font-weight: 800; color: var(--text); line-height: 1.25; }
+    .inv-batch-meta { font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.3; }
+    .inv-batch-stock {
+      display: inline-block; font-size: 10px; font-weight: 800;
+      padding: 1px 6px; border-radius: 99px; margin-left: 4px;
+      background: #eef8f2; color: #166534; border: 1px solid #9cd1b4;
+    }
+    .inv-batch-stock.neg { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
+    .inv-batch-ctrl { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .inv-b-btn {
+      width: 32px; height: 34px; border: 1.5px solid #dfd2aa; background: #fff;
+      color: var(--green-dark); border-radius: 9px; font-size: 17px; font-weight: 900;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .inv-b-btn:active { background: var(--green); color: #fef9c3; border-color: var(--green); }
+    .inv-b-inp {
+      width: 54px !important; height: 34px; padding: 4px 4px !important;
+      text-align: center; font-size: 15px !important; font-weight: 800;
+      border-radius: 9px !important;
+    }
+    .inv-batch-sub {
+      margin-top: 6px; padding-top: 5px; border-top: 1px dashed #d8ceb0;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11.5px; font-weight: 800;
+    }
+    .inv-hist-lines {
+      margin: 6px 0; padding: 6px 8px; border-radius: 9px;
+      background: #ffffff; border: 1px solid #efe4c4;
+    }
+    .inv-hist-line {
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      padding: 4px 0; border-bottom: 1px dashed #f1e8ce; font-size: 12.5px;
+    }
+    .inv-hist-line:last-child { border-bottom: none; padding-bottom: 0; }
+    .inv-line-del {
+      border: none; background: #fee2e2; color: #b91c1c; border-radius: 6px;
+      width: 22px; height: 22px; font-size: 11px; font-weight: 900; cursor: pointer;
+      flex-shrink: 0;
     }
 
     .pin-overlay {
@@ -1028,64 +1089,58 @@
   <!-- TAB KHO: NHẬP HÀNG & KIỂM TRA NHẬP - XUẤT - TỒN KHO (v4.0) -->
   <div id="tabInventory" class="hidden">
     <div id="invBackendNotice" class="inv-notice-amber hidden">
-      ⚠️ <b>Lưu ý:</b> Google Apps Script đang chạy bản cũ chưa có API lưu kho (<code>Code_gs_v42.txt</code>). Hiện tại hệ thống vẫn tính sẵn số lượng <b>Xuất kho</b> từ đơn hàng — hãy dán <b>Code_gs_v42.txt</b> và Deploy <i>Phiên bản mới</i> để lưu phiếu Nhập kho vào tab <code>Nhap_Kho</code>.
+      ⚠️ <b>Lưu ý:</b> Google Apps Script đang chạy bản cũ chưa có API lưu kho (<code>Code_gs_v45.txt</code>). Hiện tại hệ thống vẫn tính sẵn số lượng <b>Xuất kho</b> từ đơn hàng — hãy dán <b>Code_gs_v45.txt</b> và Deploy <i>Phiên bản mới</i> để lưu phiếu Nhập kho vào tab <code>Nhap_Kho</code>.
     </div>
 
     <div id="invNegAlertCard" class="inv-neg-card hidden">
-      <div style="font-size:13px;font-weight:900;color:#b91c1c;margin-bottom:6px">
-        🚨 CẢNH BÁO HÀNG BỊ ÂM TỒN KHO (<span id="invNegCount">0</span> mặt hàng)
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;flex-wrap:wrap">
+        <div style="font-size:13px;font-weight:900;color:#b91c1c">
+          🚨 CẢNH BÁO HÀNG BỊ ÂM TỒN KHO (<span id="invNegCount">0</span> mặt hàng)
+        </div>
+        <button type="button" class="btn-soft btn-reject" style="padding:4px 9px;font-size:11.5px;font-weight:800" onclick="fillAllNegativeRestock()">⚡ Điền nhập bù tất cả</button>
       </div>
       <div id="invNegList"></div>
     </div>
 
-    <!-- FORM NHẬP HÀNG VÀO KHO -->
+    <!-- FORM NHẬP HÀNG VÀO KHO (NHẬP 1 PHIẾU NHIỀU LOẠI GẠO, TỰ NHẢY GIÁ VỐN) -->
     <form id="stockInForm" class="card" onsubmit="submitStockIn(event)">
       <div class="sec-head">
-        <span class="sec-title">📥 Nhập Hàng Vào Kho / Điều Chỉnh</span>
+        <span class="sec-title">📥 Nhập Kho (Nhập 1 phiếu nhiều loại gạo)</span>
       </div>
-
-      <label style="margin-top:0">Chọn loại gạo ST25 *</label>
-      <select id="invSku" required onchange="updateStockInPreview()"></select>
 
       <div class="grid-2">
         <div>
-          <label>Số lượng (bao / túi) *</label>
-          <div class="qty-ctrl">
-            <button type="button" class="qty-btn" onclick="stepInvQty(-1)">−</button>
-            <input type="number" id="invQty" inputmode="numeric" min="1" value="10" required oninput="updateStockInPreview()">
-            <button type="button" class="qty-btn" onclick="stepInvQty(1)">+</button>
-          </div>
-          <div class="quick-chips">
-            <button type="button" class="q-chip" onclick="setInvQty(5)">5</button>
-            <button type="button" class="q-chip" onclick="setInvQty(10)">10</button>
-            <button type="button" class="q-chip" onclick="setInvQty(20)">20</button>
-            <button type="button" class="q-chip" onclick="setInvQty(50)">50</button>
-          </div>
-        </div>
-        <div>
-          <label>Ngày nhập *</label>
+          <label style="margin-top:0">Ngày nhập *</label>
           <input type="date" id="invDate" required>
-          <div id="invKgPreview" class="hint" style="margin-top:6px"></div>
         </div>
-      </div>
-
-      <div class="grid-2">
         <div>
-          <label>Loại phiếu</label>
-          <select id="invType" onchange="updateStockInPreview()">
+          <label style="margin-top:0">Loại phiếu</label>
+          <select id="invType" onchange="updateBatchStockSummary()">
             <option value="Nhập kho">📥 Nhập kho (+)</option>
             <option value="Điều chỉnh giảm">📤 Điều chỉnh giảm (-)</option>
           </select>
         </div>
-        <div>
-          <label>Giá vốn / bao (tùy chọn)</label>
-          <input type="number" id="invCost" inputmode="numeric" min="0" step="1000" value="0" placeholder="VNĐ" oninput="updateStockInPreview()">
+      </div>
+
+      <div class="inv-batch-toolbar">
+        <span style="font-size:11.5px;font-weight:700;color:var(--muted)">Nhập SL bao từng loại (để 0 nếu bỏ qua):</span>
+        <div style="display:flex;gap:5px">
+          <button type="button" id="btnFillAllNegInline" class="btn-soft btn-reject hidden" style="padding:4px 8px;font-size:11px" onclick="fillAllNegativeRestock()">⚡ Bù hàng âm</button>
+          <button type="button" class="btn-soft" style="padding:4px 8px;font-size:11px" onclick="clearBatchStockQty()">↺ Đặt lại 0</button>
         </div>
       </div>
-      <div id="invCostPreview" style="font-size:12px;color:var(--brown-ink);font-weight:700;margin-top:4px"></div>
+
+      <div id="invBatchList" class="inv-batch-list"></div>
+
+      <div id="invBatchSummary" class="summary-box" style="margin-top:8px;padding:11px 13px">
+        <div class="sum-line"><span>Số loại gạo nhập:</span><strong id="invSumTypes">0 loại</strong></div>
+        <div class="sum-line"><span>Tổng số lượng:</span><strong id="invSumQtyKg">0 bao · 0 kg</strong></div>
+        <div class="sum-total" style="font-size:15px"><span>TỔNG GIÁ TRỊ VỐN:</span><span id="invSumCost" style="font-size:19px;font-weight:900;color:#1a4430">0 ₫</span></div>
+        <div style="font-size:11px;color:var(--brown-ink);margin-top:4px">* Giá vốn tự động tính theo <b>Gia_Von_1kg</b> trong sheet <code>Danh_Muc_Gao</code>.</div>
+      </div>
 
       <label>Ghi chú phiếu kho</label>
-      <input type="text" id="invNote" placeholder="VD: Tồn đầu kỳ, nhập lô mới Sóc Trăng, hàng tặng...">
+      <input type="text" id="invNote" placeholder="VD: Tồn đầu năm 2027, nhập lô mới Sóc Trăng...">
 
       <button type="submit" id="btnSubmitStockIn" class="btn-primary">💾 LƯU PHIẾU NHẬP KHO</button>
     </form>
@@ -1305,7 +1360,7 @@
       <button class="btn-soft btn-reject" style="width:100%;justify-content:center;padding:11px" onclick="lockApp()">
         🔒 Khóa ứng dụng / Đổi phiên PIN
       </button>
-      <div style="text-align:center;font-size:11.5px;color:#8c8266;margin-top:10px">Gạo Ơi! Admin • Phiên bản v4.2 (Chi tiết đơn &amp; Quản lý Kho)</div>
+      <div style="text-align:center;font-size:11.5px;color:#8c8266;margin-top:10px">Gạo Ơi! Admin • Phiên bản v4.5 (Nhập kho 6 loại &amp; Giá vốn tự động)</div>
     </div>
   </div>
 </div>
@@ -1462,7 +1517,7 @@
 <div id="toast" class="toast hidden"></div>
 
 <script>
-  const APP_BUILD_ID = "4.2";
+  const APP_BUILD_ID = "4.5";
   let WEB_APP_URL = (window.GAO_OI_WEB_APP_URL || "").trim();
   let IS_DEMO = !WEB_APP_URL || WEB_APP_URL.indexOf("http") !== 0;
   let LAST_UPDATE_CHECK_TS = 0;
@@ -1505,12 +1560,12 @@
 
   const DEMO_DATA = {
     products: [
-      { maGao: "ST25-LT-5KG",  tenGao: "Gạo ST25 Lúa Tôm", quyCach: "Túi 5kg",  donGia: 175000, soKg: 5,  hinhAnh: "img-luatom-5kg.jpg" },
-      { maGao: "ST25-LT-10KG", tenGao: "Gạo ST25 Lúa Tôm", quyCach: "Bao 10kg", donGia: 350000, soKg: 10, hinhAnh: "img-luatom-10kg.jpg" },
-      { maGao: "ST25-LT-20KG", tenGao: "Gạo ST25 Lúa Tôm", quyCach: "Bao 20kg", donGia: 700000, soKg: 20, hinhAnh: "img-luatom-20kg.jpg" },
-      { maGao: "ST25-DL-5KG",  tenGao: "Gạo ST25 Daklak",  quyCach: "Túi 5kg",  donGia: 145000, soKg: 5,  hinhAnh: "img-daklak-5kg.jpg" },
-      { maGao: "ST25-DL-10KG", tenGao: "Gạo ST25 Daklak",  quyCach: "Bao 10kg", donGia: 290000, soKg: 10, hinhAnh: "img-daklak-10kg.jpg" },
-      { maGao: "ST25-DL-20KG", tenGao: "Gạo ST25 Daklak",  quyCach: "Bao 20kg", donGia: 580000, soKg: 20, hinhAnh: "img-daklak-20kg.jpg" }
+      { maGao: "ST25-LT-5KG",  tenGao: "Gạo ST25 Lúa Tôm", quyCach: "Bao 5kg",  donGia: 175000, soKg: 5,  giaVon1Kg: 31000, giaVonBao: 155000, hinhAnh: "img-luatom-5kg.jpg" },
+      { maGao: "ST25-LT-10KG", tenGao: "Gạo ST25 Lúa Tôm", quyCach: "Bao 10kg", donGia: 350000, soKg: 10, giaVon1Kg: 31000, giaVonBao: 310000, hinhAnh: "img-luatom-10kg.jpg" },
+      { maGao: "ST25-LT-20KG", tenGao: "Gạo ST25 Lúa Tôm", quyCach: "Bao 20kg", donGia: 700000, soKg: 20, giaVon1Kg: 31000, giaVonBao: 620000, hinhAnh: "img-luatom-20kg.jpg" },
+      { maGao: "ST25-DL-5KG",  tenGao: "Gạo ST25 Daklak",  quyCach: "Bao 5kg",  donGia: 145000, soKg: 5,  giaVon1Kg: 25000, giaVonBao: 125000, hinhAnh: "img-daklak-5kg.jpg" },
+      { maGao: "ST25-DL-10KG", tenGao: "Gạo ST25 Daklak",  quyCach: "Bao 10kg", donGia: 290000, soKg: 10, giaVon1Kg: 25000, giaVonBao: 250000, hinhAnh: "img-daklak-10kg.jpg" },
+      { maGao: "ST25-DL-20KG", tenGao: "Gạo ST25 Daklak",  quyCach: "Bao 20kg", donGia: 580000, soKg: 20, giaVon1Kg: 25000, giaVonBao: 500000, hinhAnh: "img-daklak-20kg.jpg" }
     ],
     promos: [
       { maKM: "KM-NONE", tenCT: "Không áp dụng", loaiKM: "Không", giaTriGiam: 0, quaTang: "Không", dieuKien: "Mặc định", minKg: 0, minTien: 0, active: true, chiDonDau: false },
@@ -2691,13 +2746,18 @@
 
     renderPromoManagement();
 
-    document.getElementById("priceListBox").innerHTML = APP.products.map(p =>
-      '<div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #f4ecd5">' +
+    document.getElementById("priceListBox").innerHTML = APP.products.map(p => {
+      const c1 = getProductCostPerKg(p);
+      const cBao = getProductCostPerBag(p);
+      return '<div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #f4ecd5">' +
         '<img src="' + esc(getProductImage(p)) + '" alt="" style="width:50px;height:50px;border-radius:10px;object-fit:cover;border:1px solid var(--gold-border);cursor:pointer;flex-shrink:0" onclick="openImgModal(\'' + esc(p.maGao) + '\')" onerror="this.src=\'logo.png\'">' +
-        '<div style="flex:1;min-width:0"><b style="font-size:13.5px">' + esc(p.tenGao) + '</b><div style="font-size:12px;color:var(--muted)">' + esc(p.quyCach) + '</div></div>' +
+        '<div style="flex:1;min-width:0"><b style="font-size:13.5px">' + esc(p.tenGao) + '</b>' +
+          '<div style="font-size:12px;color:var(--muted)">' + esc(p.quyCach) +
+            (c1 > 0 ? (' • Vốn: <b>' + vnd(c1) + '/kg</b> (' + vnd(cBao) + '/bao)') : '') +
+          '</div></div>' +
         '<strong style="color:var(--green-dark);font-size:14.5px;white-space:nowrap">' + vnd(p.donGia) + '</strong>' +
-      '</div>'
-    ).join("");
+      '</div>';
+    }).join("");
   }
 
   function openImgModal(maGao) {
@@ -3534,67 +3594,226 @@
     return { range, rows, totals, negRows, entries };
   }
 
-  function populateInvSkuSelect(rows) {
-    const sel = document.getElementById("invSku");
-    if (!sel) return;
-    const prev = sel.value;
+  let INV_BATCH_QTY = {};
+
+  function getProductCostPerKg(p) {
+    if (!p) return 0;
+    if (Number(p.giaVon1Kg) > 0) return Number(p.giaVon1Kg);
+    const uKg = getProductKg(p);
+    if (Number(p.giaVonBao) > 0 && uKg > 0) return Math.round(Number(p.giaVonBao) / uKg);
+    return 0;
+  }
+
+  function getProductCostPerBag(p) {
+    if (!p) return 0;
+    if (Number(p.giaVonBao) > 0) return Math.round(Number(p.giaVonBao));
+    const c1 = getProductCostPerKg(p);
+    return Math.round(c1 * getProductKg(p));
+  }
+
+  function renderBatchStockForm(rows) {
+    const box = document.getElementById("invBatchList");
+    if (!box) return;
     const stockMap = {};
     (rows || []).forEach(r => { stockMap[r.maGao] = r.curQty; });
+    const loai = document.getElementById("invType") ? document.getElementById("invType").value : "Nhập kho";
+    const isMinus = loai === "Điều chỉnh giảm";
 
-    sel.innerHTML = (APP.products || []).map(p => {
-      const cur = stockMap[p.maGao] !== undefined ? stockMap[p.maGao] : 0;
-      const curTxt = cur < 0 ? ("⚠️ Âm " + cur + " bao") : ("Tồn: " + cur + " bao");
-      return '<option value="' + esc(p.maGao) + '">' + esc(p.tenGao) + ' — ' + esc(p.quyCach) + ' (' + curTxt + ')</option>';
+    box.innerHTML = (APP.products || []).map(p => {
+      const code = p.maGao;
+      const cur = stockMap[code] !== undefined ? stockMap[code] : 0;
+      const qty = Math.max(0, Math.round(Number(INV_BATCH_QTY[code]) || 0));
+      const unitKg = getProductKg(p);
+      const c1 = getProductCostPerKg(p);
+      const cBao = getProductCostPerBag(p);
+      const lineKg = qty * unitKg;
+      const lineCost = qty * cBao;
+      const sign = isMinus ? "−" : "+";
+      const activeCls = qty > 0 ? (isMinus ? " is-active-minus" : " is-active") : "";
+
+      return '<div class="inv-batch-row' + activeCls + '" data-sku="' + esc(code) + '">' +
+        '<div class="inv-batch-top">' +
+          '<div class="inv-batch-info">' +
+            '<div class="inv-batch-name">' + esc(p.tenGao) + ' <span style="color:var(--green)">• ' + esc(p.quyCach) + '</span>' +
+              '<span class="inv-batch-stock' + (cur < 0 ? ' neg' : '') + '">' + (cur < 0 ? ('⚠️ ' + cur) : ('Tồn: ' + cur)) + '</span>' +
+            '</div>' +
+            '<div class="inv-batch-meta">' +
+              (c1 > 0
+                ? ('Giá vốn: <b>' + vnd(c1) + '/kg</b> • ' + vnd(cBao) + '/bao')
+                : '<span style="color:#b45309">Chưa có cột Gia_Von_1kg (cập nhật Code_gs_v45.txt)</span>') +
+            '</div>' +
+          '</div>' +
+          '<div class="inv-batch-ctrl">' +
+            '<button type="button" class="inv-b-btn" onclick="stepBatchInvQty(\'' + esc(code) + '\', -1)">−</button>' +
+            '<input type="number" class="inv-b-inp" inputmode="numeric" min="0" value="' + qty + '" data-batch-sku="' + esc(code) + '" oninput="setBatchInvQty(\'' + esc(code) + '\', this.value)" onfocus="if(this.value===\'0\')this.select()">' +
+            '<button type="button" class="inv-b-btn" onclick="stepBatchInvQty(\'' + esc(code) + '\', 1)">+</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="inv-batch-sub' + (qty > 0 ? '' : ' hidden') + '" data-batch-sub="' + esc(code) + '">' +
+          '<span style="color:' + (isMinus ? '#dc2626' : '#15803d') + '">' + sign + qty + ' bao = ' + sign + lineKg + ' kg</span>' +
+          '<span style="color:var(--brown-ink)">' + (cBao > 0 ? vnd(lineCost) : '—') + '</span>' +
+        '</div>' +
+      '</div>';
     }).join("");
 
-    if (prev && (APP.products || []).some(p => p.maGao === prev)) {
-      sel.value = prev;
+    updateBatchStockSummary();
+  }
+
+  function stepBatchInvQty(maGao, delta) {
+    const cur = Math.max(0, Math.round(Number(INV_BATCH_QTY[maGao]) || 0));
+    const next = Math.max(0, cur + delta);
+    INV_BATCH_QTY[maGao] = next;
+    const inp = document.querySelector('input[data-batch-sku="' + maGao + '"]');
+    if (inp) inp.value = next;
+    updateSingleBatchRowUI(maGao);
+    updateBatchStockSummary();
+  }
+
+  function setBatchInvQty(maGao, val) {
+    const next = Math.max(0, Math.round(Number(val) || 0));
+    INV_BATCH_QTY[maGao] = next;
+    updateSingleBatchRowUI(maGao);
+    updateBatchStockSummary();
+  }
+
+  function updateSingleBatchRowUI(maGao) {
+    const p = (APP.products || []).find(x => x.maGao === maGao);
+    if (!p) return;
+    const qty = Math.max(0, Math.round(Number(INV_BATCH_QTY[maGao]) || 0));
+    const loai = document.getElementById("invType") ? document.getElementById("invType").value : "Nhập kho";
+    const isMinus = loai === "Điều chỉnh giảm";
+    const sign = isMinus ? "−" : "+";
+    const rowEl = document.querySelector('.inv-batch-row[data-sku="' + maGao + '"]');
+    if (rowEl) {
+      rowEl.classList.toggle("is-active", qty > 0 && !isMinus);
+      rowEl.classList.toggle("is-active-minus", qty > 0 && isMinus);
     }
-    updateStockInPreview();
+    const subEl = document.querySelector('[data-batch-sub="' + maGao + '"]');
+    if (subEl) {
+      subEl.classList.toggle("hidden", qty <= 0);
+      if (qty > 0) {
+        const lineKg = qty * getProductKg(p);
+        const cBao = getProductCostPerBag(p);
+        subEl.innerHTML =
+          '<span style="color:' + (isMinus ? '#dc2626' : '#15803d') + '">' + sign + qty + ' bao = ' + sign + lineKg + ' kg</span>' +
+          '<span style="color:var(--brown-ink)">' + (cBao > 0 ? vnd(qty * cBao) : '—') + '</span>';
+      }
+    }
   }
 
-  function stepInvQty(delta) {
-    const el = document.getElementById("invQty");
-    const cur = Math.max(1, Math.round(Number(el.value) || 1));
-    el.value = Math.max(1, cur + delta);
-    updateStockInPreview();
+  function updateBatchStockSummary() {
+    const loai = document.getElementById("invType") ? document.getElementById("invType").value : "Nhập kho";
+    const isMinus = loai === "Điều chỉnh giảm";
+    const sign = isMinus ? "−" : "+";
+
+    let types = 0, totalBags = 0, totalKg = 0, totalCost = 0;
+    (APP.products || []).forEach(p => {
+      updateSingleBatchRowUI(p.maGao);
+      const q = Math.max(0, Math.round(Number(INV_BATCH_QTY[p.maGao]) || 0));
+      if (q > 0) {
+        types += 1;
+        totalBags += q;
+        totalKg += q * getProductKg(p);
+        totalCost += q * getProductCostPerBag(p);
+      }
+    });
+
+    const elTypes = document.getElementById("invSumTypes");
+    const elQtyKg = document.getElementById("invSumQtyKg");
+    const elCost = document.getElementById("invSumCost");
+    const btn = document.getElementById("btnSubmitStockIn");
+
+    if (elTypes) elTypes.textContent = types + "/" + (APP.products || []).length + " loại";
+    if (elQtyKg) {
+      elQtyKg.textContent = totalBags > 0 ? (sign + totalBags + " bao · " + sign + totalKg + " kg") : "0 bao · 0 kg";
+      elQtyKg.style.color = totalBags > 0 ? (isMinus ? "#dc2626" : "#15803d") : "var(--brown-ink)";
+    }
+    if (elCost) elCost.textContent = vnd(totalCost);
+    if (btn && !btn.disabled) {
+      const actionTxt = isMinus ? "ĐIỀU CHỈNH GIẢM" : "NHẬP KHO";
+      btn.textContent = types > 0
+        ? ("💾 LƯU PHIẾU " + actionTxt + " (" + types + " loại · " + totalBags + " bao)")
+        : ("💾 LƯU PHIẾU " + actionTxt);
+    }
   }
 
-  function setInvQty(val) {
-    document.getElementById("invQty").value = Math.max(1, Math.round(Number(val) || 1));
-    updateStockInPreview();
+  function clearBatchStockQty() {
+    INV_BATCH_QTY = {};
+    document.querySelectorAll('input[data-batch-sku]').forEach(inp => { inp.value = 0; });
+    updateBatchStockSummary();
   }
 
   function quickRestockNegative(maGao, needQty) {
-    const sel = document.getElementById("invSku");
-    if (sel) sel.value = maGao;
     document.getElementById("invType").value = "Nhập kho";
-    document.getElementById("invQty").value = Math.max(1, Math.abs(Math.round(Number(needQty) || 1)));
-    document.getElementById("invNote").value = "Nhập bù hàng tồn âm";
-    updateStockInPreview();
+    const qty = Math.max(1, Math.abs(Math.round(Number(needQty) || 1)));
+    INV_BATCH_QTY[maGao] = qty;
+    const inp = document.querySelector('input[data-batch-sku="' + maGao + '"]');
+    if (inp) inp.value = qty;
+    const noteEl = document.getElementById("invNote");
+    if (noteEl && !noteEl.value.trim()) noteEl.value = "Nhập bù hàng tồn âm";
+    updateBatchStockSummary();
     const formEl = document.getElementById("stockInForm");
     if (formEl) formEl.scrollIntoView({ behavior: "smooth", block: "start" });
-    showToast("Đã điền sẵn " + Math.abs(needQty) + " bao cần nhập bù — bấm Lưu phiếu để cập nhật!");
+    showToast("Đã điền sẵn " + qty + " bao cần nhập bù — bấm Lưu phiếu để cập nhật!");
   }
 
-  function updateStockInPreview() {
-    const code = document.getElementById("invSku") ? document.getElementById("invSku").value : "";
-    const qty = Math.max(0, Math.round(Number(document.getElementById("invQty").value) || 0));
-    const cost = Math.max(0, Math.round(Number(document.getElementById("invCost").value) || 0));
-    const loai = document.getElementById("invType") ? document.getElementById("invType").value : "Nhập kho";
-    const p = (APP.products || []).find(x => x.maGao === code);
-    const kg = p ? (getProductKg(p) * qty) : 0;
-    const sign = loai === "Điều chỉnh giảm" ? "−" : "+";
+  function fillAllNegativeRestock() {
+    const data = computeInventoryData();
+    if (!data.negRows.length) { showToast("Không có mặt hàng nào đang âm kho!"); return; }
+    document.getElementById("invType").value = "Nhập kho";
+    let filled = 0;
+    data.negRows.forEach(r => {
+      if ((APP.products || []).some(p => p.maGao === r.maGao)) {
+        const q = Math.abs(Math.round(Number(r.curQty) || 0));
+        if (q > 0) {
+          INV_BATCH_QTY[r.maGao] = q;
+          const inp = document.querySelector('input[data-batch-sku="' + r.maGao + '"]');
+          if (inp) inp.value = q;
+          filled++;
+        }
+      }
+    });
+    const noteEl = document.getElementById("invNote");
+    if (noteEl && !noteEl.value.trim()) noteEl.value = "Nhập bù toàn bộ hàng tồn âm";
+    updateBatchStockSummary();
+    const formEl = document.getElementById("stockInForm");
+    if (formEl) formEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    showToast("⚡ Đã điền sẵn " + filled + " loại gạo âm kho vào 1 phiếu!");
+  }
 
-    const kgEl = document.getElementById("invKgPreview");
-    if (kgEl) {
-      kgEl.textContent = qty > 0 ? ("Quy đổi: " + sign + qty + " bao = " + sign + kg + " kg") : "";
-      kgEl.style.color = loai === "Điều chỉnh giảm" ? "#b91c1c" : "var(--green)";
-    }
-    const costEl = document.getElementById("invCostPreview");
-    if (costEl) {
-      costEl.textContent = cost > 0 && qty > 0 ? ("Tổng tiền phiếu: " + vnd(cost * qty)) : "";
-    }
+  function getStockSlipBaseId(maPhieu) {
+    const s = String(maPhieu || "").trim();
+    const m = s.match(/^((?:NK|DC)-\d{6}-\d{6})(?:-\d+)?$/);
+    return m ? m[1] : s;
+  }
+
+  function groupStockEntriesBySlip(entries) {
+    const groups = [];
+    const map = {};
+    (entries || []).forEach(en => {
+      const base = getStockSlipBaseId(en.maPhieu);
+      if (!map[base]) {
+        map[base] = {
+          baseId: base,
+          ngayGio: en.ngayGio,
+          loaiPhieu: en.loaiPhieu,
+          ghiChu: en.ghiChu,
+          isMinus: Number(en.soLuong) < 0,
+          totalQty: 0,
+          totalKg: 0,
+          totalCost: 0,
+          lines: []
+        };
+        groups.push(map[base]);
+      }
+      const g = map[base];
+      g.lines.push(en);
+      g.totalQty += Number(en.soLuong) || 0;
+      g.totalKg += Number(en.soKg) || 0;
+      g.totalCost += Number(en.tongTien) || 0;
+      if (!g.ghiChu && en.ghiChu) g.ghiChu = en.ghiChu;
+    });
+    return groups;
   }
 
   function renderInventory() {
@@ -3614,8 +3833,10 @@
       navNeg.textContent = negCnt;
       navNeg.classList.toggle("hidden", negCnt === 0);
     }
+    const inlineNegBtn = document.getElementById("btnFillAllNegInline");
+    if (inlineNegBtn) inlineNegBtn.classList.toggle("hidden", negCnt === 0);
 
-    // 2. Cảnh báo nếu backend chưa nâng cấp lên v4.0
+    // 2. Cảnh báo nếu backend chưa nâng cấp lên v4.5
     const noticeEl = document.getElementById("invBackendNotice");
     if (noticeEl) {
       noticeEl.classList.toggle("hidden", IS_DEMO || Array.isArray(APP.stockEntries));
@@ -3644,8 +3865,8 @@
       }
     }
 
-    // 4. Populate SKU dropdown with live stock
-    populateInvSkuSelect(data.rows);
+    // 4. Render 6-item batch stock-in list with live stock & auto cost
+    renderBatchStockForm(data.rows);
 
     // 5. KPI & Bảng Nhập - Xuất - Tồn theo kỳ
     const lblEl = document.getElementById("invPeriodRangeLbl");
@@ -3701,33 +3922,47 @@
       }
     }
 
-    // 6. Lịch sử phiếu nhập / điều chỉnh kho
+    // 6. Lịch sử phiếu nhập / điều chỉnh kho (gom nhóm theo từng phiếu nhập nhiều loại)
     const histEl = document.getElementById("invHistoryList");
     const cntEl = document.getElementById("invHistCount");
-    const entries = data.entries || [];
-    if (cntEl) cntEl.textContent = entries.length + " phiếu";
+    const slips = groupStockEntriesBySlip(data.entries || []);
+    if (cntEl) cntEl.textContent = slips.length + " phiếu (" + (data.entries || []).length + " dòng)";
     if (histEl) {
-      if (!entries.length) {
+      if (!slips.length) {
         histEl.innerHTML = '<div style="text-align:center;color:var(--muted);padding:16px;font-size:13px">Chưa có phiếu nhập kho nào. Hãy nhập số lượng tồn đầu kỳ hoặc lô hàng mới ở khung phía trên.</div>';
       } else {
-        histEl.innerHTML = entries.slice(0, 60).map(en => {
-          const isMinus = Number(en.soLuong) < 0;
-          const signQty = isMinus ? String(en.soLuong) : ("+" + en.soLuong);
-          const signKg = isMinus ? String(en.soKg) : ("+" + en.soKg);
+        histEl.innerHTML = slips.slice(0, 40).map(sl => {
+          const isMinus = sl.isMinus;
+          const signTotQty = isMinus ? String(sl.totalQty) : ("+" + sl.totalQty);
+          const signTotKg = isMinus ? String(sl.totalKg) : ("+" + sl.totalKg);
+          const multi = sl.lines.length > 1;
+          const linesHtml = sl.lines.map(en => {
+            const lm = Number(en.soLuong) < 0;
+            const sq = lm ? String(en.soLuong) : ("+" + en.soLuong);
+            const sk = lm ? String(en.soKg) : ("+" + en.soKg);
+            return '<div class="inv-hist-line">' +
+              '<div style="flex:1;min-width:0"><b>' + esc(en.tenGao) + '</b> <span style="color:var(--muted)">(' + esc(en.quyCach) + ')</span>' +
+                (en.tongTien > 0 ? '<div style="font-size:11px;color:var(--brown-ink)">' + vnd(en.giaVon) + '/bao → <b>' + vnd(en.tongTien) + '</b></div>' : '') +
+              '</div>' +
+              '<strong style="color:' + (lm ? '#dc2626' : '#15803d') + ';white-space:nowrap">' + sq + ' bao (' + sk + 'kg)</strong>' +
+              (multi ? '<button type="button" class="inv-line-del" title="Xóa riêng dòng này" onclick="deleteStockInEntry(\'' + esc(en.maPhieu) + '\', false)">✕</button>' : '') +
+            '</div>';
+          }).join("");
+
           return '<div class="inv-hist-item ' + (isMinus ? 'is-minus' : 'is-plus') + '">' +
             '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px">' +
-              '<strong style="font-size:13px;color:var(--green-dark)">' + esc(en.maPhieu) + '</strong>' +
-              '<span style="font-size:11.5px;color:var(--muted)">' + esc(en.ngayGio) + '</span>' +
+              '<strong style="font-size:13px;color:var(--green-dark)">' + esc(sl.baseId) + (multi ? (' (' + sl.lines.length + ' loại)') : '') + '</strong>' +
+              '<span style="font-size:11.5px;color:var(--muted)">' + esc(sl.ngayGio) + '</span>' +
             '</div>' +
-            '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px">' +
-              '<div style="font-size:13.5px;font-weight:800">' + esc(en.tenGao) + ' <span style="font-weight:600;color:var(--muted)">(' + esc(en.quyCach) + ')</span></div>' +
-              '<strong style="font-size:14.5px;color:' + (isMinus ? '#dc2626' : '#15803d') + '">' + signQty + ' bao (' + signKg + 'kg)</strong>' +
+            '<div class="inv-hist-lines">' + linesHtml + '</div>' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12.5px;font-weight:800">' +
+              '<span style="color:' + (isMinus ? '#dc2626' : '#15803d') + '">Tổng: ' + signTotQty + ' bao (' + signTotKg + 'kg)</span>' +
+              (sl.totalCost > 0 ? '<span style="color:var(--brown-ink)">💵 ' + vnd(sl.totalCost) + '</span>' : '') +
             '</div>' +
-            (en.tongTien > 0 ? '<div style="font-size:12px;color:var(--brown-ink);margin-top:2px">💵 Giá vốn: ' + vnd(en.giaVon) + '/bao • Tổng: <b>' + vnd(en.tongTien) + '</b></div>' : '') +
-            (en.ghiChu ? '<div style="font-size:12px;color:var(--muted);margin-top:2px">📝 ' + esc(en.ghiChu) + '</div>' : '') +
+            (sl.ghiChu ? '<div style="font-size:12px;color:var(--muted);margin-top:3px">📝 ' + esc(sl.ghiChu) + '</div>' : '') +
             '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px">' +
-              '<span class="badge ' + (isMinus ? 'b-cancel' : 'b-done') + '">' + esc(en.loaiPhieu || (isMinus ? 'Điều chỉnh giảm' : 'Nhập kho')) + '</span>' +
-              '<button type="button" class="btn-soft btn-reject" style="padding:4px 9px;font-size:11.5px" onclick="deleteStockInEntry(\'' + esc(en.maPhieu) + '\')">🗑️ Xóa phiếu</button>' +
+              '<span class="badge ' + (isMinus ? 'b-cancel' : 'b-done') + '">' + esc(sl.loaiPhieu || (isMinus ? 'Điều chỉnh giảm' : 'Nhập kho')) + '</span>' +
+              '<button type="button" class="btn-soft btn-reject" style="padding:4px 9px;font-size:11.5px" onclick="deleteStockInEntry(\'' + esc(sl.baseId) + '\', ' + (multi ? 'true' : 'false') + ')">🗑️ ' + (multi ? 'Xóa cả phiếu' : 'Xóa phiếu') + '</button>' +
             '</div>' +
           '</div>';
         }).join("");
@@ -3737,74 +3972,93 @@
 
   async function submitStockIn(e) {
     e.preventDefault();
-    const maGao = document.getElementById("invSku").value;
-    const soLuong = Math.max(1, Math.round(Number(document.getElementById("invQty").value) || 0));
     const ngayNhap = document.getElementById("invDate").value || toIsoDateLocal(new Date());
     const loaiPhieu = document.getElementById("invType").value || "Nhập kho";
-    const giaVon = Math.max(0, Math.round(Number(document.getElementById("invCost").value) || 0));
     const ghiChu = document.getElementById("invNote").value.trim();
 
-    if (!maGao || soLuong <= 0) {
-      showToast("⚠️ Vui lòng chọn loại gạo và nhập số lượng > 0!");
+    const items = [];
+    (APP.products || []).forEach(p => {
+      const q = Math.max(0, Math.round(Number(INV_BATCH_QTY[p.maGao]) || 0));
+      if (q > 0) {
+        items.push({
+          maGao: p.maGao,
+          soLuong: q,
+          giaVon: getProductCostPerBag(p)
+        });
+      }
+    });
+
+    if (items.length === 0) {
+      showToast("⚠️ Vui lòng nhập số lượng > 0 cho ít nhất 1 loại gạo!");
       return;
     }
 
     const btn = document.getElementById("btnSubmitStockIn");
     btn.disabled = true;
-    btn.textContent = "Đang lưu phiếu kho...";
+    btn.textContent = "Đang lưu phiếu (" + items.length + " loại)...";
 
     try {
       if (IS_DEMO) {
-        const prod = APP.products.find(p => p.maGao === maGao) || { tenGao: maGao, quyCach: "" };
         const isMinus = loaiPhieu === "Điều chỉnh giảm";
-        const signedQty = isMinus ? -soLuong : soLuong;
-        const unitKg = getProductKg(prod);
         const nowStr = ngayNhap.split("-").reverse().join("/") + " " + formatNowHHMM();
+        const baseId = (isMinus ? "DC-" : "NK-") + String(Date.now()).slice(-6);
         if (!Array.isArray(APP.stockEntries)) APP.stockEntries = [];
-        APP.stockEntries.unshift({
-          maPhieu: (isMinus ? "DC-" : "NK-") + String(Date.now()).slice(-6),
-          ngayGio: nowStr, isoDate: ngayNhap, maGao: maGao, tenGao: prod.tenGao, quyCach: prod.quyCach,
-          soLuong: signedQty, soKg: signedQty * unitKg, giaVon: giaVon, tongTien: soLuong * giaVon,
-          loaiPhieu: loaiPhieu, ghiChu: ghiChu
+        items.forEach((it, idx) => {
+          const prod = APP.products.find(p => p.maGao === it.maGao) || { tenGao: it.maGao, quyCach: "" };
+          const signedQty = isMinus ? -it.soLuong : it.soLuong;
+          const unitKg = getProductKg(prod);
+          const cBao = getProductCostPerBag(prod);
+          APP.stockEntries.unshift({
+            maPhieu: items.length > 1 ? (baseId + "-" + (idx + 1)) : baseId,
+            ngayGio: nowStr, isoDate: ngayNhap, maGao: it.maGao, tenGao: prod.tenGao, quyCach: prod.quyCach,
+            soLuong: signedQty, soKg: signedQty * unitKg, giaVon: cBao, tongTien: it.soLuong * cBao,
+            loaiPhieu: loaiPhieu, ghiChu: ghiChu
+          });
         });
+        INV_BATCH_QTY = {};
         document.getElementById("invNote").value = "";
-        document.getElementById("invCost").value = 0;
         renderInventory();
-        showToast("✓ Đã lưu phiếu kho (Demo)!");
+        showToast("✓ Đã lưu phiếu " + items.length + " loại gạo (Demo)!");
         return;
       }
 
-      const res = await apiPost("addStockIn", { maGao, soLuong, ngayNhap, loaiPhieu, giaVon, ghiChu });
+      const res = await apiPost("addStockIn", { items, ngayNhap, loaiPhieu, ghiChu });
       if (!res.ok) throw new Error(res.error || "Không lưu được phiếu kho.");
       if (Array.isArray(res.stockEntries)) APP.stockEntries = res.stockEntries;
+      INV_BATCH_QTY = {};
       document.getElementById("invNote").value = "";
-      document.getElementById("invCost").value = 0;
       renderInventory();
-      showToast("✓ Đã lưu phiếu " + loaiPhieu + " lên Google Sheets!");
+      showToast("✓ Đã lưu phiếu " + loaiPhieu + " (" + items.length + " loại gạo) lên Google Sheets!");
       initApp(CURRENT_PIN, { silent: true });
     } catch (err) {
-      alert("Lỗi lưu phiếu kho: " + err.message + (String(err.message).indexOf("Action không hợp lệ") !== -1 ? "\n\nVui lòng cập nhật Code_gs_v42.txt vào Google Apps Script và Deploy phiên bản mới." : ""));
+      alert("Lỗi lưu phiếu kho: " + err.message + (String(err.message).indexOf("Action không hợp lệ") !== -1 ? "\n\nVui lòng cập nhật Code_gs_v45.txt vào Google Apps Script và Deploy phiên bản mới." : ""));
     } finally {
       btn.disabled = false;
-      btn.textContent = "💾 LƯU PHIẾU NHẬP KHO";
+      updateBatchStockSummary();
     }
   }
 
-  async function deleteStockInEntry(maPhieu) {
-    if (!confirm("Bạn chắc chắn muốn XÓA phiếu kho " + maPhieu + "?")) return;
-    showToast("Đang xóa phiếu " + maPhieu + "...");
+  async function deleteStockInEntry(code, isBatchPrefix) {
+    const msg = isBatchPrefix
+      ? ("Bạn chắc chắn muốn XÓA TOÀN BỘ các dòng trong phiếu kho " + code + "?")
+      : ("Bạn chắc chắn muốn XÓA phiếu kho " + code + "?");
+    if (!confirm(msg)) return;
+    showToast("Đang xóa phiếu " + code + "...");
     try {
       if (IS_DEMO) {
-        APP.stockEntries = (APP.stockEntries || []).filter(x => x.maPhieu !== maPhieu);
+        APP.stockEntries = (APP.stockEntries || []).filter(x =>
+          isBatchPrefix ? !(x.maPhieu === code || x.maPhieu.indexOf(code + "-") === 0) : x.maPhieu !== code
+        );
         renderInventory();
         showToast("✓ Đã xóa phiếu kho (Demo)");
         return;
       }
-      const res = await apiPost("deleteStockIn", { maPhieu: maPhieu });
+      const payload = isBatchPrefix ? { maPhieuPrefix: code } : { maPhieu: code };
+      const res = await apiPost("deleteStockIn", payload);
       if (!res.ok) throw new Error(res.error || "Không xóa được phiếu kho.");
       if (Array.isArray(res.stockEntries)) APP.stockEntries = res.stockEntries;
       renderInventory();
-      showToast("✓ Đã xóa phiếu kho " + maPhieu);
+      showToast("✓ Đã xóa phiếu kho " + code);
     } catch (err) {
       alert("Lỗi xóa phiếu kho: " + err.message);
     }
