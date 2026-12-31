@@ -345,87 +345,136 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* ===== IN PHIẾU ĐƠN HÀNG CHẾ ĐỘ KHÁCH (v3.2) ===== */
-    .pill {
-      white-space: nowrap; padding: 7px 13px; border-radius: 99px;
-      background: #fff; border: 1.5px solid var(--gold-border); color: var(--brown-ink);
-      font-size: 12.5px; font-weight: 700; cursor: pointer;
-    }
-    .pill.active { background: var(--green); color: #fef9c3; border-color: var(--green); }
-    .print-opt-bar {
-      display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; flex-wrap: wrap;
-    }
+    /* ===== PHIẾU XÁC NHẬN ĐƠN HÀNG KHỔ A5 (CHẾ ĐỘ KHÁCH - v3.4) ===== */
     .print-preview-wrap {
       background: #f5f3ec; border: 1.5px solid #dfd2aa; border-radius: 12px;
-      padding: 10px; max-height: 54vh; overflow-y: auto; text-align: left;
+      padding: 10px; max-height: 58vh; overflow-y: auto; text-align: left;
       margin-bottom: 10px;
     }
-    .slip-box {
-      background: #ffffff; color: #000000; margin: 0 auto;
-      border: 1px dashed #94a3b8; padding: 12px 13px; border-radius: 6px;
-      font-family: -apple-system, Arial, sans-serif; line-height: 1.45;
+    .slip-a5 {
+      background: #ffffff; color: #0f172a; margin: 0 auto; width: 100%;
+      border: 1px solid #cbd5e1; border-radius: 8px;
+      padding: 14px 16px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      font-size: 12.5px; line-height: 1.42;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
     }
-    .slip-box.mode-k80 { max-width: 300px; font-size: 12.5px; }
-    .slip-box.mode-a5 { max-width: 100%; font-size: 13.5px; padding: 16px 18px; }
-    .slip-head-row {
-      display: flex; align-items: center; text-align: left; padding-bottom: 5px;
+    .slip-a5-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding-bottom: 10px; border-bottom: 2px solid #286346;
     }
-    .slip-head-row.is-k80 { gap: 8px; }
-    .slip-head-row.is-a5 { gap: 12px; }
-    .slip-logo-k80 {
-      width: 46px; height: 46px; border-radius: 50%; object-fit: cover;
-      flex-shrink: 0; border: 1.5px solid #1a4430;
-      -webkit-print-color-adjust: exact; print-color-adjust: exact;
-    }
-    .slip-logo-a5 {
-      width: 60px; height: 60px; border-radius: 50%; object-fit: cover;
+    .slip-a5-brand { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+    .slip-a5-logo {
+      width: 56px; height: 56px; border-radius: 50%; object-fit: cover;
       flex-shrink: 0; border: 2px solid #286346;
       -webkit-print-color-adjust: exact; print-color-adjust: exact;
     }
-    .slip-head-info { flex: 1; min-width: 0; }
-    .slip-shop { font-size: 15px; font-weight: 900; letter-spacing: 0.2px; text-transform: uppercase; color: #1a4430; }
-    .slip-tagline { font-size: 11px; font-weight: 700; color: #4a3910; margin: 1px 0 2px; }
-    .slip-sub { font-size: 11px; color: #334155; }
-    .mode-k80 .slip-shop { font-size: 13px; line-height: 1.2; }
-    .mode-k80 .slip-tagline { font-size: 10px; }
-    .mode-k80 .slip-sub { font-size: 10px; line-height: 1.3; }
-    .slip-title {
-      font-size: 15px; font-weight: 900; margin: 8px 0 4px; padding: 5px 0;
-      border-top: 1.5px dashed #1e293b; border-bottom: 1.5px dashed #1e293b;
-      text-align: center; letter-spacing: 0.5px;
+    .slip-a5-shopinfo { flex: 1; min-width: 0; text-align: left; }
+    .slip-a5-shop {
+      font-size: 14px; font-weight: 900; color: #1a4430;
+      text-transform: uppercase; letter-spacing: 0.2px; line-height: 1.2;
     }
-    .slip-sec { margin: 7px 0; }
-    .slip-table { width: 100%; border-collapse: collapse; margin: 6px 0; }
-    .slip-table th {
-      font-size: 11px; text-transform: uppercase; border-bottom: 1px solid #0f172a;
-      padding: 4px 2px; text-align: left;
+    .slip-a5-tag { font-size: 10.5px; font-weight: 700; color: #854d0e; margin: 2px 0; }
+    .slip-a5-sub { font-size: 10.5px; color: #334155; line-height: 1.35; }
+    .slip-a5-custqr {
+      flex-shrink: 0; text-align: center;
+      border: 1.5px solid #286346; border-radius: 8px;
+      padding: 4px 5px 3px; background: #f7fcf9; width: 82px;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
     }
-    .slip-table td { padding: 5px 2px; border-bottom: 1px dotted #94a3b8; vertical-align: top; }
-    .slip-gift-box {
-      border: 1.5px solid #0f172a; background: #f8fafc; border-radius: 6px;
-      padding: 6px 8px; margin: 7px 0; font-weight: 800; font-size: 12.5px;
+    .slip-a5-custqr img {
+      width: 66px; height: 66px; display: block; margin: 0 auto 2px;
     }
-    .slip-sum-row { display: flex; justify-content: space-between; margin: 3px 0; }
-    .slip-cod-box {
-      margin: 8px 0 4px; padding: 8px; border: 2px solid #0f172a; border-radius: 6px;
-      text-align: center; font-weight: 900;
+    .slip-a5-custqr-lbl {
+      font-size: 8.5px; font-weight: 800; color: #1a4430; line-height: 1.15;
     }
-    .slip-qr { text-align: center; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #64748b; }
-    .slip-qr img { width: 155px; max-width: 100%; display: block; margin: 4px auto; }
-    .slip-foot { text-align: center; font-size: 11px; margin-top: 8px; padding-top: 6px; border-top: 1px dashed #64748b; }
-
-    #printArea { display: none; }
-    @media print {
-      @page { margin: 6mm; }
-      body { background: #fff !important; padding: 0 !important; margin: 0 !important; }
-      body > *:not(#printArea) { display: none !important; }
-      #printArea { display: block !important; width: 100% !important; }
-      #printArea .slip-box { border: none !important; padding: 0 !important; margin: 0 auto !important; }
-      #printArea.print-k80 { width: 72mm !important; margin: 0 auto !important; }
-      #printArea.print-k80 .slip-box { max-width: 72mm !important; font-size: 11.5px !important; }
-      #printArea.print-k80 .slip-logo-k80 { width: 42px !important; height: 42px !important; filter: contrast(1.15); }
-      #printArea.print-a5 .slip-box { max-width: 148mm !important; font-size: 13px !important; }
-      #printArea * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    .slip-a5-title-bar {
+      text-align: center; margin: 10px 0 8px;
+    }
+    .slip-a5-title {
+      font-size: 15.5px; font-weight: 900; color: #1a4430; letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+    .slip-a5-meta {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 11px; color: #475569; margin-top: 3px; flex-wrap: wrap;
+    }
+    .slip-a5-custbox {
+      background: #fffdf6; border: 1px solid #e6d7a8; border-radius: 7px;
+      padding: 8px 10px; margin-bottom: 9px; font-size: 12px;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .slip-a5-custgrid {
+      display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      margin-bottom: 3px;
+    }
+    .slip-a5-table {
+      width: 100%; border-collapse: collapse; margin: 6px 0 4px; font-size: 12px;
+    }
+    .slip-a5-table th {
+      background: #eef8f2; color: #1a4430; font-size: 10.5px; font-weight: 800;
+      text-transform: uppercase; padding: 6px 5px; border-top: 1.5px solid #286346;
+      border-bottom: 1.5px solid #286346; text-align: left;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .slip-a5-table td {
+      padding: 6px 5px; border-bottom: 1px solid #e2e8f0; vertical-align: top;
+    }
+    .slip-a5-bagcnt {
+      font-size: 11px; font-weight: 700; color: #475569; text-align: right; margin: 3px 2px 6px;
+    }
+    .slip-a5-gift {
+      border: 1.5px solid #286346; background: #eef8f2; color: #14532d;
+      border-radius: 7px; padding: 6px 9px; margin: 7px 0; font-size: 11.5px; font-weight: 800;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .slip-a5-bottom {
+      display: flex; align-items: stretch; gap: 12px; margin-top: 8px;
+      padding-top: 8px; border-top: 1.5px solid #cbd5e1;
+    }
+    .slip-a5-bottom.no-qr { display: block; }
+    .slip-a5-payqr {
+      width: 132px; flex-shrink: 0; text-align: center;
+      border: 1px solid #e6d7a8; background: #fffdf6; border-radius: 8px;
+      padding: 6px;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .slip-a5-payqr img { width: 112px; max-width: 100%; display: block; margin: 3px auto; }
+    .slip-a5-totals { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
+    .slip-a5-sumrow {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; margin-bottom: 4px; color: #334155;
+    }
+    .slip-a5-sumrow.grand {
+      font-size: 14px; font-weight: 900; color: #0f172a;
+      border-top: 1.5px dashed #94a3b8; padding-top: 5px; margin-top: 4px;
+    }
+    .slip-a5-cod {
+      margin-top: 6px; padding: 7px 8px; border: 2px solid #1a4430;
+      background: #fef9e7; border-radius: 7px; text-align: center;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .slip-a5-cod-lbl { font-size: 10px; font-weight: 800; color: #4a3910; letter-spacing: 0.3px; }
+    .slip-a5-cod-val { font-size: 17px; font-weight: 900; color: #b91c1c; line-height: 1.2; margin-top: 1px; }
+    .slip-a5-cod.is-paid { border-color: #15803d; background: #eef8f2; }
+    .slip-a5-cod.is-paid .slip-a5-cod-val { color: #15803d; font-size: 15px; }
+    .slip-a5-sign {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+      margin-top: 12px; padding-top: 8px; border-top: 1px dashed #cbd5e1;
+      text-align: center; font-size: 11px; color: #475569;
+    }
+    .slip-a5-sign b { display: block; color: #0f172a; margin-bottom: 24px; }
+    .slip-a5-foot {
+      text-align: center; font-size: 10.5px; color: #64748b;
+      margin-top: 10px; padding-top: 6px; border-top: 1px dashed #cbd5e1;
+    }
+    @media (max-width: 400px) {
+      .slip-a5 { padding: 11px 11px; font-size: 11.5px; }
+      .slip-a5-logo { width: 46px; height: 46px; }
+      .slip-a5-custqr { width: 72px; }
+      .slip-a5-custqr img { width: 58px; height: 58px; }
+      .slip-a5-bottom { flex-direction: column-reverse; }
+      .slip-a5-payqr { width: 100%; }
+      .slip-a5-payqr img { width: 130px; }
     }
 
     /* ===== THANH THÔNG TIN GIAO HÀNG GỌN & HỒ SƠ KHÁCH (v3.3) ===== */
@@ -554,7 +603,7 @@
           <div id="lblGiftBox" class="sum-gift hidden"></div>
           <div class="sum-total"><span>TỔNG THANH TOÁN:</span><span id="lblThanhTien">0 ₫</span></div>
           <button type="button" id="btnPreviewDraft" class="btn-soft btn-green-soft hidden" style="width:100%;justify-content:center;margin-top:10px;padding:9px" onclick="openDraftPrintModal()">
-            🖨️ Xem / In thử phiếu đơn hàng
+            🧾 Xem phiếu xác nhận đơn hàng (A5)
           </button>
         </div>
 
@@ -652,7 +701,7 @@
     </div>
 
     <div style="text-align:center;padding:6px 0 10px">
-      <a href="admin.html" style="font-size:12px;color:#8c8266;text-decoration:none">🔒 Quản trị cửa hàng (Dành cho chủ shop) • v3.3</a>
+      <a href="admin.html" style="font-size:12px;color:#8c8266;text-decoration:none">🔒 Quản trị cửa hàng (Dành cho chủ shop) • v3.4</a>
     </div>
   </div>
 </div>
@@ -692,7 +741,7 @@
     </div>
 
     <button type="button" class="btn-soft btn-green-soft" style="width:100%;justify-content:center;padding:11px;margin-top:10px;font-size:14px" onclick="openLastOrderPrintModal()">
-      🖨️ In phiếu đơn hàng / Lưu PDF
+      🧾 Xem lại phiếu đơn hàng (A5)
     </button>
     <button type="button" class="btn-zalo" style="margin-top:8px" onclick="copyAndOpenOwnerZalo()">
       💬 Nhắn Zalo chị Phi xác nhận nhanh
@@ -701,27 +750,17 @@
   </div>
 </div>
 
-<!-- MODAL XEM TRƯỚC & IN PHIẾU ĐƠN HÀNG -->
+<!-- MODAL XEM PHIẾU ĐƠN HÀNG KHỔ A5 -->
 <div id="printOrderModal" class="modal-bg hidden" onclick="if(event.target===this) closePrintOrderModal()">
-  <div class="modal" style="max-width:480px">
-    <h2 style="margin:0 0 8px;font-size:18px;color:var(--green-dark)">🖨️ In Phiếu Đơn Hàng</h2>
-    <div class="print-opt-bar">
-      <button type="button" id="btnFmtK80" class="pill active" onclick="setPrintFormat('k80')">🧾 Bill nhiệt 80mm (K80)</button>
-      <button type="button" id="btnFmtA5" class="pill" onclick="setPrintFormat('a5')">📄 Phiếu A5 / PDF</button>
-    </div>
-    <label style="display:inline-flex;align-items:center;gap:7px;margin:0 0 10px;font-size:13px;cursor:pointer">
-      <input type="checkbox" id="chkPrintQr" checked onchange="renderPrintPreview()" style="width:17px;height:17px;margin:0;padding:0;-webkit-appearance:checkbox;appearance:checkbox;accent-color:#286346">
-      <span>In kèm mã VietQR chuyển khoản TPBank</span>
-    </label>
+  <div class="modal" style="max-width:540px">
+    <h2 id="slipModalTitle" style="margin:0 0 8px;font-size:18px;color:var(--green-dark)">🧾 Phiếu Xác Nhận Đơn Hàng (A5)</h2>
     <div id="printPreviewWrap" class="print-preview-wrap"></div>
     <div style="display:flex;gap:8px;margin-top:8px">
       <button type="button" class="btn-soft" style="flex:1;justify-content:center;padding:12px" onclick="closePrintOrderModal()">Đóng</button>
-      <button type="button" class="btn-primary" style="flex:2;margin:0;padding:12px" onclick="executeOrderPrint()">🖨️ In ngay / Lưu PDF</button>
+      <button type="button" id="btnSlipPrimary" class="btn-primary" style="flex:2;margin:0;padding:12px" onclick="onSlipPrimaryAction()">GỬI ĐƠN ĐẶT GẠO NGAY</button>
     </div>
   </div>
 </div>
-
-<div id="printArea"></div>
 
 <!-- MODAL THIẾT LẬP / SỬA NHANH THÔNG TIN KHÁCH (LƯU CỤC BỘ) -->
 <div id="profileModal" class="modal-bg hidden" onclick="if(event.target===this) closeProfileModal()">
@@ -1811,7 +1850,7 @@
         '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px">' +
           '<strong style="font-size:17.5px;color:#b91c1c">' + vnd(o.thanhTien) + '</strong>' +
           '<div style="display:flex;gap:6px">' +
-            '<button type="button" class="btn-soft btn-green-soft" onclick="openMyOrderPrint(' + idx + ')">🖨️ In đơn</button>' +
+            '<button type="button" class="btn-soft btn-green-soft" onclick="openMyOrderPrint(' + idx + ')">🧾 Xem phiếu</button>' +
             '<button type="button" class="btn-soft btn-amber-soft" onclick="reopenMyOrder(' + idx + ')">📱 QR / Zalo</button>' +
           '</div>' +
         '</div>' +
@@ -1891,9 +1930,8 @@
   }
 
 
-  /* ==================== IN PHIẾU ĐƠN HÀNG (CHẾ ĐỘ KHÁCH) ==================== */
-  let _printingOrder = null;
-  let _printFormat = "k80";
+  /* ==================== XEM PHIẾU ĐƠN HÀNG KHỔ A5 (CHẾ ĐỘ KHÁCH) ==================== */
+  let _previewOrder = null;
 
   function lookupCustProductPrice(name, spec) {
     const nLow = String(name || "").trim().toLowerCase();
@@ -1914,7 +1952,7 @@
     return 0;
   }
 
-  function normalizeCustOrderForPrint(o) {
+  function normalizeCustOrderForSlip(o) {
     if (!o) return null;
     let items = [];
     if (Array.isArray(o.items) && o.items.length > 0) {
@@ -1945,9 +1983,9 @@
       isDraft: !!o.isDraft,
       maDon: o.maDon || "PHIẾU TẠM TÍNH",
       ngayGio: o.ngayGio || new Date().toLocaleString("vi-VN"),
-      tenKhach: o.tenKhach || document.getElementById("tenKhach").value.trim() || savedProf.tenKhach || "(Chưa nhập tên)",
-      sdt: o.sdt || normalizePhone(document.getElementById("sdt").value) || savedProf.sdt || "(Chưa nhập SĐT)",
-      diaChi: o.diaChi || document.getElementById("diaChi").value.trim() || savedProf.diaChi || "(Chưa nhập địa chỉ)",
+      tenKhach: o.tenKhach || CUSTOMER_PROFILE.tenKhach || savedProf.tenKhach || "(Chưa nhập tên)",
+      sdt: o.sdt || CUSTOMER_PROFILE.sdt || savedProf.sdt || "(Chưa nhập SĐT)",
+      diaChi: o.diaChi || CUSTOMER_PROFILE.diaChi || savedProf.diaChi || "(Chưa nhập địa chỉ)",
       items: items,
       totalBags: totalBags,
       tamTinh: Number(o.tamTinh) || calcTam || Number(o.thanhTien) || 0,
@@ -1956,12 +1994,13 @@
       quaTang: o.quaTang || (o.promoNote ? String(o.promoNote).replace(/^🎁\s*/, "") : "Không"),
       thanhTien: Number(o.thanhTien) || 0,
       hinhThucTT: o.hinhThucTT || "Tiền mặt (COD)",
-      ghiChu: o.ghiChu || ""
+      ghiChu: o.ghiChu || "",
+      receipt: o.receipt || ""
     };
   }
 
-  function buildOrderSlipHtml(rawOrder, fmt, includeQr) {
-    const o = normalizeCustOrderForPrint(rawOrder);
+  function buildOrderSlipA5Html(rawOrder) {
+    const o = normalizeCustOrderForSlip(rawOrder);
     if (!o) return "";
     const shopName = APP.config.Ten_Cua_Hang || "GẠO ƠI! - ĐẠI LÝ GẠO ST25";
     const addr = getShopAddr();
@@ -1969,77 +2008,121 @@
     const bankCfg = APP.config.Link_ZaloPay_Hoac_VietQR || "TPB-0899992978";
     const accName = APP.config.Chu_Tai_Khoan || "NGUYEN THI YEN PHI";
 
-    const rowsHtml = o.items.map(it => {
-      const subParts = [];
-      if (it.spec) subParts.push(esc(it.spec));
-      if (it.price > 0) subParts.push(vnd(it.price));
-      return '<tr>' +
-        '<td><b>' + esc(it.name) + '</b>' + (subParts.length ? '<div style="font-size:11px;color:#475569">' + subParts.join(" × ") + '</div>' : '') + '</td>' +
+    const rowsHtml = o.items.map(it =>
+      '<tr>' +
+        '<td><b>' + esc(it.name) + '</b>' + (it.spec ? '<div style="font-size:10.5px;color:#475569">' + esc(it.spec) + '</div>' : '') + '</td>' +
         '<td style="text-align:center;font-weight:800;white-space:nowrap">' + (it.qty || 1) + '</td>' +
+        '<td style="text-align:right;white-space:nowrap;color:#475569">' + (it.price > 0 ? vnd(it.price) : "-") + '</td>' +
         '<td style="text-align:right;font-weight:800;white-space:nowrap">' + (it.sub > 0 ? vnd(it.sub) : "-") + '</td>' +
-      '</tr>';
-    }).join("");
+      '</tr>'
+    ).join("");
 
-    let qrSection = "";
-    if (includeQr && Number(o.thanhTien) > 0) {
+    let payQrHtml = "";
+    if (Number(o.thanhTien) > 0) {
       const addInfo = o.isDraft ? "Thanh toan gao ST25" : ("Thanh toan " + o.maDon);
       const qrUrl = buildVietQrUrl(o.thanhTien, addInfo);
       if (qrUrl) {
-        qrSection =
-          '<div class="slip-qr">' +
-            '<div style="font-size:11px;font-weight:800">QUÉT MÃ VIETQR THANH TOÁN</div>' +
+        payQrHtml =
+          '<div class="slip-a5-payqr">' +
+            '<div style="font-size:9.5px;font-weight:800;color:#1a4430">VIETQR THANH TOÁN</div>' +
             '<img src="' + qrUrl + '" alt="VietQR">' +
-            '<div style="font-size:11px"><b>' + esc(bankCfg) + '</b> • ' + esc(accName) + '</div>' +
+            '<div style="font-size:9.5px;color:#334155;line-height:1.25"><b>' + esc(bankCfg) + '</b><br>' + esc(accName) + '</div>' +
           '</div>';
       }
     }
 
-    const isA5 = fmt === "a5";
-    const headerHtml =
-      '<div class="slip-head-row ' + (isA5 ? 'is-a5' : 'is-k80') + '">' +
-        '<img class="' + (isA5 ? 'slip-logo-a5' : 'slip-logo-k80') + '" src="logo.png" alt="Logo Gạo Ơi!" onerror="this.style.display=\'none\'">' +
-        '<div class="slip-head-info">' +
-          '<div class="slip-shop">' + esc(shopName) + '</div>' +
-          '<div class="slip-tagline">' + (isA5 ? 'Hết gạo kiếm em • ST25 nguyên chất không pha trộn' : 'ST25 nguyên chất không pha trộn') + '</div>' +
-          '<div class="slip-sub">' + (isA5 ? '📍 ' : '') + esc(addr) + '</div>' +
-          '<div class="slip-sub"><b>' + (isA5 ? '📞 ' : '') + 'Hotline / Zalo: ' + esc(zalo) + '</b></div>' +
+    return '<div class="slip-a5">' +
+      '<div class="slip-a5-head">' +
+        '<div class="slip-a5-brand">' +
+          '<img class="slip-a5-logo" src="logo.png" alt="Logo Gạo Ơi!" onerror="this.style.display=\'none\'">' +
+          '<div class="slip-a5-shopinfo">' +
+            '<div class="slip-a5-shop">' + esc(shopName) + '</div>' +
+            '<div class="slip-a5-tag">Hết gạo kiếm em • ST25 nguyên chất không pha trộn</div>' +
+            '<div class="slip-a5-sub">📍 ' + esc(addr) + '</div>' +
+            '<div class="slip-a5-sub"><b>📞 Hotline / Zalo: ' + esc(zalo) + '</b></div>' +
+          '</div>' +
         '</div>' +
-      '</div>';
+      '</div>' +
 
-    return '<div class="slip-box mode-' + fmt + '">' +
-      headerHtml +
-      '<div class="slip-title">' + (o.isDraft ? 'PHIẾU TẠM TÍNH (CHƯA GỬI)' : 'PHIẾU ĐẶT GẠO') + '</div>' +
-      '<div class="slip-sec">' +
-        '<div><b>Mã đơn:</b> ' + esc(o.maDon) + (o.isDraft ? '' : ' (Chờ duyệt)') + '</div>' +
-        '<div><b>Thời gian:</b> ' + esc(o.ngayGio) + '</div>' +
+      '<div class="slip-a5-title-bar">' +
+        '<div class="slip-a5-title">' + (o.isDraft ? 'PHIẾU XÁC NHẬN ĐƠN HÀNG (NHÁP)' : 'PHIẾU ĐẶT GẠO') + '</div>' +
+        '<div class="slip-a5-meta">' +
+          '<span><b>Mã đơn:</b> ' + esc(o.maDon) + (o.isDraft ? '' : ' • Chờ duyệt') + '</span>' +
+          '<span><b>Ngày:</b> ' + esc(o.ngayGio) + '</span>' +
+        '</div>' +
       '</div>' +
-      '<div class="slip-sec" style="border-top:1px dotted #94a3b8;padding-top:6px">' +
-        '<div><b>Người nhận:</b> ' + esc(o.tenKhach) + '</div>' +
-        '<div><b>SĐT:</b> ' + esc(o.sdt) + '</div>' +
+
+      '<div class="slip-a5-custbox">' +
+        '<div class="slip-a5-custgrid">' +
+          '<span><b>Người nhận:</b> ' + esc(o.tenKhach) + '</span>' +
+          '<span><b>SĐT:</b> ' + esc(o.sdt) + '</span>' +
+        '</div>' +
         '<div><b>Địa chỉ:</b> ' + esc(o.diaChi) + '</div>' +
-        (o.ghiChu ? '<div><b>Ghi chú:</b> ' + esc(o.ghiChu) + '</div>' : '') +
+        (o.ghiChu ? '<div style="margin-top:2px"><b>Ghi chú:</b> ' + esc(o.ghiChu) + '</div>' : '') +
       '</div>' +
-      '<table class="slip-table">' +
-        '<thead><tr><th>Loại gạo ST25</th><th style="text-align:center">SL</th><th style="text-align:right">T.Tiền</th></tr></thead>' +
+
+      '<table class="slip-a5-table">' +
+        '<thead><tr><th>Loại gạo ST25</th><th style="text-align:center">SL</th><th style="text-align:right">Đơn giá</th><th style="text-align:right">Thành tiền</th></tr></thead>' +
         '<tbody>' + rowsHtml + '</tbody>' +
       '</table>' +
-      (o.items.length > 1 ? '<div style="font-size:11.5px;text-align:right;font-weight:700;margin-top:2px">Tổng số lượng: ' + o.totalBags + ' bao</div>' : '') +
+      '<div class="slip-a5-bagcnt">Tổng số lượng: <b>' + o.totalBags + ' bao</b></div>' +
+
       (o.quaTang && o.quaTang !== "Không"
-        ? '<div class="slip-gift-box">🎁 QUÀ TẶNG / ƯU ĐÃI KÈM:<br>' + esc(o.quaTang) + '</div>'
+        ? '<div class="slip-a5-gift">🎁 QUÀ TẶNG / ƯU ĐÃI KÈM: ' + esc(o.quaTang) + '</div>'
         : '') +
-      '<div class="slip-sec" style="border-top:1px solid #0f172a;padding-top:6px">' +
-        '<div class="slip-sum-row"><span>Tạm tính:</span><b>' + vnd(o.tamTinh) + '</b></div>' +
-        '<div class="slip-sum-row"><span>Phí vận chuyển:</span><b>' + (o.phiVanChuyen > 0 ? ('+' + vnd(o.phiVanChuyen)) : 'Miễn phí (0 ₫)') + '</b></div>' +
-        (o.giamGia > 0 ? '<div class="slip-sum-row"><span>Giảm giá KM:</span><b>-' + vnd(o.giamGia) + '</b></div>' : '') +
-        '<div class="slip-sum-row" style="font-size:14.5px;margin-top:4px"><span><b>TỔNG THANH TOÁN:</b></span><b>' + vnd(o.thanhTien) + '</b></div>' +
+
+      '<div class="slip-a5-bottom' + (payQrHtml ? '' : ' no-qr') + '">' +
+        payQrHtml +
+        '<div class="slip-a5-totals">' +
+          '<div>' +
+            '<div class="slip-a5-sumrow"><span>Tạm tính:</span><b>' + vnd(o.tamTinh) + '</b></div>' +
+            '<div class="slip-a5-sumrow"><span>Phí vận chuyển:</span><b>' + (o.phiVanChuyen > 0 ? ('+' + vnd(o.phiVanChuyen)) : 'Miễn phí (0 ₫)') + '</b></div>' +
+            (o.giamGia > 0 ? '<div class="slip-a5-sumrow"><span>Giảm giá KM:</span><b style="color:#15803d">-' + vnd(o.giamGia) + '</b></div>' : '') +
+            '<div class="slip-a5-sumrow grand"><span>TỔNG THANH TOÁN:</span><span>' + vnd(o.thanhTien) + '</span></div>' +
+          '</div>' +
+          '<div class="slip-a5-cod">' +
+            '<div class="slip-a5-cod-lbl">' + esc(o.hinhThucTT) + '</div>' +
+            '<div class="slip-a5-cod-val">' + vnd(o.thanhTien) + '</div>' +
+          '</div>' +
+        '</div>' +
       '</div>' +
-      '<div class="slip-cod-box">' +
-        '<div style="font-size:11.5px">' + esc(o.hinhThucTT) + '</div>' +
-        '<div style="font-size:19px">' + vnd(o.thanhTien) + '</div>' +
-      '</div>' +
-      qrSection +
-      '<div class="slip-foot">Cảm ơn quý khách đã ủng hộ Gạo Ơi!<br>Hết gạo kiếm em • ST25 nguyên chất không pha trộn</div>' +
+
+      '<div class="slip-a5-foot">Cảm ơn quý khách đã ủng hộ Gạo Ơi! • Hết gạo kiếm em — ST25 nguyên chất không pha trộn</div>' +
     '</div>';
+  }
+
+  function showSlipModal(orderObj) {
+    _previewOrder = orderObj;
+    const isDraft = !!(orderObj && orderObj.isDraft);
+    document.getElementById("slipModalTitle").textContent = isDraft
+      ? "🧾 Kiểm Tra Phiếu Đơn Hàng (A5)"
+      : "🧾 Phiếu Đơn Hàng Đã Gửi (A5)";
+    const btn = document.getElementById("btnSlipPrimary");
+    if (isDraft) {
+      btn.textContent = "GỬI ĐƠN ĐẶT GẠO NGAY";
+      btn.className = "btn-primary";
+      btn.style.margin = "0";
+      btn.style.padding = "12px";
+      btn.style.flex = "2";
+    } else {
+      btn.textContent = "💬 Nhắn Zalo chị Phi";
+      btn.className = "btn-zalo";
+      btn.style.margin = "0";
+      btn.style.padding = "12px";
+      btn.style.flex = "2";
+    }
+    document.getElementById("printPreviewWrap").innerHTML = buildOrderSlipA5Html(orderObj);
+    document.getElementById("printOrderModal").classList.remove("hidden");
+  }
+
+  function onSlipPrimaryAction() {
+    if (_previewOrder && _previewOrder.isDraft) {
+      closePrintOrderModal();
+      submitPublicOrder();
+    } else {
+      if (_previewOrder && _previewOrder.receipt) LAST_RECEIPT = _previewOrder.receipt;
+      copyAndOpenOwnerZalo();
+    }
   }
 
   function openDraftPrintModal() {
@@ -2056,9 +2139,9 @@
       const qty = Number(it.soLuong) || 1;
       return { name: p ? p.tenGao : it.maGao, spec: p ? p.quyCach : "", qty, price, sub: price * qty };
     });
-    _printingOrder = {
+    showSlipModal({
       isDraft: true,
-      maDon: "NHÁP (CHƯA GỬI)",
+      maDon: "CHỜ GỬI",
       ngayGio: new Date().toLocaleString("vi-VN"),
       tenKhach: CUSTOMER_PROFILE.tenKhach || document.getElementById("tenKhach").value.trim(),
       sdt: normalizePhone(CUSTOMER_PROFILE.sdt || document.getElementById("sdt").value),
@@ -2072,19 +2155,13 @@
       thanhTien: tt,
       hinhThucTT: document.getElementById("hinhThucTT").value,
       ghiChu: document.getElementById("ghiChu").value.trim()
-    };
-    document.getElementById("chkPrintQr").checked = true;
-    renderPrintPreview();
-    document.getElementById("printOrderModal").classList.remove("hidden");
+    });
   }
 
   function openLastOrderPrintModal() {
-    if (!LAST_ORDER_OBJ) { showToast("Không tìm thấy dữ liệu đơn để in!"); return; }
+    if (!LAST_ORDER_OBJ) { showToast("Không tìm thấy dữ liệu đơn!"); return; }
     closeResultModal();
-    _printingOrder = LAST_ORDER_OBJ;
-    document.getElementById("chkPrintQr").checked = true;
-    renderPrintPreview();
-    document.getElementById("printOrderModal").classList.remove("hidden");
+    showSlipModal(LAST_ORDER_OBJ);
   }
 
   function openMyOrderPrint(idx) {
@@ -2092,47 +2169,12 @@
       const list = JSON.parse(localStorage.getItem(MY_ORDERS_KEY) || "[]");
       const o = list[idx];
       if (!o) return;
-      _printingOrder = o;
-      document.getElementById("chkPrintQr").checked = true;
-      renderPrintPreview();
-      document.getElementById("printOrderModal").classList.remove("hidden");
+      showSlipModal(o);
     } catch (e) {}
   }
 
   function closePrintOrderModal() {
     document.getElementById("printOrderModal").classList.add("hidden");
-  }
-
-  function setPrintFormat(fmt) {
-    _printFormat = fmt;
-    document.getElementById("btnFmtK80").classList.toggle("active", fmt === "k80");
-    document.getElementById("btnFmtA5").classList.toggle("active", fmt === "a5");
-    renderPrintPreview();
-  }
-
-  function renderPrintPreview() {
-    if (!_printingOrder) return;
-    const includeQr = document.getElementById("chkPrintQr").checked;
-    document.getElementById("printPreviewWrap").innerHTML = buildOrderSlipHtml(_printingOrder, _printFormat, includeQr);
-  }
-
-  function executeOrderPrint() {
-    if (!_printingOrder) return;
-    const includeQr = document.getElementById("chkPrintQr").checked;
-    const htmlSlip = buildOrderSlipHtml(_printingOrder, _printFormat, includeQr);
-    const area = document.getElementById("printArea");
-    area.className = _printFormat === "k80" ? "print-k80" : "print-a5";
-    area.innerHTML = htmlSlip;
-    const imgs = Array.from(area.querySelectorAll("img"));
-    const waitImgs = imgs.map(img => new Promise(resolve => {
-      if (img.complete) return resolve();
-      img.onload = resolve;
-      img.onerror = resolve;
-      setTimeout(resolve, 2500);
-    }));
-    Promise.all(waitImgs).then(() => {
-      setTimeout(() => { window.print(); }, 120);
-    });
   }
 
   window.addEventListener("load", initPublic);
