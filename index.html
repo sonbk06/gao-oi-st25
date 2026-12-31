@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="app-version" content="4.3">
+  <meta name="app-version" content="4.4">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
@@ -888,7 +888,7 @@
     </div>
 
     <div style="text-align:center;padding:6px 0 10px">
-      <a href="admin.html" style="font-size:12px;color:#8c8266;text-decoration:none">🔒 Quản trị cửa hàng (Dành cho chủ shop) • v4.3</a>
+      <a href="admin.html" style="font-size:12px;color:#8c8266;text-decoration:none">🔒 Quản trị cửa hàng (Dành cho chủ shop) • v4.4</a>
     </div>
   </div>
 </div>
@@ -991,7 +991,7 @@
 <div id="toast" class="toast hidden"></div>
 
 <script>
-  const APP_BUILD_ID = "4.3";
+  const APP_BUILD_ID = "4.4";
   let WEB_APP_URL = (window.GAO_OI_WEB_APP_URL || "").trim();
   let IS_DEMO = !WEB_APP_URL || WEB_APP_URL.indexOf("http") !== 0;
   let LAST_UPDATE_CHECK_TS = 0;
@@ -2862,7 +2862,7 @@
       '</div>' +
 
       '<div class="slip-a5-title-bar">' +
-        '<div class="slip-a5-title">' + (o.isDraft ? 'PHIẾU XÁC NHẬN ĐƠN HÀNG (NHÁP)' : 'PHIẾU ĐẶT GẠO') + '</div>' +
+        '<div class="slip-a5-title">' + (o.isDraft ? 'PHIẾU XÁC NHẬN ĐƠN HÀNG' : 'PHIẾU ĐẶT GẠO') + '</div>' +
         '<div class="slip-a5-meta">' +
           '<span><b>Mã đơn:</b> ' + esc(o.maDon) + (o.isDraft ? '' : (' • ' + esc(o.trangThaiGiao))) + '</span>' +
           '<span><b>Ngày:</b> ' + esc(o.ngayGio) + '</span>' +
