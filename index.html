@@ -577,14 +577,25 @@
     .st-unpaid { background: #ffedd5; color: #c2410c; border: 1px solid #fed7aa; }
 
     .mo-stepper {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
-      margin: 8px 0 7px; padding: 6px 8px;
-      background: #faf7ee; border: 1px solid #efe2bc; border-radius: 9px;
-      text-align: center; font-size: 10.5px; font-weight: 700; color: #94a3b8;
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px;
+      margin: 8px 0 7px; padding: 4px 3px;
+      background: #faf7ee; border: 1px solid #efe2bc; border-radius: 10px;
+      text-align: center;
     }
-    .mo-step.done { color: #15803d; }
-    .mo-step.active { color: #1a4430; font-weight: 900; }
-    .mo-card-canceled { opacity: 0.78; background: #fffafa; border-color: #fecaca; }
+    .mo-step {
+      display: flex; align-items: center; justify-content: center;
+      padding: 5px 2px; border-radius: 7px; border: 1.5px solid transparent;
+      font-size: 9.8px; font-weight: 700; color: #94a3b8;
+      line-height: 1.2; text-align: center; word-break: keep-all;
+    }
+    .mo-step.is-current {
+      color: #dc2626; background: #fef2f2; border-color: #ef4444;
+      font-weight: 900; box-shadow: 0 1px 3px rgba(220, 38, 38, 0.14);
+    }
+    @media (max-width: 400px) {
+      .mo-step { font-size: 8.8px; padding: 4px 1px; }
+    }
+    .mo-card-canceled { opacity: 0.92; background: #fffafa; border-color: #fecaca; }
     .mo-nav-dot {
       position: relative;
     }
@@ -718,7 +729,8 @@
     <div class="mo-pills" id="moFilterPills">
       <button type="button" class="mo-pill active" onclick="setMyOrderFilter('all', this)">Tất cả (<span id="moCntAll">0</span>)</button>
       <button type="button" class="mo-pill" onclick="setMyOrderFilter('waiting', this)">Chờ duyệt (<span id="moCntWait">0</span>)</button>
-      <button type="button" class="mo-pill" onclick="setMyOrderFilter('active', this)">Đã duyệt / Giao (<span id="moCntActive">0</span>)</button>
+      <button type="button" class="mo-pill" onclick="setMyOrderFilter('approved', this)">Đã duyệt (<span id="moCntApproved">0</span>)</button>
+      <button type="button" class="mo-pill" onclick="setMyOrderFilter('shipping', this)">Đang giao (<span id="moCntShip">0</span>)</button>
       <button type="button" class="mo-pill" onclick="setMyOrderFilter('done', this)">Đã giao (<span id="moCntDone">0</span>)</button>
       <button type="button" class="mo-pill" onclick="setMyOrderFilter('canceled', this)">Đã hủy (<span id="moCntCancel">0</span>)</button>
     </div>
@@ -795,7 +807,7 @@
     </div>
 
     <div style="text-align:center;padding:6px 0 10px">
-      <a href="admin.html" style="font-size:12px;color:#8c8266;text-decoration:none">🔒 Quản trị cửa hàng (Dành cho chủ shop) • v3.6</a>
+      <a href="admin.html" style="font-size:12px;color:#8c8266;text-decoration:none">🔒 Quản trị cửa hàng (Dành cho chủ shop) • v3.8</a>
     </div>
   </div>
 </div>
@@ -2199,24 +2211,29 @@
 
   function getDeliveryBadgeInfo(status) {
     const s = String(status || "Chờ duyệt").trim();
-    if (s === "Đã giao") return { cls: "st-done", label: "🎉 Đã giao", step: 3 };
-    if (s === "Đang giao") return { cls: "st-ship", label: "🚚 Đang giao", step: 2 };
+    if (s === "Đã hủy") return { cls: "st-cancel", label: "✕ Đã hủy", step: 5 };
+    if (s === "Đã giao") return { cls: "st-done", label: "🎉 Đã giao", step: 4 };
+    if (s === "Đang giao") return { cls: "st-ship", label: "🚚 Đang giao", step: 3 };
     if (s === "Đã duyệt" || s === "Mới tạo") return { cls: "st-approved", label: "✅ Đã duyệt", step: 2 };
-    if (s === "Đã hủy") return { cls: "st-cancel", label: "✕ Đã hủy", step: 0 };
     return { cls: "st-wait", label: "⏳ Chờ duyệt", step: 1 };
   }
 
   function buildOrderStepperHtml(status) {
     const info = getDeliveryBadgeInfo(status);
-    if (info.step === 0) return "";
-    const s1 = info.step >= 1 ? (info.step > 1 ? "done" : "active") : "";
-    const s2 = info.step >= 2 ? (info.step > 2 ? "done" : "active") : "";
-    const s3 = info.step >= 3 ? "done" : "";
-    const step2Label = status === "Đang giao" ? "2. Đang giao" : "2. Shop duyệt";
+    const steps = [
+      { id: 1, label: "Chờ duyệt" },
+      { id: 2, label: "Đã duyệt" },
+      { id: 3, label: "Đang giao" },
+      { id: 4, label: "Đã giao" },
+      { id: 5, label: "Đã hủy" }
+    ];
     return '<div class="mo-stepper">' +
-      '<div class="mo-step ' + s1 + '">' + (info.step > 1 ? "✓ " : "● ") + '1. Chờ duyệt</div>' +
-      '<div class="mo-step ' + s2 + '">' + (info.step > 2 ? "✓ " : (info.step === 2 ? "● " : "○ ")) + step2Label + '</div>' +
-      '<div class="mo-step ' + s3 + '">' + (info.step >= 3 ? "✓ " : "○ ") + '3. Đã giao</div>' +
+      steps.map(st => {
+        const isCur = st.id === info.step;
+        return '<div class="mo-step' + (isCur ? ' is-current' : '') + '">' +
+          (isCur ? '✓ ' : '') + st.label +
+        '</div>';
+      }).join("") +
     '</div>';
   }
 
@@ -2249,20 +2266,22 @@
     // Cập nhật số lượng trên từng tab lọc & badge thanh điều hướng
     const cntAll = allList.length;
     const cntWait = allList.filter(o => (o.trangThaiGiao || "Chờ duyệt") === "Chờ duyệt").length;
-    const cntActive = allList.filter(o => ["Mới tạo", "Đã duyệt", "Đang giao"].includes(o.trangThaiGiao)).length;
+    const cntApproved = allList.filter(o => ["Mới tạo", "Đã duyệt"].includes(o.trangThaiGiao)).length;
+    const cntShip = allList.filter(o => o.trangThaiGiao === "Đang giao").length;
     const cntDone = allList.filter(o => o.trangThaiGiao === "Đã giao").length;
     const cntCancel = allList.filter(o => o.trangThaiGiao === "Đã hủy").length;
 
     const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
     setTxt("moCntAll", cntAll);
     setTxt("moCntWait", cntWait);
-    setTxt("moCntActive", cntActive);
+    setTxt("moCntApproved", cntApproved);
+    setTxt("moCntShip", cntShip);
     setTxt("moCntDone", cntDone);
     setTxt("moCntCancel", cntCancel);
 
     const navBadge = document.getElementById("navMyOrdBadge");
     if (navBadge) {
-      const inProgressCnt = cntWait + cntActive;
+      const inProgressCnt = cntWait + cntApproved + cntShip;
       navBadge.textContent = inProgressCnt;
       navBadge.classList.toggle("hidden", inProgressCnt === 0);
     }
@@ -2282,7 +2301,8 @@
     const filtered = allList.filter(o => {
       const st = o.trangThaiGiao || "Chờ duyệt";
       if (MY_ORDER_FILTER === "waiting") return st === "Chờ duyệt";
-      if (MY_ORDER_FILTER === "active") return ["Mới tạo", "Đã duyệt", "Đang giao"].includes(st);
+      if (MY_ORDER_FILTER === "approved") return ["Mới tạo", "Đã duyệt"].includes(st);
+      if (MY_ORDER_FILTER === "shipping") return st === "Đang giao";
       if (MY_ORDER_FILTER === "done") return st === "Đã giao";
       if (MY_ORDER_FILTER === "canceled") return st === "Đã hủy";
       return true;
