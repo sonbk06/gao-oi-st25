@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="app-version" content="4.8">
+  <meta name="app-version" content="4.9.2">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
@@ -1580,7 +1580,7 @@
       <button class="btn-soft btn-reject" style="width:100%;justify-content:center;padding:11px" onclick="lockApp()">
         🔒 Khóa ứng dụng / Đổi phiên PIN
       </button>
-      <div style="text-align:center;font-size:11.5px;color:#8c8266;margin-top:10px">Gạo Ơi! Admin • Phiên bản v4.8 (Bảo mật PIN, Chống spam &amp; P&amp;L)</div>
+      <div style="text-align:center;font-size:11.5px;color:#8c8266;margin-top:10px">Gạo Ơi! Admin • Phiên bản v4.9.2 (Hỗ trợ Repo DEV/TEST &amp; P&amp;L)</div>
     </div>
   </div>
 </div>
@@ -1737,7 +1737,7 @@
 <div id="toast" class="toast hidden"></div>
 
 <script>
-  const APP_BUILD_ID = "4.8";
+  const APP_BUILD_ID = "4.9.2";
   let WEB_APP_URL = (window.GAO_OI_WEB_APP_URL || "").trim();
   let IS_DEMO = !WEB_APP_URL || WEB_APP_URL.indexOf("http") !== 0;
   let LAST_UPDATE_CHECK_TS = 0;
@@ -1748,7 +1748,8 @@
     return baseUrl + (baseUrl.indexOf("?") === -1 ? "?" : "&") + "_t=" + Date.now();
   }
   const DEFAULT_ADDR = "336/1 Ung Văn Khiêm, P. Thạnh Mỹ Tây, TP. Hồ Chí Minh";
-  const STORAGE_PIN_KEY = "gao_oi_st25_pin_v1";
+  const ENV_SUFFIX = (window.GAO_OI_ENV === "dev") ? "_dev" : "";
+  const STORAGE_PIN_KEY = "gao_oi_st25_pin_v1" + ENV_SUFFIX;
   const DEFAULT_IMG_MAP = {
     "ST25-LT-5KG": "img-luatom-5kg.jpg",
     "ST25-LT-10KG": "img-luatom-10kg.jpg",
@@ -1931,10 +1932,16 @@
     showToast(rem > 0 ? ("✓ Đã tự nhập KM đặc biệt -" + vnd(rem) + " cho tròn tiền") : "Số tiền đã tròn sẵn!");
   }
   function getCustomerPageUrl() {
+    const pLow = (window.location.pathname || "").toLowerCase();
+    const isDevRepo = pLow.indexOf("devtest") !== -1 || pLow.indexOf("_dev") !== -1 || pLow.indexOf("-dev") !== -1;
+    const devQ = (!isDevRepo && window.GAO_OI_ENV === "dev") ? "?env=dev" : "";
     if (window.location.protocol === "http:" || window.location.protocol === "https:") {
-      return window.location.href.replace(/admin\.html.*$/i, "").replace(/\/?$/, "/");
+      const base = (window.location.origin + window.location.pathname)
+        .replace(/\/admin(\.html)?\/?$/i, "/")
+        .replace(/\/?$/, "/");
+      return base + devQ;
     }
-    return "https://sonbk06.github.io/gao-oi-st25/";
+    return "https://sonbk06.github.io/gao-oi-st25/" + devQ;
   }
 
   function showToast(msg) {
@@ -1994,7 +2001,11 @@
     if (!silent) setSyncButtonBusy(true);
 
     if (IS_DEMO) {
-      document.getElementById("demoBanner").classList.remove("hidden");
+      const db = document.getElementById("demoBanner");
+      if (window.GAO_OI_ENV === "dev") {
+        db.textContent = "🧪 Chế độ Admin DEV/TEST (chưa dán GAO_OI_WEB_APP_URL_DEV vào config.js — đang chạy dữ liệu mẫu)";
+      }
+      db.classList.remove("hidden");
       if (!FIRST_LOAD_DONE) APP = JSON.parse(JSON.stringify(DEMO_DATA));
       LAST_SYNC_TS = Date.now();
       LAST_SYNC_STR = formatNowHHMM();
