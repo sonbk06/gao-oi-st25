@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="app-version" content="4.8">
+  <meta name="app-version" content="4.9">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
@@ -290,6 +290,19 @@
     }
     .btn-green-soft { background: #e6f5ec; color: var(--green-dark); border-color: #9cd1b4; }
     .btn-amber-soft { background: #fef3c7; color: #854d0e; border-color: #f3c84d; }
+    .btn-danger-soft { background: #fef2f2; color: #b91c1c; border-color: #fca5a5; }
+    .btn-danger {
+      width: 100%; background: linear-gradient(135deg, #991b1b, #dc2626);
+      color: #fff; border: none; border-radius: 13px; padding: 13px;
+      font-size: 14.5px; font-weight: 800; cursor: pointer;
+    }
+    .btn-danger:disabled { background: #9ca3af; cursor: not-allowed; }
+    .cancel-reason-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 10px; }
+    .cr-chip {
+      border: 1.5px solid #e5d5a7; background: #fffdf6; color: #4a3910;
+      border-radius: 99px; padding: 6px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .cr-chip.active { background: #fee2e2; border-color: #dc2626; color: #991b1b; font-weight: 800; }
 
     .badge-wait {
       display: inline-block; background: #fff7ed; color: #c2410c; border: 1px solid #fdba74;
@@ -885,7 +898,7 @@
     </div>
 
     <div style="text-align:center;padding:6px 0 10px">
-      <a href="admin.html" style="font-size:12px;color:#8c8266;text-decoration:none">🔒 Quản trị cửa hàng (Dành cho chủ shop) • v4.8</a>
+      <a href="admin.html" style="font-size:12px;color:#8c8266;text-decoration:none">🔒 Quản trị cửa hàng (Dành cho chủ shop) • v4.9</a>
     </div>
   </div>
 </div>
@@ -930,7 +943,47 @@
     <button type="button" class="btn-zalo" style="margin-top:8px" onclick="copyAndOpenOwnerZalo()">
       💬 Nhắn Zalo chị Phi xác nhận nhanh
     </button>
+    <button type="button" id="btnResCancelOrder" class="btn-soft btn-danger-soft hidden" style="width:100%;justify-content:center;padding:10px;margin-top:8px;font-size:13px" onclick="openCancelFromResultModal()">
+      ✕ Đặt nhầm? Hủy đơn này (chưa duyệt)
+    </button>
     <button type="button" class="btn-primary" style="margin-top:8px;padding:13px" onclick="closeResultModal()">Đóng</button>
+  </div>
+</div>
+
+
+<!-- MODAL KHÁCH TỰ HỦY ĐƠN CHỜ DUYỆT (v4.9) -->
+<div id="cancelOrderModal" class="modal-bg hidden" onclick="if(event.target===this) closeCancelOrderModal()">
+  <div class="modal" style="max-width:440px;text-align:left">
+    <div style="text-align:center">
+      <div style="font-size:34px;line-height:1">⚠️</div>
+      <h2 style="margin:6px 0 4px;font-size:18px;color:#b91c1c">Hủy Đơn Hàng Chờ Duyệt</h2>
+      <div id="coMeta" style="font-size:13.5px;font-weight:800;color:#0f172a"></div>
+      <div id="coItems" style="font-size:12px;color:var(--muted);margin-top:3px;line-height:1.4"></div>
+    </div>
+
+    <div style="background:#fffdf5;border:1px solid #ead9a6;border-radius:10px;padding:8px 10px;font-size:12px;color:#5c4b1e;margin:10px 0 6px;line-height:1.4">
+      Chỉ áp dụng khi cửa hàng <b>chưa duyệt đơn</b>. Nếu đặt nhầm, bạn có thể hủy và chọn lại giỏ hàng ngay bên dưới.
+    </div>
+
+    <label style="margin-top:6px;font-size:12.5px">Chọn nhanh lý do (không bắt buộc):</label>
+    <div class="cancel-reason-chips" id="cancelReasonChips">
+      <button type="button" class="cr-chip" onclick="pickCancelReason(this)">Đặt nhầm loại / số lượng</button>
+      <button type="button" class="cr-chip" onclick="pickCancelReason(this)">Sai địa chỉ / SĐT</button>
+      <button type="button" class="cr-chip" onclick="pickCancelReason(this)">Đổi ghi chú / thanh toán</button>
+      <button type="button" class="cr-chip" onclick="pickCancelReason(this)">Không còn nhu cầu</button>
+    </div>
+
+    <input type="text" id="coReasonInput" placeholder="Hoặc nhập lý do khác..." style="padding:9px 11px;font-size:14px">
+
+    <label id="coRefillWrap" style="display:flex;align-items:center;gap:8px;margin:11px 0 4px;font-size:13px;font-weight:700;color:var(--green-dark);cursor:pointer">
+      <input type="checkbox" id="coRefillCart" checked style="width:18px;height:18px;margin:0;padding:0;flex-shrink:0;-webkit-appearance:checkbox;appearance:checkbox;accent-color:#286346">
+      <span>Nạp lại gạo của đơn này vào giỏ để đặt lại ngay</span>
+    </label>
+
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button type="button" class="btn-soft" style="flex:1;justify-content:center;padding:12px" onclick="closeCancelOrderModal()">Giữ lại đơn</button>
+      <button type="button" id="btnConfirmCancelOrder" class="btn-danger" style="flex:1.6" onclick="confirmSelfCancelOrder()">✕ Xác nhận hủy đơn</button>
+    </div>
   </div>
 </div>
 
@@ -988,7 +1041,7 @@
 <div id="toast" class="toast hidden"></div>
 
 <script>
-  const APP_BUILD_ID = "4.8";
+  const APP_BUILD_ID = "4.9";
   const PAGE_LOAD_TS = Date.now();
   let WEB_APP_URL = (window.GAO_OI_WEB_APP_URL || "").trim();
   let IS_DEMO = !WEB_APP_URL || WEB_APP_URL.indexOf("http") !== 0;
@@ -2594,6 +2647,7 @@
       const payEff = getEffectivePayStatus(o);
       const payInfo = getPaymentBadgeInfo(payEff);
       const isCancel = o.trangThaiGiao === "Đã hủy";
+      const isPending = (o.trangThaiGiao || "Chờ duyệt") === "Chờ duyệt";
 
       return '<div class="my-order-card' + (isCancel ? ' mo-card-canceled' : '') + '">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap">' +
@@ -2614,9 +2668,10 @@
           : '') +
         (o.promoNote ? '<div style="font-size:12px;color:#15803d;font-weight:700;margin-bottom:4px">' + esc(o.promoNote) + '</div>' : '') +
         (o.ghiChu ? '<div style="font-size:12px;color:var(--muted);margin-bottom:4px">📝 ' + esc(o.ghiChu) + '</div>' : '') +
-        '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:7px;padding-top:7px;border-top:1px dashed #efe2bc">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:7px;padding-top:7px;border-top:1px dashed #efe2bc">' +
           '<strong style="font-size:17.5px;color:' + (isCancel ? '#94a3b8' : '#b91c1c') + '">' + vnd(o.thanhTien) + '</strong>' +
-          '<div style="display:flex;gap:6px">' +
+          '<div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">' +
+            (isPending ? '<button type="button" class="btn-soft btn-danger-soft" onclick="openCancelMyOrder(' + idx + ')">✕ Hủy đơn</button>' : '') +
             '<button type="button" class="btn-soft btn-green-soft" onclick="openMyOrderPrint(' + idx + ')">🧾 Xem phiếu</button>' +
             (!isCancel ? '<button type="button" class="btn-soft btn-amber-soft" onclick="reopenMyOrder(' + idx + ')">📱 QR / Zalo</button>' : '') +
           '</div>' +
@@ -2660,9 +2715,223 @@
     } else {
       qrBox.classList.add("hidden");
     }
+    const cancelBtnEl = document.getElementById("btnResCancelOrder");
+    if (cancelBtnEl) {
+      cancelBtnEl.classList.toggle("hidden", statusGiao !== "Chờ duyệt");
+    }
     document.getElementById("resultModal").classList.remove("hidden");
   }
   function closeResultModal() { document.getElementById("resultModal").classList.add("hidden"); }
+
+  /* ==================== KHÁCH TỰ HỦY ĐƠN CHỜ DUYỆT (v4.9) ==================== */
+  let _cancelingOrder = null;
+
+  function openCancelFromResultModal() {
+    if (!LAST_ORDER_OBJ) return;
+    openCancelOrderModal(LAST_ORDER_OBJ);
+  }
+
+  function openCancelMyOrder(idx) {
+    const o = DISPLAY_MY_ORDERS[idx];
+    if (o) openCancelOrderModal(o);
+  }
+
+  function resolveRefillItemsForOrder(o) {
+    const result = [];
+    if (!o) return result;
+    const addMatch = (code, name, spec, qty) => {
+      const q = Math.max(1, Math.min(100, Math.round(Number(qty) || 1)));
+      let prod = code ? APP.products.find(p => p.maGao === String(code).trim()) : null;
+      if (!prod && name) {
+        const nLow = String(name).trim().toLowerCase();
+        const sLow = String(spec || "").trim().toLowerCase();
+        prod = APP.products.find(p =>
+          String(p.tenGao || "").trim().toLowerCase() === nLow &&
+          String(p.quyCach || "").trim().toLowerCase() === sLow
+        );
+        if (!prod) {
+          const mKg = sLow.match(/(\d+(?:\.\d+)?)\s*kg/i);
+          const kg = mKg ? Number(mKg[1]) : 0;
+          if (kg > 0) {
+            prod = APP.products.find(p =>
+              String(p.tenGao || "").trim().toLowerCase() === nLow && getProductKg(p) === kg
+            );
+          }
+        }
+      }
+      if (!prod) return;
+      const ex = result.find(x => x.maGao === prod.maGao);
+      if (ex) ex.soLuong = Math.min(100, ex.soLuong + q);
+      else result.push({ maGao: prod.maGao, soLuong: q });
+    };
+
+    if (Array.isArray(o.items) && o.items.length > 0) {
+      o.items.forEach(it => addMatch(it.maGao, it.name, it.spec, it.qty));
+    } else if (o.fromServer && o.loaiGao) {
+      if (isComboServerOrder(o)) {
+        const codes = String(o.maGao || "").split(",").map(s => s.trim()).filter(Boolean);
+        const parts = String(o.loaiGao || "").split(/\s*\+\s*/).filter(Boolean);
+        parts.forEach((part, i) => {
+          const m = part.match(/^(.+?)\s*\(([^×x]+?)\s*[×x]\s*(\d+)\)\s*$/);
+          addMatch(codes[i] || "", m ? m[1] : part, m ? m[2] : "", m ? m[3] : 1);
+        });
+      } else {
+        addMatch(o.maGao, o.loaiGao, o.donViTinh, o.soLuong);
+      }
+    } else if (o.itemsText) {
+      const cleaned = String(o.itemsText).replace(/\s*\(Tổng:\s*\d+\s*bao\)\s*$/i, "");
+      cleaned.split(/\s*\+\s*/).filter(Boolean).forEach(part => {
+        let m = part.match(/^(.+?)\s*\(([^()]+)\)\s*[×x]\s*(\d+)\s*$/);
+        if (!m) m = part.match(/^(.+?)\s*\(([^×x]+?)\s*[×x]\s*(\d+)\)\s*$/);
+        if (m) addMatch("", m[1], m[2], m[3]);
+      });
+    }
+    return result;
+  }
+
+  function openCancelOrderModal(orderObj) {
+    if (!orderObj || !orderObj.maDon) return;
+    if ((orderObj.trangThaiGiao || "Chờ duyệt") !== "Chờ duyệt") {
+      showToast("⚠️ Đơn này đã được duyệt hoặc đã hủy nên không thể tự hủy.");
+      return;
+    }
+    _cancelingOrder = orderObj;
+    document.getElementById("coMeta").textContent = orderObj.maDon + " • " + vnd(orderObj.thanhTien);
+    document.getElementById("coItems").textContent = orderObj.itemsText || orderObj.loaiGao || "";
+    document.getElementById("coReasonInput").value = "";
+    document.querySelectorAll("#cancelReasonChips .cr-chip").forEach(c => c.classList.remove("active"));
+
+    const refillable = resolveRefillItemsForOrder(orderObj);
+    const refillWrap = document.getElementById("coRefillWrap");
+    const refillChk = document.getElementById("coRefillCart");
+    if (refillWrap && refillChk) {
+      refillWrap.classList.toggle("hidden", refillable.length === 0);
+      refillChk.checked = refillable.length > 0;
+    }
+    document.getElementById("cancelOrderModal").classList.remove("hidden");
+  }
+
+  function closeCancelOrderModal() {
+    document.getElementById("cancelOrderModal").classList.add("hidden");
+    _cancelingOrder = null;
+  }
+
+  function pickCancelReason(btn) {
+    const wasActive = btn.classList.contains("active");
+    document.querySelectorAll("#cancelReasonChips .cr-chip").forEach(c => c.classList.remove("active"));
+    const inp = document.getElementById("coReasonInput");
+    if (wasActive) {
+      if (inp) inp.value = "";
+    } else {
+      btn.classList.add("active");
+      if (inp) inp.value = btn.textContent.trim();
+    }
+  }
+
+  function markLocalOrderCanceled(maDon, newNote) {
+    const updateOne = (o) => {
+      if (!o || o.maDon !== maDon) return o;
+      o.trangThaiGiao = "Đã hủy";
+      o.trangThaiTT = "Đã hủy";
+      if (newNote) o.ghiChu = newNote;
+      o.receipt = buildReceiptFromOrderObj(o);
+      return o;
+    };
+    LIVE_CUSTOMER_ORDERS.forEach(updateOne);
+    try {
+      const localList = JSON.parse(localStorage.getItem(MY_ORDERS_KEY) || "[]");
+      localList.forEach(updateOne);
+      localStorage.setItem(MY_ORDERS_KEY, JSON.stringify(localList));
+    } catch (e) {}
+    try {
+      const srvCache = JSON.parse(localStorage.getItem(SERVER_ORDERS_CACHE_KEY) || "null");
+      if (srvCache && Array.isArray(srvCache.orders)) {
+        srvCache.orders.forEach(updateOne);
+        localStorage.setItem(SERVER_ORDERS_CACHE_KEY, JSON.stringify(srvCache));
+      }
+    } catch (e) {}
+  }
+
+  async function confirmSelfCancelOrder() {
+    if (!_cancelingOrder) return;
+    const ord = _cancelingOrder;
+    const maDon = ord.maDon;
+    const sdt = normalizePhone(ord.sdt || CUSTOMER_PROFILE.sdt || getActiveLookupPhone());
+    const lyDo = (document.getElementById("coReasonInput").value || "").trim();
+    const shouldRefill = !!(document.getElementById("coRefillCart") && document.getElementById("coRefillCart").checked);
+
+    if (sdt.length < 9) {
+      alert("Không xác định được SĐT của đơn hàng này. Vui lòng nhắn Zalo cửa hàng để hủy giúp.");
+      return;
+    }
+
+    const btn = document.getElementById("btnConfirmCancelOrder");
+    btn.disabled = true;
+    btn.textContent = "Đang hủy đơn...";
+
+    try {
+      let res;
+      if (IS_DEMO) {
+        res = { ok: true, maDon: maDon, trangThaiGiao: "Đã hủy", trangThaiTT: "Đã hủy", ghiChu: "[Khách tự hủy" + (lyDo ? (": " + lyDo) : "") + "]" };
+      } else {
+        const resp = await fetch(buildApiUrl(WEB_APP_URL), {
+          cache: "no-store",
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          redirect: "follow",
+          body: JSON.stringify({
+            action: "cancelPublicOrder",
+            data: { maDon: maDon, sdt: sdt, lyDo: lyDo }
+          })
+        });
+        res = JSON.parse(await resp.text());
+        if (!res.ok) {
+          if (res.code === "ALREADY_APPROVED") {
+            closeCancelOrderModal();
+            closeResultModal();
+            alert(res.error);
+            fetchCustomerOrders(false);
+            return;
+          }
+          throw new Error(res.error || "Không thể hủy đơn hàng lúc này.");
+        }
+      }
+
+      const refillItems = shouldRefill ? resolveRefillItemsForOrder(ord) : [];
+      markLocalOrderCanceled(maDon, res.ghiChu || "");
+      closeCancelOrderModal();
+      closeResultModal();
+
+      // Kiểm tra lại ưu đãi đơn đầu (nếu khách hủy đơn đầu tiên thì vẫn được giữ quà tặng 2kg!)
+      if (sdt) {
+        FIRST_ORDER_STATE = { phone: "", status: "idle", isFirstOrder: false, orderCount: 0 };
+        checkFirstOrderPhone(sdt, false);
+      }
+
+      if (refillItems.length > 0) {
+        CART = refillItems;
+        renderProductGrid();
+        renderCart();
+        switchTab("shop");
+        showToast("✓ Đã hủy đơn " + maDon + " và nạp lại giỏ hàng để bạn chỉnh sửa!");
+      } else {
+        renderMyOrders();
+        showToast("✓ Đã hủy đơn hàng " + maDon + " thành công!");
+      }
+
+      setTimeout(() => fetchCustomerOrders(false), 800);
+    } catch (err) {
+      const msg = String((err && err.message) || "Lỗi kết nối");
+      if (msg.indexOf("Action không hợp lệ") !== -1) {
+        alert("Cửa hàng đang cập nhật tính năng tự hủy đơn. Vui lòng nhắn Zalo " + getOwnerZalo() + " để hủy đơn giúp nhé!");
+      } else {
+        alert(msg);
+      }
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "✕ Xác nhận hủy đơn";
+    }
+  }
 
   function copyAndOpenOwnerZalo() {
     if (LAST_RECEIPT && navigator.clipboard && navigator.clipboard.writeText) {
@@ -3049,7 +3318,7 @@
 
   function isUserBusyOnShop() {
     if (CART.length > 0) return true;
-    const modals = ["profileModal", "resultModal", "printOrderModal", "imgModal"];
+    const modals = ["profileModal", "resultModal", "cancelOrderModal", "printOrderModal", "imgModal"];
     return modals.some(id => {
       const el = document.getElementById(id);
       return el && !el.classList.contains("hidden");
