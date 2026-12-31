@@ -452,133 +452,171 @@
 
     .print-preview-wrap {
       background: #f5f3ec; border: 1.5px solid #dfd2aa; border-radius: 12px;
-      padding: 10px; max-height: 58vh; overflow-y: auto; text-align: left;
+      padding: 10px; max-height: 60vh; overflow-y: auto; text-align: left;
       margin-bottom: 10px;
     }
+    /* ===== PHIẾU GIAO HÀNG A5 CÂN ĐỐI (v3.6) ===== */
     .slip-a5 {
       background: #ffffff; color: #0f172a; margin: 0 auto; width: 100%;
       border: 1px solid #cbd5e1; border-radius: 8px;
-      padding: 14px 16px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-      font-size: 12.5px; line-height: 1.42;
+      padding: 14px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Arial, sans-serif;
+      font-size: 12px; line-height: 1.38;
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
     }
     .slip-a5-head {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding-bottom: 10px; border-bottom: 2px solid #286346;
+      border-bottom: 2px solid #286346;
+      padding-bottom: 6px;
     }
-    .slip-a5-brand { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+    .slip-a5-head-tbl { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    .slip-a5-head-tbl td { vertical-align: top; padding: 0; }
+    .slip-a5-td-logo { width: 92px; }
+    .slip-a5-td-mid { text-align: center; padding: 4px 8px 0 !important; vertical-align: middle !important; }
+    .slip-a5-td-qr { width: 88px; text-align: right; }
+
     .slip-a5-logo {
-      width: 56px; height: 56px; border-radius: 50%; object-fit: cover;
-      flex-shrink: 0; border: 2px solid #286346;
+      width: 86px; height: 86px; border-radius: 50%; object-fit: cover;
+      border: 2px solid #286346; display: block;
       -webkit-print-color-adjust: exact; print-color-adjust: exact;
     }
-    .slip-a5-shopinfo { flex: 1; min-width: 0; text-align: left; }
     .slip-a5-shop {
-      font-size: 14px; font-weight: 900; color: #1a4430;
-      text-transform: uppercase; letter-spacing: 0.2px; line-height: 1.2;
+      font-size: 17.5px; font-weight: 900; color: #1a4430;
+      text-transform: uppercase; letter-spacing: 0.4px; line-height: 1.15;
     }
-    .slip-a5-tag { font-size: 10.5px; font-weight: 700; color: #854d0e; margin: 2px 0; }
-    .slip-a5-sub { font-size: 10.5px; color: #334155; line-height: 1.35; }
+    .slip-a5-shop-sub {
+      font-size: 11px; font-weight: 800; color: #286346;
+      text-transform: uppercase; letter-spacing: 0.35px; margin-top: 2px;
+    }
+    .slip-a5-tag {
+      font-size: 10.5px; font-weight: 700; color: #854d0e;
+      margin-top: 3px; line-height: 1.25;
+    }
+    .slip-a5-hotline {
+      display: inline-flex; align-items: center; gap: 3px;
+      margin-top: 5px; padding: 2px 10px;
+      background: #eef8f2; border: 1px solid #9cd1b4; border-radius: 99px;
+      font-size: 10.5px; font-weight: 800; color: #1a4430;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
     .slip-a5-custqr {
-      flex-shrink: 0; text-align: center;
-      border: 1.5px solid #286346; border-radius: 8px;
-      padding: 4px 5px 3px; background: #f7fcf9; width: 82px;
+      width: 82px; margin-left: auto; text-align: center;
+      border: 1.5px solid #286346; border-radius: 7px;
+      padding: 3px 3px 2.5px; background: #f7fcf9;
       -webkit-print-color-adjust: exact; print-color-adjust: exact;
     }
     .slip-a5-custqr img {
-      width: 66px; height: 66px; display: block; margin: 0 auto 2px;
+      width: 60px; height: 60px; display: block; margin: 0 auto 2px;
     }
     .slip-a5-custqr-lbl {
-      font-size: 8.5px; font-weight: 800; color: #1a4430; line-height: 1.15;
+      font-size: 8px; font-weight: 800; color: #1a4430; line-height: 1.15;
     }
-    .slip-a5-title-bar {
-      text-align: center; margin: 10px 0 8px;
-    }
-    .slip-a5-title {
-      font-size: 15.5px; font-weight: 900; color: #1a4430; letter-spacing: 0.6px;
-      text-transform: uppercase;
-    }
-    .slip-a5-meta {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      font-size: 11px; color: #475569; margin-top: 3px; flex-wrap: wrap;
-    }
-    .slip-a5-custbox {
-      background: #fffdf6; border: 1px solid #e6d7a8; border-radius: 7px;
-      padding: 8px 10px; margin-bottom: 9px; font-size: 12px;
+    .slip-a5-addr-strip {
+      margin-top: 7px; padding: 4px 8px;
+      background: #fffdf5; border: 1px solid #ead9a6; border-radius: 6px;
+      text-align: center; font-size: 10.5px; color: #334155; font-weight: 700;
       -webkit-print-color-adjust: exact; print-color-adjust: exact;
     }
-    .slip-a5-custgrid {
-      display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-      margin-bottom: 3px;
+
+    .slip-a5-title-bar { text-align: center; margin: 9px 0 7px; }
+    .slip-a5-title {
+      font-size: 16.5px; font-weight: 900; color: #1a4430;
+      letter-spacing: 0.7px; text-transform: uppercase;
     }
+    .slip-a5-meta-tbl { width: 100%; border-collapse: collapse; margin-top: 3px; font-size: 11px; color: #475569; }
+    .slip-a5-meta-tbl td { padding: 0; }
+
+    .slip-a5-custbox {
+      background: #fffdf6; border: 1px solid #e6d7a8; border-radius: 7px;
+      padding: 8px 11px; margin-bottom: 9px; font-size: 12px;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .slip-a5-cust-tbl { width: 100%; border-collapse: collapse; margin-bottom: 2px; }
+    .slip-a5-cust-tbl td { padding: 0; }
+
     .slip-a5-table {
-      width: 100%; border-collapse: collapse; margin: 6px 0 4px; font-size: 12px;
+      width: 100%; border-collapse: collapse; margin: 5px 0 4px; font-size: 12px;
     }
     .slip-a5-table th {
-      background: #eef8f2; color: #1a4430; font-size: 10.5px; font-weight: 800;
-      text-transform: uppercase; padding: 6px 5px; border-top: 1.5px solid #286346;
-      border-bottom: 1.5px solid #286346; text-align: left;
+      background: #eef8f2; color: #1a4430; font-size: 10px; font-weight: 800;
+      text-transform: uppercase; padding: 6px 6px;
+      border-top: 1.5px solid #286346; border-bottom: 1.5px solid #286346;
+      text-align: left;
       -webkit-print-color-adjust: exact; print-color-adjust: exact;
     }
     .slip-a5-table td {
-      padding: 6px 5px; border-bottom: 1px solid #e2e8f0; vertical-align: top;
+      padding: 6px 6px; border-bottom: 1px solid #e2e8f0; vertical-align: top;
     }
     .slip-a5-bagcnt {
-      font-size: 11px; font-weight: 700; color: #475569; text-align: right; margin: 3px 2px 6px;
+      font-size: 11px; font-weight: 600; color: #475569; text-align: right; margin: 3px 2px 6px;
     }
     .slip-a5-gift {
       border: 1.5px solid #286346; background: #eef8f2; color: #14532d;
-      border-radius: 7px; padding: 6px 9px; margin: 7px 0; font-size: 11.5px; font-weight: 800;
+      border-radius: 7px; padding: 6px 9px; margin: 6px 0 8px;
+      font-size: 11px; font-weight: 800; line-height: 1.35;
       -webkit-print-color-adjust: exact; print-color-adjust: exact;
     }
-    .slip-a5-bottom {
-      display: flex; align-items: stretch; gap: 12px; margin-top: 8px;
-      padding-top: 8px; border-top: 1.5px solid #cbd5e1;
+
+    .slip-a5-bottom-wrap {
+      border-top: 1.5px solid #cbd5e1; padding-top: 8px; margin-top: 6px;
     }
-    .slip-a5-bottom.no-qr { display: block; }
+    .slip-a5-bottom-tbl { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    .slip-a5-bottom-tbl td { vertical-align: top; padding: 0; }
+    .slip-a5-td-payqr { width: 132px; padding-right: 12px !important; }
     .slip-a5-payqr {
-      width: 132px; flex-shrink: 0; text-align: center;
-      border: 1px solid #e6d7a8; background: #fffdf6; border-radius: 8px;
-      padding: 6px;
+      width: 100%; text-align: center;
+      border: 1px solid #e6d7a8; background: #fffdf6; border-radius: 7px;
+      padding: 6px 4px;
       -webkit-print-color-adjust: exact; print-color-adjust: exact;
     }
-    .slip-a5-payqr img { width: 112px; max-width: 100%; display: block; margin: 3px auto; }
-    .slip-a5-totals { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
-    .slip-a5-sumrow {
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 12px; margin-bottom: 4px; color: #334155;
-    }
-    .slip-a5-sumrow.grand {
-      font-size: 14px; font-weight: 900; color: #0f172a;
-      border-top: 1.5px dashed #94a3b8; padding-top: 5px; margin-top: 4px;
+    .slip-a5-payqr img { width: 98px; max-width: 100%; display: block; margin: 3px auto; }
+    .slip-a5-td-totals { vertical-align: middle !important; }
+    .slip-a5-sum-tbl { width: 100%; border-collapse: collapse; font-size: 11.5px; color: #334155; }
+    .slip-a5-sum-tbl td { padding: 2.5px 0; }
+    .slip-a5-sum-grand td {
+      font-size: 13.5px; font-weight: 900; color: #0f172a;
+      border-top: 1.5px dashed #94a3b8; padding-top: 5px;
     }
     .slip-a5-cod {
-      margin-top: 6px; padding: 7px 8px; border: 2px solid #1a4430;
-      background: #fef9e7; border-radius: 7px; text-align: center;
+      width: 100%; margin-top: 8px; padding: 7px 8px;
+      border: 2px solid #1a4430; background: #fef9e7; border-radius: 7px;
+      text-align: center;
       -webkit-print-color-adjust: exact; print-color-adjust: exact;
     }
-    .slip-a5-cod-lbl { font-size: 10px; font-weight: 800; color: #4a3910; letter-spacing: 0.3px; }
-    .slip-a5-cod-val { font-size: 17px; font-weight: 900; color: #b91c1c; line-height: 1.2; margin-top: 1px; }
+    .slip-a5-cod-lbl { font-size: 9.5px; font-weight: 800; color: #4a3910; letter-spacing: 0.3px; }
+    .slip-a5-cod-val { font-size: 17px; font-weight: 900; color: #b91c1c; line-height: 1.2; margin-top: 2px; }
     .slip-a5-cod.is-paid { border-color: #15803d; background: #eef8f2; }
     .slip-a5-cod.is-paid .slip-a5-cod-val { color: #15803d; font-size: 15px; }
-    .slip-a5-sign {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
-      margin-top: 12px; padding-top: 8px; border-top: 1px dashed #cbd5e1;
-      text-align: center; font-size: 11px; color: #475569;
+
+    .slip-a5-sign-tbl {
+      width: 100%; border-collapse: collapse; margin-top: 12px;
+      border-top: 1px dashed #cbd5e1;
     }
-    .slip-a5-sign b { display: block; color: #0f172a; margin-bottom: 24px; }
+    .slip-a5-sign-tbl td {
+      width: 50%; text-align: center; padding-top: 7px;
+      font-size: 11px; color: #475569;
+    }
+    .slip-a5-sign-tbl b { display: block; color: #0f172a; margin-bottom: 36px; }
     .slip-a5-foot {
-      text-align: center; font-size: 10.5px; color: #64748b;
-      margin-top: 10px; padding-top: 6px; border-top: 1px dashed #cbd5e1;
+      text-align: center; font-size: 10px; color: #64748b;
+      margin-top: 7px; padding-top: 5px; border-top: 1px dashed #cbd5e1;
     }
-    @media (max-width: 400px) {
-      .slip-a5 { padding: 11px 11px; font-size: 11.5px; }
-      .slip-a5-logo { width: 46px; height: 46px; }
-      .slip-a5-custqr { width: 72px; }
-      .slip-a5-custqr img { width: 58px; height: 58px; }
-      .slip-a5-bottom { flex-direction: column-reverse; }
-      .slip-a5-payqr { width: 100%; }
-      .slip-a5-payqr img { width: 130px; }
+
+    @media (max-width: 440px) {
+      .slip-a5 { padding: 11px 10px; font-size: 11px; }
+      .slip-a5-td-logo { width: 64px; }
+      .slip-a5-logo { width: 60px; height: 60px; }
+      .slip-a5-td-qr { width: 68px; }
+      .slip-a5-custqr { width: 64px; padding: 2px; }
+      .slip-a5-custqr img { width: 46px; height: 46px; }
+      .slip-a5-custqr-lbl { font-size: 7px; }
+      .slip-a5-shop { font-size: 13.5px; }
+      .slip-a5-shop-sub { font-size: 8.5px; }
+      .slip-a5-tag { font-size: 8.5px; }
+      .slip-a5-hotline { font-size: 8.5px; padding: 1.5px 6px; }
+      .slip-a5-addr-strip { font-size: 9px; padding: 3px 5px; }
+      .slip-a5-td-payqr { width: 104px; padding-right: 8px !important; }
+      .slip-a5-payqr img { width: 82px; }
+      .slip-a5-cod-val { font-size: 14.5px; }
     }
 
     .report-head {
@@ -607,13 +645,47 @@
       #printArea.print-a5 { width: 100% !important; max-width: 136mm !important; margin: 0 auto !important; }
       #printArea.print-a5 .slip-a5 {
         border: none !important; box-shadow: none !important; border-radius: 0 !important;
-        padding: 0 !important; font-size: 11.5px !important;
+        padding: 0 !important; font-size: 8.3pt !important; line-height: 1.24 !important;
       }
-      #printArea.print-a5 .slip-a5-bottom { flex-direction: row !important; }
-      #printArea.print-a5 .slip-a5-payqr { width: 122px !important; }
-      #printArea.print-a5 .slip-a5-payqr img { width: 104px !important; }
-      #printArea.print-a5 .slip-a5-custqr { width: 78px !important; }
-      #printArea.print-a5 .slip-a5-custqr img { width: 64px !important; height: 64px !important; }
+      #printArea.print-a5 .slip-a5-head { padding-bottom: 3px !important; }
+      #printArea.print-a5 .slip-a5-td-logo { width: 25mm !important; }
+      #printArea.print-a5 .slip-a5-logo { width: 24mm !important; height: 24mm !important; }
+      #printArea.print-a5 .slip-a5-td-mid { padding: 0.5mm 2mm 0 !important; }
+      #printArea.print-a5 .slip-a5-shop { font-size: 12.8pt !important; }
+      #printArea.print-a5 .slip-a5-shop-sub { font-size: 8.2pt !important; margin-top: 1px !important; }
+      #printArea.print-a5 .slip-a5-tag { font-size: 7.3pt !important; margin-top: 1.5px !important; }
+      #printArea.print-a5 .slip-a5-hotline {
+        display: inline-block !important;
+        font-size: 7.4pt !important; padding: 1.5px 8px !important; margin-top: 2px !important;
+      }
+      #printArea.print-a5 .slip-a5-td-qr { width: 23mm !important; }
+      #printArea.print-a5 .slip-a5-custqr { width: 22.5mm !important; padding: 2px 2px 1.5px !important; }
+      #printArea.print-a5 .slip-a5-custqr img { width: 16mm !important; height: 16mm !important; }
+      #printArea.print-a5 .slip-a5-custqr-lbl { font-size: 5.8pt !important; }
+      #printArea.print-a5 .slip-a5-addr-strip { font-size: 7.6pt !important; padding: 2.5px 6px !important; margin-top: 3px !important; }
+      #printArea.print-a5 .slip-a5-title-bar { margin: 4.5px 0 3.5px !important; }
+      #printArea.print-a5 .slip-a5-title { font-size: 12.5pt !important; }
+      #printArea.print-a5 .slip-a5-meta-tbl { font-size: 7.8pt !important; margin-top: 1.5px !important; }
+      #printArea.print-a5 .slip-a5-custbox { font-size: 8.1pt !important; padding: 4px 8px !important; margin-bottom: 4px !important; }
+      #printArea.print-a5 .slip-a5-table { font-size: 8.1pt !important; margin: 2px 0 !important; }
+      #printArea.print-a5 .slip-a5-table th { font-size: 7.1pt !important; padding: 3.5px 5px !important; }
+      #printArea.print-a5 .slip-a5-table td { padding: 2.6px 5px !important; }
+      #printArea.print-a5 .slip-a5-bagcnt { font-size: 7.5pt !important; margin: 2px 2px 3px !important; }
+      #printArea.print-a5 .slip-a5-gift { font-size: 7.5pt !important; padding: 3.5px 7px !important; margin: 3px 0 4px !important; }
+      #printArea.print-a5 .slip-a5-bottom-wrap { padding-top: 5px !important; margin-top: 3px !important; }
+      #printArea.print-a5 .slip-a5-td-payqr { width: 31mm !important; padding-right: 3.5mm !important; }
+      #printArea.print-a5 .slip-a5-payqr { padding: 3.5px 3px !important; }
+      #printArea.print-a5 .slip-a5-payqr img { width: 21.5mm !important; height: 21.5mm !important; margin: 2px auto !important; }
+      #printArea.print-a5 .slip-a5-sum-tbl { font-size: 8.2pt !important; }
+      #printArea.print-a5 .slip-a5-sum-tbl td { padding: 1.2px 0 !important; }
+      #printArea.print-a5 .slip-a5-sum-grand td { font-size: 9.8pt !important; padding-top: 3px !important; }
+      #printArea.print-a5 .slip-a5-cod { margin-top: 4px !important; padding: 4.5px 6px !important; }
+      #printArea.print-a5 .slip-a5-cod-lbl { font-size: 6.9pt !important; }
+      #printArea.print-a5 .slip-a5-cod-val { font-size: 13pt !important; }
+      #printArea.print-a5 .slip-a5-sign-tbl { margin-top: 7px !important; }
+      #printArea.print-a5 .slip-a5-sign-tbl td { font-size: 7.7pt !important; padding-top: 4px !important; }
+      #printArea.print-a5 .slip-a5-sign-tbl b { margin-bottom: 10mm !important; }
+      #printArea.print-a5 .slip-a5-foot { font-size: 7pt !important; margin-top: 4px !important; padding-top: 3.5px !important; }
       #printArea.print-report { width: 100% !important; }
       #printArea * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
     }
@@ -655,7 +727,7 @@
       <small id="shopSubtitle">Quản lý & duyệt đơn ST25</small>
     </div>
   </div>
-  <button class="icon-btn" onclick="refreshAll()">↻ Đồng bộ</button>
+  <button id="btnSyncTop" class="icon-btn" onclick="refreshAll()">↻ Đồng bộ</button>
 </div>
 
 <div id="pendingAlertBar" class="pending-alert hidden" onclick="jumpToWaitingOrders()">
@@ -947,6 +1019,7 @@
       <button class="btn-soft btn-reject" style="width:100%;justify-content:center;padding:11px" onclick="lockApp()">
         🔒 Khóa ứng dụng / Đổi phiên PIN
       </button>
+      <div style="text-align:center;font-size:11.5px;color:#8c8266;margin-top:10px">Gạo Ơi! Admin • Phiên bản v3.6</div>
     </div>
   </div>
 </div>
@@ -1036,7 +1109,7 @@
 
 <!-- MODAL XEM TRƯỚC & IN PHIẾU GIAO HÀNG (KHỔ A5) -->
 <div id="printOrderModal" class="modal-bg hidden" onclick="if(event.target===this) closePrintOrderModal()">
-  <div class="modal" style="max-width:540px">
+  <div class="modal" style="max-width:580px">
     <h2 style="margin:0 0 6px;font-size:18px;color:var(--green-dark)">🖨️ In Phiếu Giao Hàng (Khổ A5)</h2>
     <div style="font-size:12px;color:var(--muted);margin-bottom:8px">Góc trên phải tự động gắn mã QR link đặt gạo cho khách quét đặt lại lần sau</div>
     <label style="display:inline-flex;align-items:center;gap:7px;margin:0 0 10px;font-size:13px;cursor:pointer">
@@ -1087,6 +1160,13 @@
   let LAST_RECEIPT_TEXT = "";
   let CART = [];
   let FIRST_LOAD_DONE = false;
+  let IS_SYNCING = false;
+  let LAST_SYNC_TS = 0;
+  let LAST_SYNC_STR = "";
+  let PREV_WAIT_COUNT = null;
+  let AUTO_SYNC_TIMER = null;
+  const AUTO_SYNC_INTERVAL_MS = 60000;
+  const AUTO_SYNC_RESUME_COOLDOWN_MS = 12000;
 
   let APP = { products: [], promos: [], allPromos: [], customers: {}, config: {}, orders: [], stats: {} };
 
@@ -1274,13 +1354,35 @@
   }
 
   /* ==================== KHỞI ĐỘNG & PIN ==================== */
-  async function initApp(pinToTry) {
+  function formatNowHHMM() {
+    const d = new Date();
+    return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+  }
+
+  function setSyncButtonBusy(busy) {
+    const btn = document.getElementById("btnSyncTop");
+    if (!btn) return;
+    btn.disabled = !!busy;
+    btn.textContent = busy ? "↻ Đang tải..." : "↻ Đồng bộ";
+  }
+
+  async function initApp(pinToTry, opts) {
+    const silent = !!(opts && opts.silent);
+    if (IS_SYNCING) return;
+    IS_SYNCING = true;
+    if (!silent) setSyncButtonBusy(true);
+
     if (IS_DEMO) {
       document.getElementById("demoBanner").classList.remove("hidden");
-      APP = JSON.parse(JSON.stringify(DEMO_DATA));
-      applyLoadedData();
+      if (!FIRST_LOAD_DONE) APP = JSON.parse(JSON.stringify(DEMO_DATA));
+      LAST_SYNC_TS = Date.now();
+      LAST_SYNC_STR = formatNowHHMM();
+      applyLoadedData({ silent: silent });
+      IS_SYNCING = false;
+      setSyncButtonBusy(false);
       return;
     }
+
     try {
       const res = await apiPost("init", {}, pinToTry !== undefined ? pinToTry : CURRENT_PIN);
       if (!res.ok && res.code === "INVALID_PIN") {
@@ -1301,13 +1403,24 @@
       document.getElementById("pinScreen").classList.add("hidden");
       document.getElementById("pinLoading").classList.add("hidden");
       APP = res;
-      applyLoadedData();
+      LAST_SYNC_TS = Date.now();
+      LAST_SYNC_STR = formatNowHHMM();
+      applyLoadedData({ silent: silent });
     } catch (err) {
       document.getElementById("pinLoading").classList.add("hidden");
-      document.getElementById("loadingView").innerHTML =
-        '<div style="color:#b91c1c;font-weight:700;margin-bottom:8px">Lỗi kết nối Google Sheets</div>' +
-        '<div style="font-size:13px;color:#475569;margin-bottom:14px">' + esc(err.message) + '</div>' +
-        '<button class="btn-soft btn-green-soft" onclick="refreshAll()">Thử kết nối lại</button>';
+      if (!silent || !FIRST_LOAD_DONE) {
+        if (!FIRST_LOAD_DONE) {
+          document.getElementById("loadingView").innerHTML =
+            '<div style="color:#b91c1c;font-weight:700;margin-bottom:8px">Lỗi kết nối Google Sheets</div>' +
+            '<div style="font-size:13px;color:#475569;margin-bottom:14px">' + esc(err.message) + '</div>' +
+            '<button class="btn-soft btn-green-soft" onclick="refreshAll()">Thử kết nối lại</button>';
+        } else {
+          showToast("⚠️ Không đồng bộ được: " + err.message);
+        }
+      }
+    } finally {
+      IS_SYNCING = false;
+      setSyncButtonBusy(false);
     }
   }
 
@@ -1336,16 +1449,47 @@
     document.getElementById("pinScreen").classList.remove("hidden");
   }
 
-  function applyLoadedData() {
+  function startAdminAutoSync() {
+    if (AUTO_SYNC_TIMER) clearInterval(AUTO_SYNC_TIMER);
+    AUTO_SYNC_TIMER = setInterval(() => {
+      if (canRunAutoSync()) {
+        initApp(CURRENT_PIN, { silent: true });
+      }
+    }, AUTO_SYNC_INTERVAL_MS);
+  }
+
+  function canRunAutoSync() {
+    if (!FIRST_LOAD_DONE || IS_SYNCING || IS_DEMO) return false;
+    if (document.visibilityState !== "visible") return false;
+    const pinEl = document.getElementById("pinScreen");
+    if (pinEl && !pinEl.classList.contains("hidden")) return false;
+    return true;
+  }
+
+  function onAdminResumeSync() {
+    if (!canRunAutoSync()) return;
+    if (Date.now() - LAST_SYNC_TS < AUTO_SYNC_RESUME_COOLDOWN_MS) return;
+    initApp(CURRENT_PIN, { silent: true });
+  }
+
+  function applyLoadedData(opts) {
+    const silent = !!(opts && opts.silent);
     const zalo = getOwnerZalo();
     const addr = getShopAddr();
     const bankCfg = APP.config.Link_ZaloPay_Hoac_VietQR || "TPB-0899992978";
     const waitCount = APP.orders.filter(o => o.trangThaiGiao === "Chờ duyệt").length;
 
+    if (PREV_WAIT_COUNT !== null && waitCount > PREV_WAIT_COUNT) {
+      const diff = waitCount - PREV_WAIT_COUNT;
+      showToast("🔔 Có " + diff + " đơn mới vừa đặt đang Chờ duyệt!");
+    }
+    PREV_WAIT_COUNT = waitCount;
+
+    const syncTag = LAST_SYNC_STR ? (" • Đồng bộ " + LAST_SYNC_STR) : "";
     document.getElementById("shopTitle").textContent = (APP.config.Ten_Cua_Hang || "Gạo Ơi!") + " (Admin)";
     document.getElementById("shopSubtitle").textContent = IS_DEMO
-      ? "Chế độ dùng thử"
-      : (waitCount > 0 ? ("🔔 " + waitCount + " đơn chờ duyệt • ") : "") + APP.orders.length + " đơn gần đây";
+      ? ("Chế độ dùng thử" + syncTag)
+      : (waitCount > 0 ? ("🔔 " + waitCount + " chờ duyệt • ") : "") + APP.orders.length + " đơn" + syncTag;
 
     document.getElementById("stripZalo").textContent = zalo;
     document.getElementById("stripBank").textContent = bankCfg.replace("TPB-", "");
@@ -1364,9 +1508,13 @@
     document.getElementById("customerLinkText").textContent = custUrl;
     document.getElementById("openCustomerLink").href = custUrl;
 
-    populatePromos();
-    renderProductGrid();
-    renderCart();
+    // Khi đồng bộ ngầm, không làm mất đơn đang soạn dở ở tab Lên Đơn
+    const isDraftingOrder = silent && (CART.length > 0 || (document.getElementById("sdt").value || "").trim().length > 0);
+    if (!isDraftingOrder) {
+      populatePromos();
+      renderProductGrid();
+      renderCart();
+    }
     renderOrders();
     renderStats();
     renderSettings();
@@ -1380,10 +1528,14 @@
       recalc();
       if (waitCount > 0) setFilter("waiting", document.getElementById("pillWait"));
       switchTab("orders");
+      startAdminAutoSync();
     }
   }
 
-  function refreshAll() { showToast("Đang đồng bộ dữ liệu..."); initApp(CURRENT_PIN); }
+  function refreshAll() {
+    showToast("Đang đồng bộ dữ liệu mới nhất...");
+    initApp(CURRENT_PIN, { silent: false });
+  }
 
   function jumpToWaitingOrders() {
     switchTab("orders");
@@ -2225,8 +2377,23 @@
     return [{ name: o.loaiGao || "", spec: o.donViTinh || "", qty, price: finalPrice, sub }];
   }
 
+  function splitShopBrandName(rawName) {
+    const s = String(rawName || "").trim();
+    if (!s) return { main: "GẠO ƠI!", sub: "ĐẠI LÝ GẠO ST25 NGUYÊN CHẤT" };
+    const m = s.match(/^(.+?)\s*[-–—]\s*(.+)$/);
+    if (m) {
+      let sub = m[2].trim();
+      if (sub.toLowerCase().indexOf("st25") !== -1 && sub.toLowerCase().indexOf("nguyên chất") === -1) {
+        sub = sub + " nguyên chất";
+      }
+      return { main: m[1].trim(), sub: sub };
+    }
+    return { main: s, sub: "ST25 nguyên chất không pha trộn" };
+  }
+
   function buildOrderSlipA5Html(o, includeQr) {
-    const shopName = APP.config.Ten_Cua_Hang || "GẠO ƠI! - ĐẠI LÝ GẠO ST25";
+    const rawShopName = APP.config.Ten_Cua_Hang || "Gạo Ơi! - Đại Lý Gạo ST25";
+    const brand = splitShopBrandName(rawShopName);
     const addr = getShopAddr();
     const zalo = getOwnerZalo();
     const bankCfg = APP.config.Link_ZaloPay_Hoac_VietQR || "TPB-0899992978";
@@ -2241,10 +2408,15 @@
     const kmDb = Number(o.kmDacBiet) || 0;
     const cleanNote = String(o.ghiChu || "").replace(/^\[Khách tự đặt\]\s*/i, "").trim();
     const totalBags = Number(o.soLuong) || items.reduce((s, it) => s + (Number(it.qty) || 0), 0);
+    const totalKg = calcOrderKgClient(o);
+
+    const PIN_SVG = '<svg width="11" height="11" viewBox="0 0 24 24" fill="#dc2626" style="vertical-align:-1.5px;margin-right:3px"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>';
+    const PHONE_SVG = '<svg width="10" height="10" viewBox="0 0 24 24" fill="#286346" style="vertical-align:-1px;margin-right:2px"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>';
+    const GIFT_SVG = '<svg width="12" height="12" viewBox="0 0 24 24" fill="#15803d" style="vertical-align:-1.5px;margin-right:4px"><path d="M20 6h-2.18c.11-.31.18-.65.18-1a3 3 0 0 0-5.5-1.65L12 4.02l-.5-.67A3 3 0 0 0 6 5c0 .35.07.69.18 1H4a2 2 0 0 0-2 2v3a1 1 0 0 0 1 1h1v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8h1a1 1 0 0 0 1-1V8a2 2 0 0 0-2-2zm-5-2a1 1 0 0 1 0 2h-1.82l.82-1.1c.24-.31.6-.9 1-.9zM9 4c.4 0 .76.59 1 .9L10.82 6H9a1 1 0 1 1 0-2zm2 16H6v-8h5v8zm0-10H4V8h7v2zm7 10h-5v-8h5v8zm2-10h-7V8h7v2z"/></svg>';
 
     const rowsHtml = items.map(it =>
       '<tr>' +
-        '<td><b>' + esc(it.name) + '</b>' + (it.spec ? '<div style="font-size:10.5px;color:#475569">' + esc(it.spec) + '</div>' : '') + '</td>' +
+        '<td><b>' + esc(it.name) + '</b>' + (it.spec ? '<div style="font-size:0.88em;color:#475569">' + esc(it.spec) + '</div>' : '') + '</td>' +
         '<td style="text-align:center;font-weight:800;white-space:nowrap">' + (it.qty !== "" ? it.qty : "-") + '</td>' +
         '<td style="text-align:right;white-space:nowrap;color:#475569">' + (it.price > 0 ? vnd(it.price) : "-") + '</td>' +
         '<td style="text-align:right;font-weight:800;white-space:nowrap">' + (it.sub > 0 ? vnd(it.sub) : "-") + '</td>' +
@@ -2256,11 +2428,13 @@
       const qrUrl = buildVietQrUrl(o.thanhTien, "Thanh toan " + o.maDon);
       if (qrUrl) {
         payQrHtml =
-          '<div class="slip-a5-payqr">' +
-            '<div style="font-size:9.5px;font-weight:800;color:#1a4430">VIETQR THANH TOÁN</div>' +
-            '<img src="' + qrUrl + '" alt="VietQR">' +
-            '<div style="font-size:9.5px;color:#334155;line-height:1.25"><b>' + esc(bankCfg) + '</b><br>' + esc(accName) + '</div>' +
-          '</div>';
+          '<td class="slip-a5-td-payqr">' +
+            '<div class="slip-a5-payqr">' +
+              '<div style="font-size:9px;font-weight:800;color:#1a4430">VIETQR THANH TOÁN</div>' +
+              '<img src="' + qrUrl + '" alt="VietQR">' +
+              '<div style="font-size:9px;color:#334155;line-height:1.25"><b>' + esc(bankCfg) + '</b><br>' + esc(accName) + '</div>' +
+            '</div>' +
+          '</td>';
       }
     }
 
@@ -2268,70 +2442,82 @@
 
     return '<div class="slip-a5">' +
       '<div class="slip-a5-head">' +
-        '<div class="slip-a5-brand">' +
-          '<img class="slip-a5-logo" src="logo.png" alt="Logo Gạo Ơi!" onerror="this.style.display=\'none\'">' +
-          '<div class="slip-a5-shopinfo">' +
-            '<div class="slip-a5-shop">' + esc(shopName) + '</div>' +
-            '<div class="slip-a5-tag">Hết gạo kiếm em • ST25 nguyên chất không pha trộn</div>' +
-            '<div class="slip-a5-sub">📍 ' + esc(addr) + '</div>' +
-            '<div class="slip-a5-sub"><b>📞 Hotline / Zalo: ' + esc(zalo) + '</b></div>' +
-          '</div>' +
-        '</div>' +
-        '<div class="slip-a5-custqr">' +
-          '<img src="' + custOrderQrUrl + '" alt="QR Đặt Gạo" onerror="onCustQrError(this)">' +
-          '<div class="slip-a5-custqr-lbl">Quét đặt gạo<br>lần sau</div>' +
-        '</div>' +
+        '<table class="slip-a5-head-tbl"><tr>' +
+          '<td class="slip-a5-td-logo">' +
+            '<img class="slip-a5-logo" src="logo.png" alt="Logo Gạo Ơi!" onerror="this.style.display=\'none\'">' +
+          '</td>' +
+          '<td class="slip-a5-td-mid">' +
+            '<div class="slip-a5-shop">' + esc(brand.main) + '</div>' +
+            '<div class="slip-a5-shop-sub">' + esc(brand.sub) + '</div>' +
+            '<div class="slip-a5-tag">Hết gạo kiếm em • Không pha trộn</div>' +
+            '<div class="slip-a5-hotline">' + PHONE_SVG + '<span>Hotline / Zalo: ' + esc(zalo) + '</span></div>' +
+          '</td>' +
+          '<td class="slip-a5-td-qr">' +
+            '<div class="slip-a5-custqr">' +
+              '<img src="' + custOrderQrUrl + '" alt="QR Đặt Gạo" onerror="onCustQrError(this)">' +
+              '<div class="slip-a5-custqr-lbl">Quét đặt gạo<br>lần sau</div>' +
+            '</div>' +
+          '</td>' +
+        '</tr></table>' +
+        '<div class="slip-a5-addr-strip">' + PIN_SVG + esc(addr) + '</div>' +
       '</div>' +
 
       '<div class="slip-a5-title-bar">' +
         '<div class="slip-a5-title">PHIẾU GIAO HÀNG</div>' +
-        '<div class="slip-a5-meta">' +
-          '<span><b>Mã đơn:</b> ' + esc(o.maDon) + '</span>' +
-          '<span><b>Ngày đặt:</b> ' + esc(o.ngayGio) + '</span>' +
-        '</div>' +
+        '<table class="slip-a5-meta-tbl"><tr>' +
+          '<td style="text-align:left"><b>Mã đơn:</b> ' + esc(o.maDon) + '</td>' +
+          '<td style="text-align:right"><b>Ngày đặt:</b> ' + esc(o.ngayGio) + '</td>' +
+        '</tr></table>' +
       '</div>' +
 
       '<div class="slip-a5-custbox">' +
-        '<div class="slip-a5-custgrid">' +
-          '<span><b>Khách nhận:</b> ' + esc(o.tenKhach) + '</span>' +
-          '<span><b>SĐT:</b> ' + esc(o.sdt) + '</span>' +
-        '</div>' +
+        '<table class="slip-a5-cust-tbl"><tr>' +
+          '<td style="text-align:left"><b>Khách nhận:</b> ' + esc(o.tenKhach) + '</td>' +
+          '<td style="text-align:right"><b>SĐT:</b> ' + esc(o.sdt) + '</td>' +
+        '</tr></table>' +
         '<div><b>Địa chỉ:</b> ' + esc(o.diaChi) + '</div>' +
         (cleanNote ? '<div style="margin-top:2px"><b>Ghi chú:</b> ' + esc(cleanNote) + '</div>' : '') +
       '</div>' +
 
       '<table class="slip-a5-table">' +
-        '<thead><tr><th>Loại gạo ST25</th><th style="text-align:center">SL</th><th style="text-align:right">Đơn giá</th><th style="text-align:right">Thành tiền</th></tr></thead>' +
+        '<thead><tr>' +
+          '<th style="width:48%">Loại gạo ST25</th>' +
+          '<th style="text-align:center;width:10%">SL</th>' +
+          '<th style="text-align:right;width:21%">Đơn giá</th>' +
+          '<th style="text-align:right;width:21%">Thành tiền</th>' +
+        '</tr></thead>' +
         '<tbody>' + rowsHtml + '</tbody>' +
       '</table>' +
-      '<div class="slip-a5-bagcnt">Tổng số lượng: <b>' + totalBags + ' bao</b></div>' +
+      '<div class="slip-a5-bagcnt">Tổng số lượng: <b>' + totalBags + ' bao' + (totalKg > 0 ? (' (' + totalKg + ' kg)') : '') + '</b></div>' +
 
       (o.quaTang && o.quaTang !== "Không"
-        ? '<div class="slip-a5-gift">🎁 QUÀ TẶNG / ƯU ĐÃI KÈM: ' + esc(o.quaTang) + '</div>'
+        ? '<div class="slip-a5-gift">' + GIFT_SVG + 'QUÀ TẶNG / ƯU ĐÃI: ' + esc(o.quaTang) + '</div>'
         : '') +
 
-      '<div class="slip-a5-bottom' + (payQrHtml ? '' : ' no-qr') + '">' +
-        payQrHtml +
-        '<div class="slip-a5-totals">' +
-          '<div>' +
-            '<div class="slip-a5-sumrow"><span>Tạm tính:</span><b>' + vnd(tamTinh) + '</b></div>' +
-            '<div class="slip-a5-sumrow"><span>Phí vận chuyển:</span><b>' + (ship > 0 ? ('+' + vnd(ship)) : 'Miễn phí (0 ₫)') + '</b></div>' +
-            (gg > 0 ? '<div class="slip-a5-sumrow"><span>Giảm giá KM:</span><b style="color:#15803d">-' + vnd(gg) + '</b></div>' : '') +
-            (kmDb > 0 ? '<div class="slip-a5-sumrow"><span>KM đặc biệt:</span><b style="color:#15803d">-' + vnd(kmDb) + '</b></div>' : '') +
-            '<div class="slip-a5-sumrow grand"><span>TỔNG ĐƠN:</span><span>' + vnd(o.thanhTien) + '</span></div>' +
-          '</div>' +
-          '<div class="slip-a5-cod' + (isPaid ? ' is-paid' : '') + '">' +
-            (isPaid
-              ? '<div class="slip-a5-cod-lbl">TRẠNG THÁI: ĐÃ THANH TOÁN</div><div class="slip-a5-cod-val">THU COD: 0 ₫</div>'
-              : '<div class="slip-a5-cod-lbl">SỐ TIỀN CẦN THU KHI GIAO (COD)</div><div class="slip-a5-cod-val">' + vnd(codAmt) + '</div>') +
-          '</div>' +
-        '</div>' +
+      '<div class="slip-a5-bottom-wrap">' +
+        '<table class="slip-a5-bottom-tbl"><tr>' +
+          payQrHtml +
+          '<td class="slip-a5-td-totals">' +
+            '<table class="slip-a5-sum-tbl">' +
+              '<tr><td>Tạm tính:</td><td style="text-align:right"><b>' + vnd(tamTinh) + '</b></td></tr>' +
+              '<tr><td>Phí vận chuyển:</td><td style="text-align:right"><b>' + (ship > 0 ? ('+' + vnd(ship)) : 'Miễn phí (0 ₫)') + '</b></td></tr>' +
+              (gg > 0 ? '<tr><td>Giảm giá KM:</td><td style="text-align:right"><b style="color:#15803d">-' + vnd(gg) + '</b></td></tr>' : '') +
+              (kmDb > 0 ? '<tr><td>KM đặc biệt:</td><td style="text-align:right"><b style="color:#15803d">-' + vnd(kmDb) + '</b></td></tr>' : '') +
+              '<tr class="slip-a5-sum-grand"><td>TỔNG ĐƠN:</td><td style="text-align:right">' + vnd(o.thanhTien) + '</td></tr>' +
+            '</table>' +
+            '<div class="slip-a5-cod' + (isPaid ? ' is-paid' : '') + '">' +
+              (isPaid
+                ? '<div class="slip-a5-cod-lbl">TRẠNG THÁI: ĐÃ THANH TOÁN</div><div class="slip-a5-cod-val">THU COD: 0 ₫</div>'
+                : '<div class="slip-a5-cod-lbl">SỐ TIỀN CẦN THU KHI GIAO (COD)</div><div class="slip-a5-cod-val">' + vnd(codAmt) + '</div>') +
+            '</div>' +
+          '</td>' +
+        '</tr></table>' +
       '</div>' +
 
-      '<div class="slip-a5-sign">' +
-        '<div><b>Người giao hàng</b><span>(Ký, ghi rõ họ tên)</span></div>' +
-        '<div><b>Khách nhận hàng</b><span>(Ký, ghi rõ họ tên)</span></div>' +
-      '</div>' +
+      '<table class="slip-a5-sign-tbl"><tr>' +
+        '<td><b>Người giao hàng</b>(Ký, ghi rõ họ tên)</td>' +
+        '<td><b>Khách nhận hàng</b>(Ký, ghi rõ họ tên)</td>' +
+      '</tr></table>' +
 
       '<div class="slip-a5-foot">Cảm ơn quý khách đã ủng hộ Gạo Ơi! • Quét mã QR góc trên phải để đặt gạo nhanh lần sau</div>' +
     '</div>';
@@ -2370,7 +2556,7 @@
       document.head.appendChild(st);
     }
     st.textContent = isA5
-      ? "@page { size: A5 portrait; margin: 7mm; }"
+      ? "@page { size: A5 portrait; margin: 6mm; }"
       : "@page { size: A4 portrait; margin: 10mm; }";
   }
 
@@ -2629,6 +2815,10 @@
     triggerPrintArea(docHtml, "print-report");
   }
 
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") onAdminResumeSync();
+  });
+  window.addEventListener("focus", () => onAdminResumeSync());
   window.addEventListener("load", () => initApp());
 </script>
 </body>
