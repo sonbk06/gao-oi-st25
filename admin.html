@@ -466,8 +466,34 @@
     .slip-box.mode-k80 { max-width: 300px; font-size: 12.5px; }
     .slip-box.mode-a5 { max-width: 100%; font-size: 13.5px; padding: 16px 18px; }
     .slip-center { text-align: center; }
-    .slip-shop { font-size: 15px; font-weight: 900; letter-spacing: 0.2px; text-transform: uppercase; }
+    .slip-head-k80 { text-align: center; }
+    .slip-logo-k80 {
+      width: 58px; height: 58px; border-radius: 50%; object-fit: cover;
+      display: block; margin: 0 auto 6px; border: 1.5px solid #1a4430;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .slip-head-a5 {
+      display: flex; align-items: center; gap: 12px; text-align: left;
+      padding-bottom: 6px;
+    }
+    .slip-logo-a5 {
+      width: 66px; height: 66px; border-radius: 50%; object-fit: cover;
+      flex-shrink: 0; border: 2px solid #286346;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .slip-head-info { flex: 1; min-width: 0; }
+    .slip-shop { font-size: 15px; font-weight: 900; letter-spacing: 0.2px; text-transform: uppercase; color: #1a4430; }
+    .slip-tagline { font-size: 11px; font-weight: 700; color: #4a3910; margin: 1px 0 2px; }
     .slip-sub { font-size: 11px; color: #334155; }
+    .report-head {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 10px;
+      padding-bottom: 8px; border-bottom: 2px solid #286346;
+    }
+    .report-logo {
+      width: 54px; height: 54px; border-radius: 50%; object-fit: cover;
+      flex-shrink: 0; border: 2px solid #286346;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
     .slip-title {
       font-size: 15px; font-weight: 900; margin: 8px 0 4px; padding: 5px 0;
       border-top: 1.5px dashed #1e293b; border-bottom: 1.5px dashed #1e293b;
@@ -511,7 +537,9 @@
       #printArea .slip-box { border: none !important; padding: 0 !important; margin: 0 auto !important; }
       #printArea.print-k80 { width: 72mm !important; margin: 0 auto !important; }
       #printArea.print-k80 .slip-box { max-width: 72mm !important; font-size: 11.5px !important; }
+      #printArea.print-k80 .slip-logo-k80 { width: 52px !important; height: 52px !important; filter: contrast(1.15); }
       #printArea.print-a5 .slip-box { max-width: 148mm !important; font-size: 13px !important; }
+      #printArea * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
       #printArea.print-report { width: 100% !important; }
     }
   </style>
@@ -2097,12 +2125,26 @@
       }
     }
 
+    const headerHtml = (fmt === "a5")
+      ? '<div class="slip-head-a5">' +
+          '<img class="slip-logo-a5" src="logo.png" alt="Logo Gạo Ơi!" onerror="this.style.display=\'none\'">' +
+          '<div class="slip-head-info">' +
+            '<div class="slip-shop">' + esc(shopName) + '</div>' +
+            '<div class="slip-tagline">Hết gạo kiếm em • ST25 nguyên chất không pha trộn</div>' +
+            '<div class="slip-sub">📍 ' + esc(addr) + '</div>' +
+            '<div class="slip-sub"><b>📞 Hotline / Zalo: ' + esc(zalo) + '</b></div>' +
+          '</div>' +
+        '</div>'
+      : '<div class="slip-head-k80">' +
+          '<img class="slip-logo-k80" src="logo.png" alt="Logo Gạo Ơi!" onerror="this.style.display=\'none\'">' +
+          '<div class="slip-shop">' + esc(shopName) + '</div>' +
+          '<div class="slip-tagline">ST25 nguyên chất không pha trộn</div>' +
+          '<div class="slip-sub">' + esc(addr) + '</div>' +
+          '<div class="slip-sub"><b>Hotline / Zalo: ' + esc(zalo) + '</b></div>' +
+        '</div>';
+
     return '<div class="slip-box mode-' + fmt + '">' +
-      '<div class="slip-center">' +
-        '<div class="slip-shop">' + esc(shopName) + '</div>' +
-        '<div class="slip-sub">' + esc(addr) + '</div>' +
-        '<div class="slip-sub"><b>Hotline / Zalo: ' + esc(zalo) + '</b></div>' +
-      '</div>' +
+      headerHtml +
       '<div class="slip-title">PHIẾU GIAO HÀNG</div>' +
       '<div class="slip-sec">' +
         '<div><b>Mã đơn:</b> ' + esc(o.maDon) + '</div>' +
@@ -2401,8 +2443,14 @@
 
     const docHtml =
       '<div class="report-print-doc">' +
-        '<h2>BÁO CÁO BÁN HÀNG — ' + esc(APP.config.Ten_Cua_Hang || "GẠO ƠI! ST25") + '</h2>' +
-        '<div style="color:#475569;margin-bottom:8px">Kỳ báo cáo: <b>' + esc(periodLabel) + '</b> • Ngày in: ' + new Date().toLocaleString("vi-VN") + '</div>' +
+        '<div class="report-head">' +
+          '<img class="report-logo" src="logo.png" alt="Logo Gạo Ơi!" onerror="this.style.display=\'none\'">' +
+          '<div>' +
+            '<h2>BÁO CÁO BÁN HÀNG — ' + esc(APP.config.Ten_Cua_Hang || "GẠO ƠI! ST25") + '</h2>' +
+            '<div style="font-size:11.5px;color:#475569">📍 ' + esc(getShopAddr()) + ' • Hotline / Zalo: <b>' + esc(getOwnerZalo()) + '</b></div>' +
+            '<div style="color:#475569;margin-top:2px">Kỳ báo cáo: <b>' + esc(periodLabel) + '</b> • Ngày in: ' + new Date().toLocaleString("vi-VN") + '</div>' +
+          '</div>' +
+        '</div>' +
         '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px">' +
           '<div style="border:1px solid #cbd5e1;padding:7px;border-radius:6px"><div style="font-size:10.5px;color:#64748b">DOANH THU</div><b style="font-size:14px">' + vnd(r.revenue) + '</b></div>' +
           '<div style="border:1px solid #cbd5e1;padding:7px;border-radius:6px"><div style="font-size:10.5px;color:#64748b">SỐ ĐƠN / KG</div><b style="font-size:14px">' + r.orders.length + ' đơn (' + r.totalKg + 'kg)</b></div>' +
