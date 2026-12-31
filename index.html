@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="app-version" content="4.7">
+  <meta name="app-version" content="4.8">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
@@ -695,6 +695,10 @@
     </div>
 
     <form id="orderForm" onsubmit="reviewBeforeSubmitOrder(event)">
+      <div style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true">
+        <label for="hpWebsite">Website</label>
+        <input type="text" id="hpWebsite" name="website" tabindex="-1" autocomplete="off" value="">
+      </div>
       <div class="card">
         <div class="sec-head">
           <span class="sec-title">🌾 Chọn gạo ST25 (5kg / 10kg / 20kg)</span>
@@ -881,7 +885,7 @@
     </div>
 
     <div style="text-align:center;padding:6px 0 10px">
-      <a href="admin.html" style="font-size:12px;color:#8c8266;text-decoration:none">🔒 Quản trị cửa hàng (Dành cho chủ shop) • v4.7</a>
+      <a href="admin.html" style="font-size:12px;color:#8c8266;text-decoration:none">🔒 Quản trị cửa hàng (Dành cho chủ shop) • v4.8</a>
     </div>
   </div>
 </div>
@@ -984,7 +988,8 @@
 <div id="toast" class="toast hidden"></div>
 
 <script>
-  const APP_BUILD_ID = "4.7";
+  const APP_BUILD_ID = "4.8";
+  const PAGE_LOAD_TS = Date.now();
   let WEB_APP_URL = (window.GAO_OI_WEB_APP_URL || "").trim();
   let IS_DEMO = !WEB_APP_URL || WEB_APP_URL.indexOf("http") !== 0;
   let LAST_UPDATE_CHECK_TS = 0;
@@ -2101,12 +2106,18 @@
               items: CART.map(it => ({ maGao: it.maGao, soLuong: it.soLuong })),
               maKMs: APPLIED_PROMO_RES.appliedCodes || [],
               hinhThucTT: hinhThucTT,
-              ghiChu: ghiChu
+              ghiChu: ghiChu,
+              _hp: (document.getElementById("hpWebsite") ? document.getElementById("hpWebsite").value : ""),
+              _ts: Math.max(0, Date.now() - PAGE_LOAD_TS)
             }
           })
         });
         res = JSON.parse(await resp.text());
-        if (!res.ok) throw new Error(res.error || "Không gửi được đơn hàng.");
+        if (!res.ok) {
+          const eObj = new Error(res.error || "Không gửi được đơn hàng.");
+          eObj.isFriendly = (res.code === "RATE_LIMITED" || res.code === "TOO_FAST" || res.code === "BOT_BLOCKED");
+          throw eObj;
+        }
       }
 
       const summaryItems = CART.map(it => {
@@ -2178,7 +2189,7 @@
       renderMyOrders();
       setTimeout(() => fetchCustomerOrders(false), 1200);
     } catch (err) {
-      alert("Có lỗi xảy ra: " + err.message);
+      alert(err && err.isFriendly ? err.message : ("Có lỗi xảy ra: " + err.message));
     } finally {
       btn.disabled = false;
       btn.textContent = "🧾 KIỂM TRA XÁC NHẬN ĐƠN ĐẶT GẠO";

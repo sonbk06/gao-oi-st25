@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="app-version" content="4.7.1">
+  <meta name="app-version" content="4.8">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
@@ -1202,7 +1202,7 @@
   <!-- TAB KHO: HÀNG XÁ (KG) + ĐÓNG/XÉ BAO + TỰ ĐỘNG TRỪ KM & NHẬP - XUẤT - TỒN (v4.6) -->
   <div id="tabInventory" class="hidden">
     <div id="invBackendNotice" class="inv-notice-amber hidden">
-      ⚠️ <b>Lưu ý:</b> Google Apps Script đang chạy bản cũ chưa có API kho gạo xá &amp; đóng bao (<code>Code_gs_v46.txt</code>). Hãy dán <b>Code_gs_v46.txt</b> và Deploy <i>Phiên bản mới</i> để dùng đầy đủ nhập gạo xá, đóng/xé bao và tự trừ gạo tặng KM.
+      ⚠️ <b>Lưu ý:</b> Google Apps Script đang chạy bản cũ chưa có API kho gạo xá &amp; đóng bao (<code>Code_gs_v48.txt</code>). Hãy dán <b>Code_gs_v48.txt</b> và Deploy <i>Phiên bản mới</i> để dùng đầy đủ nhập gạo xá, đóng/xé bao và tự trừ gạo tặng KM.
     </div>
 
     <div id="invNegAlertCard" class="inv-neg-card hidden">
@@ -1580,7 +1580,7 @@
       <button class="btn-soft btn-reject" style="width:100%;justify-content:center;padding:11px" onclick="lockApp()">
         🔒 Khóa ứng dụng / Đổi phiên PIN
       </button>
-      <div style="text-align:center;font-size:11.5px;color:#8c8266;margin-top:10px">Gạo Ơi! Admin • Phiên bản v4.7.1 (Báo cáo P&amp;L &amp; Kho Gạo Xá)</div>
+      <div style="text-align:center;font-size:11.5px;color:#8c8266;margin-top:10px">Gạo Ơi! Admin • Phiên bản v4.8 (Bảo mật PIN, Chống spam &amp; P&amp;L)</div>
     </div>
   </div>
 </div>
@@ -1737,7 +1737,7 @@
 <div id="toast" class="toast hidden"></div>
 
 <script>
-  const APP_BUILD_ID = "4.7.1";
+  const APP_BUILD_ID = "4.8";
   let WEB_APP_URL = (window.GAO_OI_WEB_APP_URL || "").trim();
   let IS_DEMO = !WEB_APP_URL || WEB_APP_URL.indexOf("http") !== 0;
   let LAST_UPDATE_CHECK_TS = 0;
@@ -2005,14 +2005,25 @@
     }
 
     try {
-      const res = await apiPost("init", {}, pinToTry !== undefined ? pinToTry : CURRENT_PIN);
-      if (!res.ok && res.code === "INVALID_PIN") {
+      const usedPin = pinToTry !== undefined ? pinToTry : CURRENT_PIN;
+      const res = await apiPost("init", {}, usedPin);
+      if (!res.ok && (res.code === "INVALID_PIN" || res.code === "PIN_LOCKED")) {
         if (res.shopName) document.getElementById("pinShopName").textContent = res.shopName;
+        // Xóa PIN lưu cũ nếu sai để đồng bộ ngầm không vô tình chạm ngưỡng khóa 5 lần
+        if (usedPin && usedPin === CURRENT_PIN) {
+          CURRENT_PIN = "";
+          try { localStorage.removeItem(STORAGE_PIN_KEY); } catch (e) {}
+        }
         document.getElementById("pinScreen").classList.remove("hidden");
         document.getElementById("pinLoading").classList.add("hidden");
-        document.getElementById("pinError").textContent = (pinToTry || CURRENT_PIN) ? (res.error || "Sai mã PIN") : "";
         PIN_BUFFER = "";
         updatePinDots();
+        if (res.code === "PIN_LOCKED") {
+          startPinLockCountdown(Number(res.retryAfterSec) || 900, res.error);
+        } else {
+          stopPinLockCountdown();
+          document.getElementById("pinError").textContent = usedPin ? (res.error || "Sai mã PIN") : "";
+        }
         return;
       }
       if (!res.ok) throw new Error(res.error || "Không thể kết nối Google Sheets");
@@ -2021,6 +2032,7 @@
         CURRENT_PIN = pinToTry;
         localStorage.setItem(STORAGE_PIN_KEY, CURRENT_PIN);
       }
+      stopPinLockCountdown();
       document.getElementById("pinScreen").classList.add("hidden");
       document.getElementById("pinLoading").classList.add("hidden");
       APP = res;
@@ -2045,7 +2057,47 @@
     }
   }
 
+  let PIN_LOCK_TIMER = null;
+  let PIN_LOCK_UNTIL = 0;
+
+  function setPinPadDisabled(disabled) {
+    document.querySelectorAll("#pinScreen .num-key").forEach(k => {
+      k.disabled = !!disabled;
+      k.style.opacity = disabled ? "0.45" : "";
+      k.style.pointerEvents = disabled ? "none" : "";
+    });
+  }
+
+  function stopPinLockCountdown() {
+    if (PIN_LOCK_TIMER) { clearInterval(PIN_LOCK_TIMER); PIN_LOCK_TIMER = null; }
+    PIN_LOCK_UNTIL = 0;
+    setPinPadDisabled(false);
+  }
+
+  function startPinLockCountdown(sec, msg) {
+    stopPinLockCountdown();
+    PIN_LOCK_UNTIL = Date.now() + Math.max(5, Number(sec) || 900) * 1000;
+    setPinPadDisabled(true);
+    const tick = () => {
+      const rem = Math.max(0, Math.ceil((PIN_LOCK_UNTIL - Date.now()) / 1000));
+      const errEl = document.getElementById("pinError");
+      if (rem <= 0) {
+        stopPinLockCountdown();
+        if (errEl) errEl.textContent = "Đã hết thời gian tạm khóa. Bạn có thể nhập lại mã PIN.";
+        return;
+      }
+      const mm = String(Math.floor(rem / 60)).padStart(2, "0");
+      const ss = String(rem % 60).padStart(2, "0");
+      if (errEl) {
+        errEl.textContent = "🔒 Tạm khóa đăng nhập do nhập sai nhiều lần — mở lại sau " + mm + ":" + ss;
+      }
+    };
+    tick();
+    PIN_LOCK_TIMER = setInterval(tick, 1000);
+  }
+
   function pinPress(digit) {
+    if (PIN_LOCK_UNTIL && Date.now() < PIN_LOCK_UNTIL) return;
     if (PIN_BUFFER.length >= 4) return;
     PIN_BUFFER += digit;
     document.getElementById("pinError").textContent = "";
@@ -4796,7 +4848,7 @@
       showToast("✓ Đã lưu phiếu " + (INV_CONV_DIR === "unbag" ? "Xé bao" : "Đóng bao") + " (" + fmtKgNum(totalKg) + " kg) lên Google Sheets!");
       initApp(CURRENT_PIN, { silent: true });
     } catch (err) {
-      alert("Lỗi lưu phiếu chuyển kho: " + err.message + (String(err.message).indexOf("Action không hợp lệ") !== -1 ? "\n\nVui lòng cập nhật Code_gs_v46.txt vào Google Apps Script và Deploy phiên bản mới." : ""));
+      alert("Lỗi lưu phiếu chuyển kho: " + err.message + (String(err.message).indexOf("Action không hợp lệ") !== -1 ? "\n\nVui lòng cập nhật Code_gs_v48.txt vào Google Apps Script và Deploy phiên bản mới." : ""));
     } finally {
       btn.disabled = false;
       updateConvertSummary(computeInventoryData());
@@ -4877,7 +4929,7 @@
 
   function getStockSlipBaseId(maPhieu) {
     const s = String(maPhieu || "").trim();
-    const m = s.match(/^((?:NK|DC|DB|XB)-\d{6}-\d{6})(?:-\d+)?$/);
+    const m = s.match(/^((?:NK|DC|DB|XB)-\d{6}-\d{6}[A-Z0-9]*)(?:-\d+)?$/);
     return m ? m[1] : s;
   }
 
@@ -5208,7 +5260,7 @@
       showToast("✓ Đã lưu phiếu " + loaiPhieu + " (" + items.length + " mục) lên Google Sheets!");
       initApp(CURRENT_PIN, { silent: true });
     } catch (err) {
-      alert("Lỗi lưu phiếu kho: " + err.message + (String(err.message).indexOf("Action không hợp lệ") !== -1 ? "\n\nVui lòng cập nhật Code_gs_v46.txt vào Google Apps Script và Deploy phiên bản mới." : ""));
+      alert("Lỗi lưu phiếu kho: " + err.message + (String(err.message).indexOf("Action không hợp lệ") !== -1 ? "\n\nVui lòng cập nhật Code_gs_v48.txt vào Google Apps Script và Deploy phiên bản mới." : ""));
     } finally {
       btn.disabled = false;
       updateBatchStockSummary();
