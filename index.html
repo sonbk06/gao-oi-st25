@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="app-version" content="4.6">
+  <meta name="app-version" content="4.7">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
@@ -72,11 +72,6 @@
     .brand small {
       display: block; font-size: 11.5px; font-weight: 700; color: var(--brown-ink);
       margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .call-chip {
-      background: var(--green); color: #fef9c3; text-decoration: none;
-      border: 1.5px solid var(--green-dark); border-radius: 10px;
-      padding: 8px 10px; font-size: 12px; font-weight: 800; white-space: nowrap; flex-shrink: 0;
     }
 
     .owner-strip {
@@ -664,7 +659,6 @@
       <small>Hết gạo kiếm em • ST25 nguyên chất không pha trộn</small>
     </div>
   </div>
-  <a id="topCallBtn" class="call-chip" href="tel:0899992978">📞 Gọi shop</a>
 </div>
 
 <div id="appUpdateBar" class="update-bar hidden" onclick="applyPendingAppUpdate()">
@@ -674,7 +668,7 @@
 
 <div class="owner-strip">
   <div class="owner-strip-info">
-    <div>📞 Hotline / Zalo: <a id="stripZaloTel" href="tel:0899992978"><b id="stripZalo">0899992978</b></a> • Giao nhanh tận nhà</div>
+    <div>💬 Zalo: <a id="stripZaloTel" href="https://zalo.me/0899992978" target="_blank"><b id="stripZalo">0899992978</b></a> • Giao nhanh tận nhà</div>
     <div class="owner-addr-line">📍 <span id="stripAddr">336/1 Ung Văn Khiêm, P. Thạnh Mỹ Tây, TP. Hồ Chí Minh</span></div>
   </div>
   <a id="stripZaloLink" class="zalo-chip" href="https://zalo.me/0899992978" target="_blank">💬 Zalo</a>
@@ -866,9 +860,8 @@
         📍 <span id="storeAddr">336/1 Ung Văn Khiêm, P. Thạnh Mỹ Tây, TP. Hồ Chí Minh</span>
       </div>
 
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
-        <a id="btnZaloOwner" class="btn-zalo" href="https://zalo.me/0899992978" target="_blank">💬 Nhắn Zalo</a>
-        <a id="btnCallOwner" class="btn-soft btn-green-soft" style="justify-content:center;padding:12px;font-size:13.5px" href="tel:0899992978">📞 0899992978</a>
+      <div style="margin-bottom:8px">
+        <a id="btnZaloOwner" class="btn-zalo" href="https://zalo.me/0899992978" target="_blank">💬 Nhắn Zalo (<span id="btnZaloOwnerNum">0899992978</span>)</a>
       </div>
       <a id="btnMapShop" class="btn-soft btn-amber-soft" style="width:100%;justify-content:center;padding:10px;margin-bottom:12px" href="https://www.google.com/maps/search/?api=1&query=336%2F1%20Ung%20V%C4%83n%20Khi%C3%AAm%2C%20P.%20Th%E1%BA%A1nh%20M%E1%BB%B9%20T%C3%A2y%2C%20TP.%20H%E1%BB%93%20Ch%C3%AD%20Minh" target="_blank">
         🗺️ Xem bản đồ cửa hàng
@@ -888,7 +881,7 @@
     </div>
 
     <div style="text-align:center;padding:6px 0 10px">
-      <a href="admin.html" style="font-size:12px;color:#8c8266;text-decoration:none">🔒 Quản trị cửa hàng (Dành cho chủ shop) • v4.6</a>
+      <a href="admin.html" style="font-size:12px;color:#8c8266;text-decoration:none">🔒 Quản trị cửa hàng (Dành cho chủ shop) • v4.7</a>
     </div>
   </div>
 </div>
@@ -991,7 +984,7 @@
 <div id="toast" class="toast hidden"></div>
 
 <script>
-  const APP_BUILD_ID = "4.6";
+  const APP_BUILD_ID = "4.7";
   let WEB_APP_URL = (window.GAO_OI_WEB_APP_URL || "").trim();
   let IS_DEMO = !WEB_APP_URL || WEB_APP_URL.indexOf("http") !== 0;
   let LAST_UPDATE_CHECK_TS = 0;
@@ -1214,16 +1207,15 @@
     const zalo = getOwnerZalo();
     const addr = getShopAddr();
     document.getElementById("shopTitle").textContent = APP.config.Ten_Cua_Hang || "Gạo Ơi! — ST25";
-    document.getElementById("topCallBtn").href = "tel:" + zalo;
     document.getElementById("stripZalo").textContent = zalo;
-    document.getElementById("stripZaloTel").href = "tel:" + zalo;
+    document.getElementById("stripZaloTel").href = "https://zalo.me/" + zalo;
     document.getElementById("stripAddr").textContent = addr;
     document.getElementById("stripZaloLink").href = "https://zalo.me/" + zalo;
 
     document.getElementById("storeAddr").textContent = addr;
     document.getElementById("btnZaloOwner").href = "https://zalo.me/" + zalo;
-    document.getElementById("btnCallOwner").href = "tel:" + zalo;
-    document.getElementById("btnCallOwner").textContent = "📞 " + zalo;
+    const zNumEl = document.getElementById("btnZaloOwnerNum");
+    if (zNumEl) zNumEl.textContent = zalo;
     document.getElementById("btnMapShop").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(addr);
 
     const staticQr = buildVietQrUrl(0, "Thanh toan gao ST25");
@@ -2856,7 +2848,7 @@
             '<div class="slip-a5-shop">' + esc(shopName) + '</div>' +
             '<div class="slip-a5-tag">Hết gạo kiếm em • ST25 nguyên chất không pha trộn</div>' +
             '<div class="slip-a5-sub">📍 ' + esc(addr) + '</div>' +
-            '<div class="slip-a5-sub"><b>📞 Hotline / Zalo: ' + esc(zalo) + '</b></div>' +
+            '<div class="slip-a5-sub"><b>💬 Zalo: ' + esc(zalo) + '</b></div>' +
           '</div>' +
         '</div>' +
       '</div>' +

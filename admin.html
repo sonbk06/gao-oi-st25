@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="app-version" content="4.6">
+  <meta name="app-version" content="4.7">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
@@ -667,6 +667,60 @@
     }
     .rep-prod-row:last-child { border-bottom: none; }
     .rep-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    /* ===== BÁO CÁO P&L — LÃI / LỖ KINH DOANH (v4.7) ===== */
+    .pnl-kpis {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 10px;
+    }
+    @media (max-width: 400px) {
+      .pnl-kpis { grid-template-columns: 1fr; }
+    }
+    .pnl-kpi {
+      background: #fffdf5; border: 1px solid #ead9a6; border-radius: 11px; padding: 8px 9px;
+    }
+    .pnl-kpi.is-profit {
+      background: linear-gradient(135deg, #1a4430, #286346); border-color: #1a4430; color: #fff;
+    }
+    .pnl-kpi.is-profit .pnl-kpi-lbl { color: #dcfce7; }
+    .pnl-kpi.is-profit .pnl-kpi-val { color: #fde047; }
+    .pnl-kpi.is-profit .pnl-kpi-sub { color: #fef9c3; }
+    .pnl-kpi.is-loss {
+      background: linear-gradient(135deg, #991b1b, #dc2626); border-color: #991b1b; color: #fff;
+    }
+    .pnl-kpi.is-loss .pnl-kpi-lbl, .pnl-kpi.is-loss .pnl-kpi-val, .pnl-kpi.is-loss .pnl-kpi-sub { color: #fff; }
+    .pnl-kpi-lbl { font-size: 10.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; }
+    .pnl-kpi-val { font-size: 15px; font-weight: 900; color: var(--green-dark); margin-top: 2px; letter-spacing: -0.2px; }
+    .pnl-kpi-sub { font-size: 10.5px; color: var(--muted); margin-top: 2px; font-weight: 700; }
+    .pnl-tbl {
+      width: 100%; border-collapse: collapse; font-size: 12.5px; margin-bottom: 10px;
+      border: 1px solid #ead9a6; border-radius: 10px; overflow: hidden;
+    }
+    .pnl-tbl th {
+      background: #eef8f2; color: #1a4430; font-size: 10.5px; font-weight: 800;
+      text-transform: uppercase; padding: 7px 8px; text-align: right;
+      border-bottom: 1.5px solid #286346;
+    }
+    .pnl-tbl th:first-child { text-align: left; }
+    .pnl-tbl td {
+      padding: 6.5px 8px; border-bottom: 1px solid #f1e8ce; text-align: right; vertical-align: middle;
+    }
+    .pnl-tbl td:first-child { text-align: left; }
+    .pnl-tbl tr.pnl-sub td:first-child { padding-left: 18px; color: #57534e; font-size: 12px; }
+    .pnl-tbl tr.pnl-total td {
+      background: #f5fbf7; font-weight: 900; color: #1a4430;
+      border-top: 1.5px solid #9cd1b4; border-bottom: 1.5px solid #9cd1b4;
+    }
+    .pnl-tbl tr.pnl-cogs-tot td {
+      background: #fffbeb; font-weight: 900; color: #92400e;
+      border-top: 1.5px solid #f59e0b; border-bottom: 1.5px solid #f59e0b;
+    }
+    .pnl-tbl tr.pnl-gross td {
+      background: linear-gradient(90deg, #dcfce7, #fef9c3); font-weight: 900; font-size: 13.5px; color: #14532d;
+      border-top: 2px solid #16a34a; border-bottom: none;
+    }
+    .pnl-tbl tr.pnl-gross.is-loss td {
+      background: #fee2e2; color: #991b1b; border-top-color: #dc2626;
+    }
+    .pnl-note-sm { display: block; font-size: 10.5px; color: var(--muted); font-weight: 600; }
 
     .print-preview-wrap {
       background: #f5f3ec; border: 1.5px solid #dfd2aa; border-radius: 12px;
@@ -1400,6 +1454,59 @@
       <div id="reportScopeNote" style="font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.4"></div>
     </div>
 
+    <!-- BÁO CÁO P&L (LÃI / LỖ KINH DOANH THEO KỲ) -->
+    <div id="pnlCard" class="card" style="border-color:#e6be4c;background:linear-gradient(180deg,#fffdf5 0%,#ffffff 100%)">
+      <div class="sec-head">
+        <span class="sec-title">💹 Báo Cáo P&amp;L (Lãi / Lỗ Kinh Doanh)</span>
+        <span id="pnlPeriodBadge" class="badge b-done" style="font-size:10.5px">Tháng này</span>
+      </div>
+      <div style="font-size:11.5px;color:var(--muted);margin-bottom:9px;line-height:1.4">
+        Tự động đồng bộ theo khoảng ngày đang chọn phía trên (bao gồm doanh thu bán, giá vốn gạo bán, chi phí gạo tặng KM và điều chỉnh giảm kho).
+      </div>
+
+      <div id="pnlKpis" class="pnl-kpis"></div>
+
+      <div class="inv-tbl-wrap" style="margin-bottom:10px">
+        <table class="pnl-tbl" style="min-width:340px;margin-bottom:0">
+          <thead>
+            <tr>
+              <th>Khoản mục P&amp;L</th>
+              <th>Số tiền (VNĐ)</th>
+              <th style="width:66px">% DT</th>
+            </tr>
+          </thead>
+          <tbody id="pnlStatementBody"></tbody>
+        </table>
+      </div>
+
+      <div style="font-size:11.5px;font-weight:800;color:var(--green);text-transform:uppercase;margin:6px 0 6px">
+        📊 Lãi gộp theo từng dòng gạo ST25
+      </div>
+      <div class="inv-tbl-wrap" style="margin-bottom:10px">
+        <table class="inv-tbl" style="min-width:420px">
+          <thead>
+            <tr>
+              <th>Dòng gạo</th>
+              <th>Bán (kg)</th>
+              <th>DT bán</th>
+              <th>Vốn + KM</th>
+              <th>Lãi gộp</th>
+              <th>Biên %</th>
+            </tr>
+          </thead>
+          <tbody id="pnlLineBody"></tbody>
+        </table>
+      </div>
+
+      <div class="rep-actions">
+        <button type="button" class="btn-soft btn-green-soft" style="justify-content:center;padding:10px" onclick="exportPnlCsv()">📥 Xuất Excel P&amp;L</button>
+        <button type="button" class="btn-soft btn-amber-soft" style="justify-content:center;padding:10px" onclick="printPnlReport()">🖨️ In / Lưu PDF P&amp;L</button>
+      </div>
+      <div style="font-size:11px;color:var(--muted);margin-top:8px;line-height:1.4">
+        * Đơn giá vốn tự lấy theo cột <code>Gia_Von_1kg</code> trong tab <code>Danh_Muc_Gao</code> (Lúa Tôm 31.000đ/kg, Daklak 25.000đ/kg). Lợi nhuận gộp chưa trừ chi phí cố định (mặt bằng, điện nước, phí ship shop tự bù ngoài đơn nếu có).
+      </div>
+    </div>
+
     <div class="card">
       <div class="sec-head">
         <span class="sec-title">📱 Thống kê doanh thu theo SĐT</span>
@@ -1473,7 +1580,7 @@
       <button class="btn-soft btn-reject" style="width:100%;justify-content:center;padding:11px" onclick="lockApp()">
         🔒 Khóa ứng dụng / Đổi phiên PIN
       </button>
-      <div style="text-align:center;font-size:11.5px;color:#8c8266;margin-top:10px">Gạo Ơi! Admin • Phiên bản v4.6 (Gạo Xá Kg, Đóng/Xé Bao &amp; Trừ KM)</div>
+      <div style="text-align:center;font-size:11.5px;color:#8c8266;margin-top:10px">Gạo Ơi! Admin • Phiên bản v4.7 (Báo cáo P&amp;L &amp; Kho Gạo Xá)</div>
     </div>
   </div>
 </div>
@@ -1630,7 +1737,7 @@
 <div id="toast" class="toast hidden"></div>
 
 <script>
-  const APP_BUILD_ID = "4.6";
+  const APP_BUILD_ID = "4.7";
   let WEB_APP_URL = (window.GAO_OI_WEB_APP_URL || "").trim();
   let IS_DEMO = !WEB_APP_URL || WEB_APP_URL.indexOf("http") !== 0;
   let LAST_UPDATE_CHECK_TS = 0;
@@ -2448,7 +2555,7 @@
           '<span class="order-id">' + (isWait ? "⏳ " : "") + esc(o.maDon) + '</span>' +
           '<span class="order-time">' + esc(o.ngayGio) + '</span>' +
         '</div>' +
-        '<div style="font-size:15px;font-weight:800">' + esc(o.tenKhach) + ' — <a href="tel:' + esc(o.sdt) + '" style="color:var(--green);text-decoration:none">' + esc(o.sdt) + '</a></div>' +
+        '<div style="font-size:15px;font-weight:800">' + esc(o.tenKhach) + ' — <a href="https://zalo.me/' + esc(o.sdt) + '" target="_blank" style="color:var(--green);text-decoration:none">' + esc(o.sdt) + '</a></div>' +
         '<div style="font-size:13px;color:#475569;margin:4px 0">📍 ' + esc(o.diaChi) + '</div>' +
         '<div style="font-size:13.5px;margin:5px 0;color:#0f172a">🌾 ' + formatOrderItemsHtml(o) + '</div>' +
         ((o.phiVanChuyen > 0 || o.kmDacBiet > 0 || o.giamGia > 0) ? '<div style="font-size:12px;color:#5c4b1e;margin-top:2px">' + (o.phiVanChuyen > 0 ? '🚚 Ship: <b>+' + vnd(o.phiVanChuyen) + '</b> ' : '') + (o.giamGia > 0 ? '• 🏷️ KM: <b>-' + vnd(o.giamGia) + '</b> ' : '') + (o.kmDacBiet > 0 ? '• ⭐ KM ĐB: <b style="color:#15803d">-' + vnd(o.kmDacBiet) + '</b>' : '') + '</div>' : '') +
@@ -2461,7 +2568,6 @@
         '<div class="order-actions">' +
           statusBtns +
           '<button class="btn-soft btn-status-edit" onclick="openEditStatusModal(\'' + esc(o.maDon) + '\')">🔄 Sửa trạng thái</button>' +
-          '<a class="btn-soft" href="tel:' + esc(o.sdt) + '">📞 Gọi</a>' +
           '<a class="btn-soft btn-blue-soft" href="' + mapsUrl + '" target="_blank">🗺️ Maps</a>' +
           '<a class="btn-soft" href="https://zalo.me/' + esc(o.sdt) + '" target="_blank">💬 Zalo</a>' +
           (!isCancel ? '<button class="btn-soft" onclick="openEditOrderModal(\'' + esc(o.maDon) + '\')">✏️ Ship / KM ĐB</button>' : '') +
@@ -2681,6 +2787,8 @@
     if (btn) btn.classList.add("active");
     ensureReportDefaultDates();
     renderPeriodReport();
+    ensureReportDefaultDates();
+    renderPeriodReport();
     renderPhoneStats();
   }
 
@@ -2730,7 +2838,7 @@
             '<span class="ps-rank">' + (idx + 1) + '</span>' +
             '<div style="min-width:0">' +
               '<div style="font-size:14.5px;font-weight:800;color:var(--text)">' + esc(c.tenKhach) + '</div>' +
-              '<div style="font-size:13px;font-weight:700;color:var(--green)"><a href="tel:' + esc(c.sdt) + '" style="color:inherit;text-decoration:none">' + esc(c.sdt) + '</a></div>' +
+              '<div style="font-size:13px;font-weight:700;color:var(--green)"><a href="https://zalo.me/' + esc(c.sdt) + '" target="_blank" style="color:inherit;text-decoration:none">' + esc(c.sdt) + '</a></div>' +
               '<div style="font-size:11.5px;color:var(--muted);margin-top:2px">Đơn gần nhất: ' + esc(c.lastOrderDate || "-") + '</div>' +
             '</div>' +
           '</div>' +
@@ -2743,7 +2851,6 @@
         '</div>' +
         '<div class="ps-actions">' +
           '<button type="button" class="btn-soft btn-green-soft" onclick="filterOrdersByPhone(\'' + esc(c.sdt) + '\')">📋 Xem đơn khách này</button>' +
-          '<a class="btn-soft" href="tel:' + esc(c.sdt) + '">📞 Gọi</a>' +
           '<a class="btn-soft btn-blue-soft" href="https://zalo.me/' + esc(c.sdt) + '" target="_blank">💬 Zalo</a>' +
         '</div>' +
       '</div>';
@@ -3007,7 +3114,7 @@
         const qty = Number(it.qty || it.soLuong) || 1;
         const price = Number(it.price || it.donGia) || lookupProductPriceForItem(it.maGao, it.name || it.loaiGao, it.spec || it.donViTinh);
         const sub = Number(it.sub || it.thanhTien) || (price * qty);
-        return { name: it.name || it.loaiGao || "", spec: it.spec || it.donViTinh || "", qty, price, sub };
+        return { maGao: it.maGao || "", name: it.name || it.loaiGao || "", spec: it.spec || it.donViTinh || "", qty, kg: Number(it.kg) || 0, price, sub };
       });
     }
     if (isComboOrder(o)) {
@@ -3018,9 +3125,10 @@
         const name = m ? m[1].trim() : part.trim();
         const spec = m ? m[2].trim() : "";
         const qty = m ? (Number(m[3]) || 1) : 1;
-        const price = lookupProductPriceForItem(codes[idx] || "", name, spec);
+        const code = codes[idx] || "";
+        const price = lookupProductPriceForItem(code, name, spec);
         const sub = price > 0 ? (price * qty) : 0;
-        return { name, spec, qty, price, sub };
+        return { maGao: code, name, spec, qty, price, sub };
       });
       const tam = Number(o.tamTinh) || 0;
       const missing = items.filter(it => !it.sub);
@@ -3036,7 +3144,7 @@
     const unitPrice = Number(o.donGia) || lookupProductPriceForItem(o.maGao, o.loaiGao, o.donViTinh);
     const sub = Number(o.tamTinh) || (unitPrice * qty);
     const finalPrice = unitPrice || (qty > 0 ? Math.round(sub / qty) : 0);
-    return [{ name: o.loaiGao || "", spec: o.donViTinh || "", qty, price: finalPrice, sub }];
+    return [{ maGao: o.maGao || "", name: o.loaiGao || "", spec: o.donViTinh || "", qty, price: finalPrice, sub }];
   }
 
   function splitShopBrandName(rawName) {
@@ -3396,6 +3504,373 @@
     noteEl.textContent = APP.orders.length >= 150
       ? "Lưu ý: App tải 150 đơn gần nhất. Để xem toàn bộ dữ liệu cả năm, mở trực tiếp Google Sheets."
       : "Chỉ tính các đơn đã duyệt / đang giao / đã giao (không tính đơn Chờ duyệt và Đã hủy).";
+
+    renderPnlReport(r);
+  }
+
+  /* ==================== BÁO CÁO P&L (LÃI / LỖ KINH DOANH THEO KỲ - v4.7) ==================== */
+  function lookupCostPerKgForPnl(maGao, name) {
+    const cleanCode = String(maGao || "").trim();
+    if (cleanCode) {
+      const p = (APP.products || []).find(x => x.maGao === cleanCode);
+      if (p && getProductCostPerKg(p) > 0) return getProductCostPerKg(p);
+      const b = getBulkProductsList().find(x => x.maGao === cleanCode);
+      if (b && getProductCostPerKg(b) > 0) return getProductCostPerKg(b);
+    }
+    const fam = getRiceFamilyKey(cleanCode, name);
+    const bulkCode = getBulkSkuForFamily(fam);
+    const bMatch = getBulkProductsList().find(x => x.maGao === bulkCode);
+    if (bMatch && getProductCostPerKg(bMatch) > 0) return getProductCostPerKg(bMatch);
+    const pMatch = (APP.products || []).find(x => getRiceFamilyKey(x.maGao, x.tenGao) === fam);
+    if (pMatch && getProductCostPerKg(pMatch) > 0) return getProductCostPerKg(pMatch);
+    if (fam === "DL") return 25000;
+    if (fam === "LT") return 31000;
+    return 0;
+  }
+
+  function fmtPct(val, base) {
+    if (!base || base <= 0) return "0.0%";
+    return ((val / base) * 100).toFixed(1) + "%";
+  }
+
+  function computePnlData(repData) {
+    const r = repData || getFilteredReportData();
+    const fromVal = r.fromVal || "";
+    const toVal = r.toVal || "";
+
+    let grossSales = 0;
+    let promoDiscount = 0;
+    let specialDiscount = 0;
+    let shipRevenue = 0;
+    let netRevenue = 0;
+    let salesCogs = 0;
+    let soldKg = 0;
+
+    const lines = {
+      LT: { key: "LT", label: "ST25 Lúa Tôm", soldKg: 0, revenue: 0, salesCogs: 0, giftKg: 0, giftCogs: 0 },
+      DL: { key: "DL", label: "ST25 Daklak",  soldKg: 0, revenue: 0, salesCogs: 0, giftKg: 0, giftCogs: 0 },
+      OTHER: { key: "OTHER", label: "Loại khác", soldKg: 0, revenue: 0, salesCogs: 0, giftKg: 0, giftCogs: 0 }
+    };
+
+    r.orders.forEach(o => {
+      const gg = Number(o.giamGia) || 0;
+      const kmDb = Number(o.kmDacBiet) || 0;
+      const ship = Number(o.phiVanChuyen) || 0;
+      const tt = Number(o.thanhTien) || 0;
+      const parsedItems = parseOrderItemsForPrint(o);
+
+      let orderItemsSub = 0;
+      parsedItems.forEach(it => {
+        const qty = Number(it.qty) || 0;
+        const mKg = String(it.spec || "").match(/(\d+(?:\.\d+)?)\s*kg/i);
+        const unitKg = Number(it.kg) > 0 && qty > 0 ? (Number(it.kg) / qty) : (mKg ? Number(mKg[1]) : 0);
+        const itemKg = Number(it.kg) > 0 ? Number(it.kg) : (unitKg * qty);
+        const sub = Number(it.sub) || 0;
+        const c1 = lookupCostPerKgForPnl(it.maGao || "", it.name || "");
+        const itemCogs = Math.round(itemKg * c1);
+
+        orderItemsSub += sub;
+        soldKg += itemKg;
+        salesCogs += itemCogs;
+
+        const fam = getRiceFamilyKey(it.maGao || "", it.name || "");
+        const bucket = lines[fam] || lines.OTHER;
+        bucket.soldKg += itemKg;
+        bucket.revenue += sub;
+        bucket.salesCogs += itemCogs;
+      });
+
+      const tam = Number(o.tamTinh) > 0 ? Number(o.tamTinh) : (orderItemsSub > 0 ? orderItemsSub : Math.max(0, tt - ship + gg + kmDb));
+      grossSales += tam;
+      promoDiscount += gg;
+      specialDiscount += kmDb;
+      shipRevenue += ship;
+      netRevenue += tt;
+    });
+
+    // Chi phí gạo tặng khuyến mãi trong kỳ (từ APP.giftOutEvents; dự phòng từ o.quaTang nếu chưa có)
+    let giftKg = 0;
+    let giftCogs = 0;
+    if (Array.isArray(APP.giftOutEvents) && APP.giftOutEvents.length > 0) {
+      APP.giftOutEvents.forEach(ev => {
+        const d = String(ev.d || "").slice(0, 10);
+        if (fromVal && d && d < fromVal) return;
+        if (toVal && d && d > toVal) return;
+        const kg = Number(ev.k) || 0;
+        if (kg <= 0) return;
+        const bulkCode = mapGiftEventToBulkSku(ev);
+        const c1 = lookupCostPerKgForPnl(bulkCode, ev.n || "");
+        const cost = Math.round(kg * c1);
+        giftKg += kg;
+        giftCogs += cost;
+        const fam = getRiceFamilyKey(bulkCode, ev.n || "");
+        const bucket = lines[fam] || lines.OTHER;
+        bucket.giftKg += kg;
+        bucket.giftCogs += cost;
+      });
+    } else {
+      r.orders.forEach(o => {
+        const qt = String(o.quaTang || "").trim();
+        if (!qt || qt === "Không") return;
+        qt.split(/\s*\+\s*/).forEach(part => {
+          const m = part.trim().match(/Tặng\s+(\d+(?:\.\d+)?)\s*kg\s*(.*)/i);
+          if (!m) return;
+          const kg = Number(m[1]) || 0;
+          if (kg <= 0) return;
+          const desc = String(m[2] || "").replace(/\s*\(đơn\s*\d+(?:\.\d+)?\s*kg\)\s*$/i, "").trim();
+          const bulkCode = mapGiftEventToBulkSku({ m: "", n: desc });
+          const c1 = lookupCostPerKgForPnl(bulkCode, desc);
+          const cost = Math.round(kg * c1);
+          giftKg += kg;
+          giftCogs += cost;
+          const fam = getRiceFamilyKey(bulkCode, desc);
+          const bucket = lines[fam] || lines.OTHER;
+          bucket.giftKg += kg;
+          bucket.giftCogs += cost;
+        });
+      });
+    }
+
+    // Hao hụt / Xuất lẻ điều chỉnh giảm kho trong kỳ (KHÔNG tính Xuất đóng bao / Xuất xé bao)
+    let adjKg = 0;
+    let adjCogs = 0;
+    (APP.stockEntries || []).forEach(en => {
+      const qty = Number(en.soLuong) || 0;
+      if (qty >= 0) return;
+      const lp = String(en.loaiPhieu || "").toLowerCase();
+      if (lp.indexOf("đóng bao") !== -1 || lp.indexOf("xé bao") !== -1) return;
+      const d = String(en.isoDate || parseOrderDateIso(en.ngayGio) || "").slice(0, 10);
+      if (fromVal && d && d < fromVal) return;
+      if (toVal && d && d > toVal) return;
+      const absKg = Math.abs(Number(en.soKg) || 0);
+      const cost = Number(en.tongTien) > 0
+        ? Math.round(Number(en.tongTien))
+        : Math.round(absKg * lookupCostPerKgForPnl(en.maGao, en.tenGao));
+      adjKg += absKg;
+      adjCogs += cost;
+    });
+
+    const totalDeductions = promoDiscount + specialDiscount;
+    const totalCogs = salesCogs + giftCogs + adjCogs;
+    const grossProfit = netRevenue - totalCogs;
+    const grossMarginPct = netRevenue > 0 ? ((grossProfit / netRevenue) * 100) : 0;
+    const profitPerKg = soldKg > 0 ? Math.round(grossProfit / soldKg) : 0;
+
+    const lineList = [lines.LT, lines.DL, lines.OTHER].filter(x => x.soldKg > 0 || x.giftKg > 0 || x.key !== "OTHER");
+    const periodLabel = (fromVal || toVal)
+      ? ((fromVal ? fromVal.split("-").reverse().join("/") : "Đầu") + " → " + (toVal ? toVal.split("-").reverse().join("/") : "Nay"))
+      : "Tất cả đơn gần đây";
+
+    return {
+      fromVal, toVal, periodLabel,
+      orderCount: r.orders.length,
+      grossSales, promoDiscount, specialDiscount, totalDeductions,
+      shipRevenue, netRevenue,
+      soldKg: Math.round(soldKg * 10) / 10,
+      salesCogs,
+      giftKg: Math.round(giftKg * 10) / 10,
+      giftCogs,
+      adjKg: Math.round(adjKg * 10) / 10,
+      adjCogs,
+      totalCogs,
+      grossProfit,
+      grossMarginPct,
+      profitPerKg,
+      lineList
+    };
+  }
+
+  function renderPnlReport(repData) {
+    const p = computePnlData(repData);
+    const badgeEl = document.getElementById("pnlPeriodBadge");
+    if (badgeEl) badgeEl.textContent = p.periodLabel;
+
+    const kpiEl = document.getElementById("pnlKpis");
+    if (kpiEl) {
+      const isLoss = p.grossProfit < 0;
+      kpiEl.innerHTML =
+        '<div class="pnl-kpi">' +
+          '<div class="pnl-kpi-lbl">Doanh thu thuần</div>' +
+          '<div class="pnl-kpi-val">' + vnd(p.netRevenue) + '</div>' +
+          '<div class="pnl-kpi-sub">' + p.orderCount + ' đơn · ' + fmtKgNum(p.soldKg) + ' kg</div>' +
+        '</div>' +
+        '<div class="pnl-kpi">' +
+          '<div class="pnl-kpi-lbl">Tổng giá vốn</div>' +
+          '<div class="pnl-kpi-val" style="color:#b45309">' + vnd(p.totalCogs) + '</div>' +
+          '<div class="pnl-kpi-sub">' + fmtPct(p.totalCogs, p.netRevenue) + ' DT thuần</div>' +
+        '</div>' +
+        '<div class="pnl-kpi ' + (isLoss ? 'is-loss' : 'is-profit') + '">' +
+          '<div class="pnl-kpi-lbl">' + (isLoss ? 'Lỗ gộp' : 'Lợi nhuận gộp') + '</div>' +
+          '<div class="pnl-kpi-val">' + (p.grossProfit < 0 ? '−' : '') + vnd(Math.abs(p.grossProfit)) + '</div>' +
+          '<div class="pnl-kpi-sub">Biên ' + p.grossMarginPct.toFixed(1) + '% · ' + vnd(p.profitPerKg) + '/kg</div>' +
+        '</div>';
+    }
+
+    const bodyEl = document.getElementById("pnlStatementBody");
+    if (bodyEl) {
+      const isLoss = p.grossProfit < 0;
+      bodyEl.innerHTML =
+        '<tr>' +
+          '<td><b>1. Doanh thu tiền hàng (Gross Sales)</b><span class="pnl-note-sm">' + p.orderCount + ' đơn đã duyệt · ' + fmtKgNum(p.soldKg) + ' kg bán</span></td>' +
+          '<td><b>' + vnd(p.grossSales) + '</b></td>' +
+          '<td>' + fmtPct(p.grossSales, p.netRevenue) + '</td>' +
+        '</tr>' +
+        '<tr class="pnl-sub">' +
+          '<td>− Giảm giá theo chương trình KM</td>' +
+          '<td style="color:#b91c1c">' + (p.promoDiscount > 0 ? ('−' + vnd(p.promoDiscount)) : '0 ₫') + '</td>' +
+          '<td>' + fmtPct(p.promoDiscount, p.netRevenue) + '</td>' +
+        '</tr>' +
+        '<tr class="pnl-sub">' +
+          '<td>− Khuyến mãi đặc biệt (chủ shop)</td>' +
+          '<td style="color:#b91c1c">' + (p.specialDiscount > 0 ? ('−' + vnd(p.specialDiscount)) : '0 ₫') + '</td>' +
+          '<td>' + fmtPct(p.specialDiscount, p.netRevenue) + '</td>' +
+        '</tr>' +
+        '<tr class="pnl-sub">' +
+          '<td>+ Phí vận chuyển thu khách</td>' +
+          '<td style="color:#15803d">' + (p.shipRevenue > 0 ? ('+' + vnd(p.shipRevenue)) : '0 ₫') + '</td>' +
+          '<td>' + fmtPct(p.shipRevenue, p.netRevenue) + '</td>' +
+        '</tr>' +
+        '<tr class="pnl-total">' +
+          '<td>= DOANH THU THUẦN (Net Revenue)</td>' +
+          '<td>' + vnd(p.netRevenue) + '</td>' +
+          '<td>' + (p.netRevenue > 0 ? '100.0%' : '0.0%') + '</td>' +
+        '</tr>' +
+        '<tr>' +
+          '<td><b>2. Giá vốn gạo bán ra (Sales COGS)</b><span class="pnl-note-sm">' + fmtKgNum(p.soldKg) + ' kg xuất bán</span></td>' +
+          '<td style="color:#b45309"><b>' + (p.salesCogs > 0 ? ('−' + vnd(p.salesCogs)) : '0 ₫') + '</b></td>' +
+          '<td>' + fmtPct(p.salesCogs, p.netRevenue) + '</td>' +
+        '</tr>' +
+        '<tr class="pnl-sub">' +
+          '<td>− Chi phí gạo tặng khuyến mãi<span class="pnl-note-sm">' + fmtKgNum(p.giftKg) + ' kg xuất tặng (kho gạo xá)</span></td>' +
+          '<td style="color:#b45309">' + (p.giftCogs > 0 ? ('−' + vnd(p.giftCogs)) : '0 ₫') + '</td>' +
+          '<td>' + fmtPct(p.giftCogs, p.netRevenue) + '</td>' +
+        '</tr>' +
+        '<tr class="pnl-sub">' +
+          '<td>− Hao hụt / Xuất lẻ điều chỉnh giảm<span class="pnl-note-sm">' + fmtKgNum(p.adjKg) + ' kg điều chỉnh kho</span></td>' +
+          '<td style="color:#b45309">' + (p.adjCogs > 0 ? ('−' + vnd(p.adjCogs)) : '0 ₫') + '</td>' +
+          '<td>' + fmtPct(p.adjCogs, p.netRevenue) + '</td>' +
+        '</tr>' +
+        '<tr class="pnl-cogs-tot">' +
+          '<td>= TỔNG GIÁ VỐN &amp; CHI PHÍ HÀNG (COGS)</td>' +
+          '<td>' + (p.totalCogs > 0 ? ('−' + vnd(p.totalCogs)) : '0 ₫') + '</td>' +
+          '<td>' + fmtPct(p.totalCogs, p.netRevenue) + '</td>' +
+        '</tr>' +
+        '<tr class="pnl-gross' + (isLoss ? ' is-loss' : '') + '">' +
+          '<td>= LỢI NHUẬN GỘP (Gross Profit)<span class="pnl-note-sm">Bình quân: ' + vnd(p.profitPerKg) + ' / kg bán</span></td>' +
+          '<td>' + (p.grossProfit < 0 ? '−' : '') + vnd(Math.abs(p.grossProfit)) + '</td>' +
+          '<td>' + p.grossMarginPct.toFixed(1) + '%</td>' +
+        '</tr>';
+    }
+
+    const lineEl = document.getElementById("pnlLineBody");
+    if (lineEl) {
+      lineEl.innerHTML = p.lineList.map(ln => {
+        const totCost = ln.salesCogs + ln.giftCogs;
+        const gp = ln.revenue - totCost;
+        const margin = ln.revenue > 0 ? ((gp / ln.revenue) * 100).toFixed(1) + "%" : "0.0%";
+        return '<tr>' +
+          '<td><b>' + esc(ln.label) + '</b>' + (ln.giftKg > 0 ? ('<span class="inv-cell-kg">Tặng KM: ' + fmtKgNum(ln.giftKg) + 'kg</span>') : '') + '</td>' +
+          '<td><b>' + fmtKgNum(ln.soldKg) + '</b><span class="inv-cell-kg">kg</span></td>' +
+          '<td><b>' + vnd(ln.revenue) + '</b></td>' +
+          '<td style="color:#b45309"><b>' + vnd(totCost) + '</b>' + (ln.giftCogs > 0 ? ('<span class="inv-cell-kg">KM: ' + vnd(ln.giftCogs) + '</span>') : '') + '</td>' +
+          '<td style="color:' + (gp < 0 ? '#dc2626' : '#15803d') + '"><b>' + (gp < 0 ? '−' : '') + vnd(Math.abs(gp)) + '</b></td>' +
+          '<td style="color:' + (gp < 0 ? '#dc2626' : '#15803d') + '"><b>' + margin + '</b></td>' +
+        '</tr>';
+      }).join("");
+    }
+  }
+
+  function exportPnlCsv() {
+    const p = computePnlData();
+    const rows = [
+      ["BÁO CÁO P&L (LÃI / LỖ KINH DOANH)", APP.config.Ten_Cua_Hang || "Gạo Ơi! ST25", p.periodLabel].map(csvCell).join(","),
+      ["Khoản mục P&L", "Số tiền (VNĐ)", "% Doanh thu thuần", "Ghi chú"].map(csvCell).join(","),
+      ["1. Doanh thu tiền hàng (Gross Sales)", p.grossSales, fmtPct(p.grossSales, p.netRevenue), p.orderCount + " đơn / " + fmtKgNum(p.soldKg) + " kg"].map(csvCell).join(","),
+      ["  - Giảm giá chương trình KM", -p.promoDiscount, fmtPct(p.promoDiscount, p.netRevenue), ""].map(csvCell).join(","),
+      ["  - Khuyến mãi đặc biệt (chủ shop)", -p.specialDiscount, fmtPct(p.specialDiscount, p.netRevenue), ""].map(csvCell).join(","),
+      ["  + Phí vận chuyển thu khách", p.shipRevenue, fmtPct(p.shipRevenue, p.netRevenue), ""].map(csvCell).join(","),
+      ["= DOANH THU THUẦN (Net Revenue)", p.netRevenue, p.netRevenue > 0 ? "100.0%" : "0.0%", ""].map(csvCell).join(","),
+      ["2. Giá vốn gạo bán ra (Sales COGS)", -p.salesCogs, fmtPct(p.salesCogs, p.netRevenue), fmtKgNum(p.soldKg) + " kg"].map(csvCell).join(","),
+      ["  - Chi phí gạo tặng khuyến mãi", -p.giftCogs, fmtPct(p.giftCogs, p.netRevenue), fmtKgNum(p.giftKg) + " kg gạo xá"].map(csvCell).join(","),
+      ["  - Hao hụt / Xuất lẻ điều chỉnh giảm", -p.adjCogs, fmtPct(p.adjCogs, p.netRevenue), fmtKgNum(p.adjKg) + " kg"].map(csvCell).join(","),
+      ["= TỔNG GIÁ VỐN & CHI PHÍ HÀNG (COGS)", -p.totalCogs, fmtPct(p.totalCogs, p.netRevenue), ""].map(csvCell).join(","),
+      ["= LỢI NHUẬN GỘP (Gross Profit)", p.grossProfit, p.grossMarginPct.toFixed(1) + "%", "Bình quân " + vnd(p.profitPerKg) + "/kg"].map(csvCell).join(","),
+      "",
+      ["LÃI GỘP THEO DÒNG GẠO", "Bán (kg)", "Doanh thu bán", "Vốn bán", "Tặng KM (kg)", "Vốn tặng KM", "Lãi gộp", "Biên %"].map(csvCell).join(",")
+    ];
+    p.lineList.forEach(ln => {
+      const gp = ln.revenue - ln.salesCogs - ln.giftCogs;
+      rows.push([
+        ln.label, ln.soldKg, ln.revenue, ln.salesCogs, ln.giftKg, ln.giftCogs, gp,
+        ln.revenue > 0 ? ((gp / ln.revenue) * 100).toFixed(1) + "%" : "0.0%"
+      ].map(csvCell).join(","));
+    });
+    const bom = "﻿";
+    const blob = new Blob([bom + rows.join("
+")], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    const suffix = (p.fromVal || "tatca") + (p.toVal ? ("_den_" + p.toVal) : "");
+    a.href = url;
+    a.download = "Bao_Cao_PnL_Gao_Oi_" + suffix + ".csv";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast("✓ Đã tải file Excel Báo cáo P&L (.csv)!");
+  }
+
+  function printPnlReport() {
+    const p = computePnlData();
+    const lineRowsHtml = p.lineList.map(ln => {
+      const totCost = ln.salesCogs + ln.giftCogs;
+      const gp = ln.revenue - totCost;
+      const margin = ln.revenue > 0 ? ((gp / ln.revenue) * 100).toFixed(1) + "%" : "0.0%";
+      return '<tr>' +
+        '<td><b>' + esc(ln.label) + '</b></td>' +
+        '<td style="text-align:right">' + fmtKgNum(ln.soldKg) + ' kg</td>' +
+        '<td style="text-align:right">' + vnd(ln.revenue) + '</td>' +
+        '<td style="text-align:right">' + vnd(ln.salesCogs) + '</td>' +
+        '<td style="text-align:right">' + fmtKgNum(ln.giftKg) + ' kg (' + vnd(ln.giftCogs) + ')</td>' +
+        '<td style="text-align:right;font-weight:800;color:' + (gp < 0 ? '#dc2626' : '#15803d') + '">' + (gp < 0 ? '−' : '') + vnd(Math.abs(gp)) + '</td>' +
+        '<td style="text-align:right;font-weight:800">' + margin + '</td>' +
+      '</tr>';
+    }).join("");
+
+    const docHtml =
+      '<div class="report-print-doc">' +
+        '<div class="report-head">' +
+          '<img class="report-logo" src="logo.png" alt="Logo Gạo Ơi!" onerror="this.style.display='none'">' +
+          '<div>' +
+            '<h2>BÁO CÁO KẾT QUẢ KINH DOANH (P&amp;L) — ' + esc(APP.config.Ten_Cua_Hang || "GẠO ƠI! ST25") + '</h2>' +
+            '<div style="font-size:11.5px;color:#475569">📍 ' + esc(getShopAddr()) + ' • Zalo: <b>' + esc(getOwnerZalo()) + '</b></div>' +
+            '<div style="color:#475569;margin-top:2px">Kỳ báo cáo: <b>' + esc(p.periodLabel) + '</b> • Ngày in: ' + new Date().toLocaleString("vi-VN") + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<table>' +
+          '<thead><tr><th>Khoản mục P&amp;L</th><th style="text-align:right">Số tiền (VNĐ)</th><th style="text-align:right">% DT thuần</th><th>Ghi chú</th></tr></thead>' +
+          '<tbody>' +
+            '<tr><td><b>1. Doanh thu tiền hàng (Gross Sales)</b></td><td style="text-align:right"><b>' + vnd(p.grossSales) + '</b></td><td style="text-align:right">' + fmtPct(p.grossSales, p.netRevenue) + '</td><td>' + p.orderCount + ' đơn · ' + fmtKgNum(p.soldKg) + ' kg</td></tr>' +
+            '<tr><td style="padding-left:18px">− Giảm giá theo chương trình KM</td><td style="text-align:right">−' + vnd(p.promoDiscount) + '</td><td style="text-align:right">' + fmtPct(p.promoDiscount, p.netRevenue) + '</td><td></td></tr>' +
+            '<tr><td style="padding-left:18px">− Khuyến mãi đặc biệt (chủ shop)</td><td style="text-align:right">−' + vnd(p.specialDiscount) + '</td><td style="text-align:right">' + fmtPct(p.specialDiscount, p.netRevenue) + '</td><td></td></tr>' +
+            '<tr><td style="padding-left:18px">+ Phí vận chuyển thu khách</td><td style="text-align:right">+' + vnd(p.shipRevenue) + '</td><td style="text-align:right">' + fmtPct(p.shipRevenue, p.netRevenue) + '</td><td></td></tr>' +
+            '<tr style="background:#eef8f2;font-weight:800"><td>= DOANH THU THUẦN (Net Revenue)</td><td style="text-align:right">' + vnd(p.netRevenue) + '</td><td style="text-align:right">' + (p.netRevenue > 0 ? '100.0%' : '0.0%') + '</td><td></td></tr>' +
+            '<tr><td><b>2. Giá vốn gạo bán ra (Sales COGS)</b></td><td style="text-align:right">−' + vnd(p.salesCogs) + '</td><td style="text-align:right">' + fmtPct(p.salesCogs, p.netRevenue) + '</td><td>' + fmtKgNum(p.soldKg) + ' kg</td></tr>' +
+            '<tr><td style="padding-left:18px">− Chi phí gạo tặng khuyến mãi</td><td style="text-align:right">−' + vnd(p.giftCogs) + '</td><td style="text-align:right">' + fmtPct(p.giftCogs, p.netRevenue) + '</td><td>' + fmtKgNum(p.giftKg) + ' kg gạo xá</td></tr>' +
+            '<tr><td style="padding-left:18px">− Hao hụt / Xuất lẻ điều chỉnh giảm</td><td style="text-align:right">−' + vnd(p.adjCogs) + '</td><td style="text-align:right">' + fmtPct(p.adjCogs, p.netRevenue) + '</td><td>' + fmtKgNum(p.adjKg) + ' kg</td></tr>' +
+            '<tr style="background:#fffbeb;font-weight:800"><td>= TỔNG GIÁ VỐN &amp; CHI PHÍ HÀNG (COGS)</td><td style="text-align:right">−' + vnd(p.totalCogs) + '</td><td style="text-align:right">' + fmtPct(p.totalCogs, p.netRevenue) + '</td><td></td></tr>' +
+            '<tr style="background:' + (p.grossProfit < 0 ? '#fee2e2' : '#dcfce7') + ';font-weight:900;font-size:13px"><td>= LỢI NHUẬN GỘP (Gross Profit)</td><td style="text-align:right">' + (p.grossProfit < 0 ? '−' : '') + vnd(Math.abs(p.grossProfit)) + '</td><td style="text-align:right">' + p.grossMarginPct.toFixed(1) + '%</td><td>Bình quân ' + vnd(p.profitPerKg) + ' / kg</td></tr>' +
+          '</tbody>' +
+        '</table>' +
+        '<h3 style="margin:14px 0 4px;font-size:13.5px;color:#1a4430">PHÂN TÍCH LÃI GỘP THEO DÒNG GẠO</h3>' +
+        '<table>' +
+          '<thead><tr><th>Dòng gạo</th><th style="text-align:right">SL bán</th><th style="text-align:right">DT bán</th><th style="text-align:right">Vốn bán</th><th style="text-align:right">Tặng KM</th><th style="text-align:right">Lãi gộp</th><th style="text-align:right">Biên %</th></tr></thead>' +
+          '<tbody>' + lineRowsHtml + '</tbody>' +
+        '</table>' +
+        '<div style="font-size:10.5px;color:#64748b;margin-top:8px">* Đơn giá vốn lấy theo cột Gia_Von_1kg trong Danh_Muc_Gao. Lợi nhuận gộp chưa bao gồm chi phí cố định (mặt bằng, điện nước, phí ship shop tự bù ngoài đơn nếu có).</div>' +
+      '</div>';
+
+    triggerPrintArea(docHtml, "print-report");
   }
 
   function csvCell(v) {
