@@ -889,7 +889,7 @@
       pinEnabled: true
     },
     orders: [
-      { maDon: "DH-261230-01", ngayGio: "30/12/2026 09:40", sdt: "0987766092", tenKhach: "Chị Hương", diaChi: "210 Xô Viết Nghệ Tĩnh, Bình Thạnh", loaiGao: "Gạo ST25 Lúa Tôm (Bao 10kg ×1) + Gạo ST25 Daklak (Bao 20kg ×1)", soLuong: 2, donViTinh: "Combo (2 loại)", donGia: 465000, giamGia: 0, quaTang: "Freeship mọi đơn + Tặng 2kg gạo cùng loại (Gạo ST25 Lúa Tôm / Gạo ST25 Daklak) + Tặng 1kg Gạo ST25 Lúa Tôm (đơn 30kg)", tamTinh: 930000, thanhTien: 930000, hinhThucTT: "Tiền mặt (COD)", trangThaiGiao: "Chờ duyệt", trangThaiTT: "Chưa thanh toán", ghiChu: "[Khách tự đặt]", phiVanChuyen: 0, kmDacBiet: 0 }
+      { maDon: "DH-261230-01", ngayGio: "30/12/2026 09:40", sdt: "0987766092", tenKhach: "Chị Hương", diaChi: "210 Xô Viết Nghệ Tĩnh, Bình Thạnh", loaiGao: "Gạo ST25 Lúa Tôm (Bao 10kg ×1) + Gạo ST25 Daklak (Bao 20kg ×1)", soLuong: 2, donViTinh: "Combo (2 loại)", donGia: 465000, giamGia: 0, quaTang: "Freeship mọi đơn + Tặng 1kg Gạo ST25 Lúa Tôm (đơn 30kg)", tamTinh: 930000, thanhTien: 930000, hinhThucTT: "Tiền mặt (COD)", trangThaiGiao: "Chờ duyệt", trangThaiTT: "Chưa thanh toán", ghiChu: "[Khách tự đặt]", phiVanChuyen: 0, kmDacBiet: 0 }
     ],
     stats: {
       todayRevenue: 0, todayOrders: 0, monthRevenue: 0, monthOrders: 0,
@@ -909,6 +909,21 @@
     }
     if (s.length === 9 && s.charAt(0) !== "0") s = "0" + s;
     return s;
+  }
+  function isComboOrder(o) {
+    return String((o && o.donViTinh) || "").toLowerCase().indexOf("combo") !== -1;
+  }
+  function formatOrderItemsHtml(o) {
+    if (isComboOrder(o)) {
+      return esc(o.loaiGao) + ' <span style="color:#646051;font-weight:700">(Tổng: ' + o.soLuong + ' bao)</span>';
+    }
+    return esc(o.loaiGao) + ' × <b>' + o.soLuong + '</b> ' + esc(o.donViTinh);
+  }
+  function formatOrderItemsText(o) {
+    if (isComboOrder(o)) {
+      return o.loaiGao + " (Tổng: " + o.soLuong + " bao)";
+    }
+    return o.loaiGao + " × " + o.soLuong + " " + o.donViTinh;
   }
   function getProductImage(p) { return (p && p.hinhAnh && String(p.hinhAnh).trim()) || (p && DEFAULT_IMG_MAP[p.maGao]) || "logo.png"; }
   function getProductKg(p) {
@@ -1377,8 +1392,9 @@
         res = { ok: true, maDon: "DH-DEMO-" + String(Date.now()).slice(-4), thanhTien: tt, quaTang: payload.quaTang, emailStatus: "Demo" };
         APP.orders.unshift({
           maDon: res.maDon, ngayGio: "Vừa xong", sdt: payload.sdt, tenKhach: payload.tenKhach, diaChi: payload.diaChi,
-          loaiGao: items.map(x => x.loaiGao).join(" + "), soLuong: items.reduce((s, x) => s + x.soLuong, 0),
-          donViTinh: items.length === 1 ? items[0].donViTinh : "Combo", tamTinh: tam,
+          loaiGao: items.length === 1 ? items[0].loaiGao : items.map(x => x.loaiGao + " (" + x.donViTinh + " ×" + x.soLuong + ")").join(" + "),
+          soLuong: items.reduce((s, x) => s + x.soLuong, 0),
+          donViTinh: items.length === 1 ? items[0].donViTinh : ("Combo (" + items.length + " loại)"), tamTinh: tam,
           phiVanChuyen: payload.phiVanChuyen, giamGia: payload.giamGia, kmDacBiet: payload.kmDacBiet,
           quaTang: payload.quaTang, thanhTien: tt,
           hinhThucTT: payload.hinhThucTT, trangThaiGiao: "Đã duyệt", trangThaiTT: payload.trangThaiTT, ghiChu: payload.ghiChu
@@ -1474,7 +1490,7 @@
         '</div>' +
         '<div style="font-size:15px;font-weight:800">' + esc(o.tenKhach) + ' — <a href="tel:' + esc(o.sdt) + '" style="color:var(--green);text-decoration:none">' + esc(o.sdt) + '</a></div>' +
         '<div style="font-size:13px;color:#475569;margin:4px 0">📍 ' + esc(o.diaChi) + '</div>' +
-        '<div style="font-size:13.5px;margin:5px 0;color:#0f172a">🌾 ' + esc(o.loaiGao) + ' × <b>' + o.soLuong + '</b> ' + esc(o.donViTinh) + '</div>' +
+        '<div style="font-size:13.5px;margin:5px 0;color:#0f172a">🌾 ' + formatOrderItemsHtml(o) + '</div>' +
         ((o.phiVanChuyen > 0 || o.kmDacBiet > 0 || o.giamGia > 0) ? '<div style="font-size:12px;color:#5c4b1e;margin-top:2px">' + (o.phiVanChuyen > 0 ? '🚚 Ship: <b>+' + vnd(o.phiVanChuyen) + '</b> ' : '') + (o.giamGia > 0 ? '• 🏷️ KM: <b>-' + vnd(o.giamGia) + '</b> ' : '') + (o.kmDacBiet > 0 ? '• ⭐ KM ĐB: <b style="color:#15803d">-' + vnd(o.kmDacBiet) + '</b>' : '') + '</div>' : '') +
         (o.quaTang && o.quaTang !== "Không" ? '<div style="font-size:12px;color:#15803d;font-weight:700">🎁 ' + esc(o.quaTang) + '</div>' : '') +
         (o.ghiChu ? '<div style="font-size:12px;color:#64748b;margin-top:2px">📝 ' + esc(o.ghiChu) + '</div>' : '') +
@@ -1600,7 +1616,7 @@
     const receipt =
       "🌾 GẠO ƠI! — ST25 NGUYÊN CHẤT\n📍 " + getShopAddr() + "\n----------------------------\n" +
       "Mã đơn: " + o.maDon + "\nKhách: " + o.tenKhach + " (" + o.sdt + ")\nGiao đến: " + o.diaChi + "\n" +
-      "Hàng: " + o.loaiGao + " × " + o.soLuong + " " + o.donViTinh + "\n" +
+      "Hàng: " + formatOrderItemsText(o) + "\n" +
       (o.quaTang && o.quaTang !== "Không" ? "Ưu đãi / Quà tặng: " + o.quaTang + "\n" : "") +
       "=> THÀNH TIỀN: " + vnd(o.thanhTien) + " (" + o.trangThaiTT + ")\nCK TPBank: 0899992978 - NGUYEN THI YEN PHI";
     openQrModal({ title: "Mã QR Thu Tiền Đơn Hàng", icon: "📱", maDon: o.maDon, amount: o.thanhTien, emailNote: o.tenKhach + " • " + o.sdt, receiptText: receipt, resetAfterClose: false });
