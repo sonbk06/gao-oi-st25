@@ -262,16 +262,41 @@
     .btn-blue-soft { background: #e0f2fe; color: #0369a1; border-color: #7dd3fc; }
     .btn-amber-soft { background: #fef3c7; color: #854d0e; border-color: #f3c84d; }
 
-    .pills { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px; -webkit-overflow-scrolling: touch; }
+    .pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 3px; margin-bottom: 8px; -webkit-overflow-scrolling: touch; }
     .pills::-webkit-scrollbar { display: none; }
     .pill {
-      white-space: nowrap; padding: 7px 13px; border-radius: 99px;
+      white-space: nowrap; padding: 6.5px 11.5px; border-radius: 99px;
       background: #fff; border: 1.5px solid var(--gold-border); color: var(--brown-ink);
-      font-size: 12.5px; font-weight: 700; cursor: pointer;
+      font-size: 12px; font-weight: 700; cursor: pointer;
     }
     .pill.active { background: var(--green); color: #fef9c3; border-color: var(--green); }
     .pill.pill-wait { border-color: #fb923c; color: #c2410c; background: #fff7ed; }
     .pill.pill-wait.active { background: #ea580c; color: #fff; border-color: #ea580c; }
+    .pill.pill-cancel { border-color: #fca5a5; color: #b91c1c; background: #fef2f2; }
+    .pill.pill-cancel.active { background: #dc2626; color: #fff; border-color: #dc2626; }
+    .filter-card {
+      background: #fff; border: 1px solid var(--gold-border); border-radius: 14px;
+      padding: 10px 12px 6px; margin-bottom: 10px;
+      box-shadow: 0 2px 6px rgba(120, 90, 20, 0.05);
+    }
+    .filter-lbl {
+      font-size: 11px; font-weight: 800; color: var(--green);
+      text-transform: uppercase; letter-spacing: 0.35px; margin: 0 0 5px;
+    }
+    .undo-bar {
+      background: linear-gradient(90deg, #fef9c3, #ffedd5);
+      border: 1.5px solid #f59e0b; border-radius: 12px;
+      padding: 9px 11px; margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 12.5px; font-weight: 700; color: #78350f;
+    }
+    .undo-btn {
+      background: #b91c1c; color: #fff; border: none; border-radius: 8px;
+      padding: 6px 10px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
+    .btn-status-edit {
+      background: #f5f3ff; color: #5b21b6; border-color: #c4b5fd; font-weight: 800;
+    }
 
     .order-card {
       background: #fff; border-radius: 15px; padding: 14px; margin-bottom: 11px;
@@ -869,17 +894,38 @@
 
   <!-- TAB 2: DANH SÁCH & DUYỆT ĐƠN HÀNG -->
   <div id="tabOrders" class="hidden">
+    <div class="filter-card">
+      <div class="filter-lbl">📦 Trạng thái đơn (Giao hàng)</div>
+      <div class="pills" id="filterPills">
+        <button id="pillWait" class="pill pill-wait active" onclick="setFilter('waiting', this)">⏳ Chờ duyệt (<span id="pillWaitCnt">0</span>)</button>
+        <button id="pillApproved" class="pill" onclick="setFilter('approved', this)">✅ Đã duyệt (<span id="pillAppCnt">0</span>)</button>
+        <button id="pillShip" class="pill" onclick="setFilter('shipping', this)">🚚 Đang giao (<span id="pillShipCnt">0</span>)</button>
+        <button id="pillDone" class="pill" onclick="setFilter('done', this)">🎉 Đã giao (<span id="pillDoneCnt">0</span>)</button>
+        <button id="pillCancel" class="pill pill-cancel" onclick="setFilter('canceled', this)">✕ Đã hủy (<span id="pillCancelCnt">0</span>)</button>
+        <button id="pillAll" class="pill" onclick="setFilter('all', this)">Tất cả (<span id="pillAllCnt">0</span>)</button>
+      </div>
+
+      <div class="filter-lbl" style="margin-top:4px">💳 Trạng thái thanh toán</div>
+      <div class="pills" id="payFilterPills" style="margin-bottom:4px">
+        <button id="pillPayAll" class="pill active" onclick="setPayFilter('all', this)">Tất cả TT (<span id="pillPayAllCnt">0</span>)</button>
+        <button id="pillPayUnpaid" class="pill pill-wait" onclick="setPayFilter('unpaid', this)">Chưa thanh toán (<span id="pillPayUnpaidCnt">0</span>)</button>
+        <button id="pillPayPaid" class="pill" onclick="setPayFilter('paid', this)">💰 Đã thanh toán (<span id="pillPayPaidCnt">0</span>)</button>
+        <button id="pillPayCancel" class="pill pill-cancel" onclick="setPayFilter('canceled', this)">✕ Đã hủy (<span id="pillPayCancelCnt">0</span>)</button>
+      </div>
+    </div>
+
     <div class="card" style="padding:10px 12px;margin-bottom:10px">
       <input type="search" id="searchOrder" placeholder="🔍 Tìm tên khách, SĐT, địa chỉ, mã đơn..." oninput="renderOrders()">
     </div>
-    <div class="pills" id="filterPills">
-      <button id="pillWait" class="pill pill-wait" onclick="setFilter('waiting', this)">⏳ Chờ duyệt (<span id="pillWaitCnt">0</span>)</button>
-      <button id="pillAll" class="pill active" onclick="setFilter('all', this)">Tất cả</button>
-      <button class="pill" onclick="setFilter('pending', this)">Đang giao / Đã duyệt</button>
-      <button class="pill" onclick="setFilter('unpaid', this)">Chưa thu tiền</button>
-      <button class="pill" onclick="setFilter('done', this)">Đã giao</button>
-      <button class="pill" onclick="setFilter('canceled', this)">Đã hủy</button>
+
+    <div id="undoStatusBar" class="undo-bar hidden">
+      <span id="undoStatusText" style="flex:1;min-width:0">Vừa đổi trạng thái đơn</span>
+      <div style="display:flex;gap:5px;flex-shrink:0">
+        <button type="button" id="btnUndoStatus" class="undo-btn" onclick="undoLastStatusChange()">↩️ Quay lại cũ</button>
+        <button type="button" class="btn-soft" style="padding:5px 8px;font-size:11.5px" onclick="dismissUndoBar()">✕</button>
+      </div>
     </div>
+
     <div id="ordersList"></div>
   </div>
 
@@ -1019,7 +1065,7 @@
       <button class="btn-soft btn-reject" style="width:100%;justify-content:center;padding:11px" onclick="lockApp()">
         🔒 Khóa ứng dụng / Đổi phiên PIN
       </button>
-      <div style="text-align:center;font-size:11.5px;color:#8c8266;margin-top:10px">Gạo Ơi! Admin • Phiên bản v3.6</div>
+      <div style="text-align:center;font-size:11.5px;color:#8c8266;margin-top:10px">Gạo Ơi! Admin • Phiên bản v3.9</div>
     </div>
   </div>
 </div>
@@ -1107,6 +1153,39 @@
   </div>
 </div>
 
+<!-- MODAL CHỈNH SỬA / QUAY LẠI TRẠNG THÁI ĐƠN & THANH TOÁN (v3.9) -->
+<div id="editStatusModal" class="modal-bg hidden" onclick="if(event.target===this) closeEditStatusModal()">
+  <div class="modal" style="text-align:left">
+    <h2 style="margin:0 0 4px;font-size:18px;color:var(--green-dark);text-align:center">🔄 Chỉnh Sửa Trạng Thái Đơn</h2>
+    <div id="esMeta" style="font-size:13px;color:var(--muted);text-align:center;margin-bottom:10px"></div>
+    <div style="background:#fffdf5;border:1px solid #ead9a6;border-radius:10px;padding:8px 10px;font-size:12px;color:#5c4b1e;margin-bottom:10px;line-height:1.4">
+      Nếu lỡ nhấn nhầm trạng thái (kể cả đã bấm nhầm <b>Đã giao</b>, <b>Đã thanh toán</b> hoặc <b>Đã hủy</b>), bạn có thể chọn lại đúng trạng thái cũ bên dưới để khôi phục.
+    </div>
+    <input type="hidden" id="esMaDon">
+
+    <label style="margin-top:0">Trạng thái đơn (Giao hàng)</label>
+    <select id="esGiao" onchange="onEditStatusGiaoChange()">
+      <option value="Chờ duyệt">⏳ Chờ duyệt</option>
+      <option value="Đã duyệt">✅ Đã duyệt</option>
+      <option value="Đang giao">🚚 Đang giao</option>
+      <option value="Đã giao">🎉 Đã giao</option>
+      <option value="Đã hủy">✕ Đã hủy</option>
+    </select>
+
+    <label>Trạng thái thanh toán</label>
+    <select id="esTT">
+      <option value="Chưa thanh toán">🟠 Chưa thanh toán</option>
+      <option value="Đã thanh toán">💰 Đã thanh toán</option>
+      <option value="Đã hủy">✕ Đã hủy</option>
+    </select>
+
+    <div style="display:flex;gap:8px;margin-top:14px">
+      <button type="button" class="btn-soft" style="flex:1;justify-content:center;padding:12px" onclick="closeEditStatusModal()">Đóng</button>
+      <button type="button" id="btnSaveStatus" class="btn-primary" style="flex:2;margin:0;padding:12px" onclick="saveEditStatus()">💾 Lưu trạng thái</button>
+    </div>
+  </div>
+</div>
+
 <!-- MODAL XEM TRƯỚC & IN PHIẾU GIAO HÀNG (KHỔ A5) -->
 <div id="printOrderModal" class="modal-bg hidden" onclick="if(event.target===this) closePrintOrderModal()">
   <div class="modal" style="max-width:580px">
@@ -1154,7 +1233,9 @@
 
   let CURRENT_PIN = localStorage.getItem(STORAGE_PIN_KEY) || "";
   let PIN_BUFFER = "";
-  let ORDER_FILTER = "all";
+  let ORDER_FILTER = "waiting";
+  let PAY_FILTER = "all";
+  let LAST_STATUS_CHANGE = null;
   let PROD_FILTER = "all";
   let PHONE_STAT_MODE = "all";
   let LAST_RECEIPT_TEXT = "";
@@ -1526,7 +1607,8 @@
       document.getElementById("phiVanChuyen").value = hasAllFreeship ? 0 : getDefaultShip();
       document.getElementById("kmDacBiet").value = 0;
       recalc();
-      if (waitCount > 0) setFilter("waiting", document.getElementById("pillWait"));
+      setFilter("waiting", document.getElementById("pillWait"));
+      setPayFilter("all", document.getElementById("pillPayAll"));
       switchTab("orders");
       startAdminAutoSync();
     }
@@ -1539,12 +1621,14 @@
 
   function jumpToWaitingOrders() {
     switchTab("orders");
+    setPayFilter("all", document.getElementById("pillPayAll"));
     setFilter("waiting", document.getElementById("pillWait"));
   }
 
   function filterOrdersByPhone(sdt) {
     document.getElementById("searchOrder").value = sdt;
     switchTab("orders");
+    setPayFilter("all", document.getElementById("pillPayAll"));
     setFilter("all", document.getElementById("pillAll"));
     showToast("Đang xem các đơn của SĐT " + sdt);
   }
@@ -1822,6 +1906,15 @@
   }
 
   /* ==================== TAB ĐƠN HÀNG & DUYỆT ĐƠN ==================== */
+  function getEffectiveAdminPayStatus(o) {
+    const rawTT = String((o && o.trangThaiTT) || "Chưa thanh toán").trim();
+    const rawGiao = String((o && o.trangThaiGiao) || "Chờ duyệt").trim();
+    if (rawTT === "Đã hủy") return "Đã hủy";
+    if (rawTT === "Đã thanh toán") return "Đã thanh toán";
+    if (rawGiao === "Đã hủy") return "Đã hủy";
+    return "Chưa thanh toán";
+  }
+
   function setFilter(f, btn) {
     ORDER_FILTER = f;
     document.querySelectorAll("#filterPills .pill").forEach(p => p.classList.remove("active"));
@@ -1829,14 +1922,46 @@
     renderOrders();
   }
 
+  function setPayFilter(f, btn) {
+    PAY_FILTER = f;
+    document.querySelectorAll("#payFilterPills .pill").forEach(p => p.classList.remove("active"));
+    if (btn) btn.classList.add("active");
+    renderOrders();
+  }
+
+  function updateOrderFilterCounts() {
+    const all = APP.orders || [];
+    const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    setTxt("pillWaitCnt", all.filter(o => o.trangThaiGiao === "Chờ duyệt").length);
+    setTxt("pillAppCnt", all.filter(o => o.trangThaiGiao === "Đã duyệt" || o.trangThaiGiao === "Mới tạo").length);
+    setTxt("pillShipCnt", all.filter(o => o.trangThaiGiao === "Đang giao").length);
+    setTxt("pillDoneCnt", all.filter(o => o.trangThaiGiao === "Đã giao").length);
+    setTxt("pillCancelCnt", all.filter(o => o.trangThaiGiao === "Đã hủy").length);
+    setTxt("pillAllCnt", all.length);
+
+    setTxt("pillPayAllCnt", all.length);
+    setTxt("pillPayUnpaidCnt", all.filter(o => getEffectiveAdminPayStatus(o) === "Chưa thanh toán").length);
+    setTxt("pillPayPaidCnt", all.filter(o => getEffectiveAdminPayStatus(o) === "Đã thanh toán").length);
+    setTxt("pillPayCancelCnt", all.filter(o => getEffectiveAdminPayStatus(o) === "Đã hủy").length);
+  }
+
   function renderOrders() {
+    updateOrderFilterCounts();
     const kw = (document.getElementById("searchOrder").value || "").toLowerCase().trim();
     const list = APP.orders.filter(o => {
-      if (ORDER_FILTER === "waiting" && o.trangThaiGiao !== "Chờ duyệt") return false;
-      if (ORDER_FILTER === "pending" && !["Mới tạo", "Đã duyệt", "Đang giao"].includes(o.trangThaiGiao)) return false;
-      if (ORDER_FILTER === "unpaid" && (o.trangThaiTT === "Đã thanh toán" || o.trangThaiGiao === "Đã hủy" || o.trangThaiGiao === "Chờ duyệt")) return false;
-      if (ORDER_FILTER === "done" && o.trangThaiGiao !== "Đã giao") return false;
-      if (ORDER_FILTER === "canceled" && o.trangThaiGiao !== "Đã hủy") return false;
+      const g = o.trangThaiGiao || "Chờ duyệt";
+      const p = getEffectiveAdminPayStatus(o);
+
+      if (ORDER_FILTER === "waiting" && g !== "Chờ duyệt") return false;
+      if (ORDER_FILTER === "approved" && !(g === "Đã duyệt" || g === "Mới tạo")) return false;
+      if (ORDER_FILTER === "shipping" && g !== "Đang giao") return false;
+      if (ORDER_FILTER === "done" && g !== "Đã giao") return false;
+      if (ORDER_FILTER === "canceled" && g !== "Đã hủy") return false;
+
+      if (PAY_FILTER === "unpaid" && p !== "Chưa thanh toán") return false;
+      if (PAY_FILTER === "paid" && p !== "Đã thanh toán") return false;
+      if (PAY_FILTER === "canceled" && p !== "Đã hủy") return false;
+
       if (!kw) return true;
       const kwNum = kw.replace(/[^0-9]/g, "");
       const hay = (o.maDon + " " + o.tenKhach + " " + o.sdt + " " + o.diaChi + " " + o.loaiGao).toLowerCase();
@@ -1846,7 +1971,9 @@
     const box = document.getElementById("ordersList");
     if (!list.length) {
       box.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);padding:26px">' +
-        (ORDER_FILTER === "waiting" ? "🎉 Tuyệt vời! Không còn đơn nào đang Chờ duyệt." : "Không có đơn hàng nào khớp bộ lọc.") + '</div>';
+        (ORDER_FILTER === "waiting" && PAY_FILTER === "all" && !kw
+          ? "🎉 Tuyệt vời! Không còn đơn nào đang Chờ duyệt."
+          : "Không có đơn hàng nào khớp bộ lọc trạng thái / tìm kiếm hiện tại.") + '</div>';
       return;
     }
 
@@ -1854,8 +1981,9 @@
       const isWait = o.trangThaiGiao === "Chờ duyệt";
       const isCancel = o.trangThaiGiao === "Đã hủy";
       const isDone = o.trangThaiGiao === "Đã giao";
+      const payEff = getEffectiveAdminPayStatus(o);
       const gBadge = isWait ? "b-wait" : (isDone ? "b-done" : (o.trangThaiGiao === "Đang giao" ? "b-ship" : (isCancel ? "b-cancel" : "b-approved")));
-      const tBadge = o.trangThaiTT === "Đã thanh toán" ? "b-done" : "b-unpaid";
+      const tBadge = payEff === "Đã thanh toán" ? "b-done" : (payEff === "Đã hủy" ? "b-cancel" : "b-unpaid");
       const mapsUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(o.diaChi);
 
       let statusBtns = "";
@@ -1870,7 +1998,7 @@
         if (!isDone) {
           statusBtns += '<button class="btn-soft btn-green-soft" onclick="updateStatus(\'' + esc(o.maDon) + '\',\'Đã giao\',null)">✓ Đã giao</button>';
         }
-        if (o.trangThaiTT !== "Đã thanh toán") {
+        if (payEff !== "Đã thanh toán") {
           statusBtns += '<button class="btn-soft btn-green-soft" onclick="updateStatus(\'' + esc(o.maDon) + '\',null,\'Đã thanh toán\')">💰 Đã thu tiền</button>';
         }
         if (!isDone) {
@@ -1891,10 +2019,11 @@
         (o.ghiChu ? '<div style="font-size:12px;color:#64748b;margin-top:2px">📝 ' + esc(o.ghiChu) + '</div>' : '') +
         '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">' +
           '<span style="font-size:17px;font-weight:900;color:var(--green-dark)">' + vnd(o.thanhTien) + '</span>' +
-          '<div style="display:flex;gap:5px"><span class="badge ' + gBadge + '">' + esc(o.trangThaiGiao) + '</span><span class="badge ' + tBadge + '">' + esc(o.trangThaiTT) + '</span></div>' +
+          '<div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end"><span class="badge ' + gBadge + '">' + esc(o.trangThaiGiao) + '</span><span class="badge ' + tBadge + '">' + esc(payEff) + '</span></div>' +
         '</div>' +
         '<div class="order-actions">' +
           statusBtns +
+          '<button class="btn-soft btn-status-edit" onclick="openEditStatusModal(\'' + esc(o.maDon) + '\')">🔄 Sửa trạng thái</button>' +
           '<a class="btn-soft" href="tel:' + esc(o.sdt) + '">📞 Gọi</a>' +
           '<a class="btn-soft btn-blue-soft" href="' + mapsUrl + '" target="_blank">🗺️ Maps</a>' +
           '<a class="btn-soft" href="https://zalo.me/' + esc(o.sdt) + '" target="_blank">💬 Zalo</a>' +
@@ -1981,17 +2110,104 @@
     }
   }
 
-  function confirmCancel(maDon) {
-    if (confirm("Bạn chắc chắn muốn HỦY đơn hàng " + maDon + "?")) {
-      updateStatus(maDon, "Đã hủy", null);
+  function showUndoBar(info) {
+    LAST_STATUS_CHANGE = info;
+    const bar = document.getElementById("undoStatusBar");
+    const txt = document.getElementById("undoStatusText");
+    if (!bar || !txt) return;
+    const parts = [];
+    if (info.newGiao && info.newGiao !== info.prevGiao) parts.push(info.newGiao);
+    if (info.newTT && info.newTT !== info.prevTT) parts.push(info.newTT);
+    txt.innerHTML = 'Vừa đổi <b>' + esc(info.maDon) + '</b> → <b>' + esc(parts.join(" / ") || info.newGiao) + '</b>';
+    bar.classList.remove("hidden");
+  }
+
+  function dismissUndoBar() {
+    LAST_STATUS_CHANGE = null;
+    const bar = document.getElementById("undoStatusBar");
+    if (bar) bar.classList.add("hidden");
+  }
+
+  async function undoLastStatusChange() {
+    if (!LAST_STATUS_CHANGE) return;
+    const snap = LAST_STATUS_CHANGE;
+    const btn = document.getElementById("btnUndoStatus");
+    if (btn) { btn.disabled = true; btn.textContent = "Đang quay lại..."; }
+    try {
+      await updateStatus(snap.maDon, snap.prevGiao, snap.prevTT, { skipUndoRecord: true });
+      dismissUndoBar();
+      showToast("↩️ Đã khôi phục " + snap.maDon + " về: " + snap.prevGiao + " / " + snap.prevTT);
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = "↩️ Quay lại cũ"; }
     }
   }
 
-  async function updateStatus(maDon, giao, tt) {
+  function openEditStatusModal(maDon) {
+    const o = APP.orders.find(x => x.maDon === maDon);
+    if (!o) return;
+    document.getElementById("esMaDon").value = o.maDon;
+    document.getElementById("esMeta").textContent = o.maDon + " • " + o.tenKhach + " (" + o.sdt + ") • " + vnd(o.thanhTien);
+    const curGiao = (o.trangThaiGiao === "Mới tạo") ? "Đã duyệt" : (o.trangThaiGiao || "Chờ duyệt");
+    const curTT = getEffectiveAdminPayStatus(o);
+    document.getElementById("esGiao").value = curGiao;
+    document.getElementById("esTT").value = curTT;
+    document.getElementById("editStatusModal").classList.remove("hidden");
+  }
+
+  function closeEditStatusModal() {
+    document.getElementById("editStatusModal").classList.add("hidden");
+  }
+
+  function onEditStatusGiaoChange() {
+    const g = document.getElementById("esGiao").value;
+    const ttEl = document.getElementById("esTT");
+    if (g === "Đã hủy") {
+      ttEl.value = "Đã hủy";
+    } else if (ttEl.value === "Đã hủy") {
+      ttEl.value = "Chưa thanh toán";
+    }
+  }
+
+  async function saveEditStatus() {
+    const maDon = document.getElementById("esMaDon").value;
+    const nextGiao = document.getElementById("esGiao").value;
+    const nextTT = document.getElementById("esTT").value;
+    const btn = document.getElementById("btnSaveStatus");
+    btn.disabled = true;
+    btn.textContent = "Đang lưu...";
+    try {
+      await updateStatus(maDon, nextGiao, nextTT, { skipUndoRecord: false });
+      closeEditStatusModal();
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "💾 Lưu trạng thái";
+    }
+  }
+
+  function confirmCancel(maDon) {
+    if (confirm("Bạn chắc chắn muốn HỦY đơn hàng " + maDon + "? (Trạng thái đơn & thanh toán sẽ cùng chuyển sang Đã hủy)")) {
+      updateStatus(maDon, "Đã hủy", "Đã hủy");
+    }
+  }
+
+  async function updateStatus(maDon, giao, tt, opts) {
+    const skipUndo = !!(opts && opts.skipUndoRecord);
+    const existing = APP.orders.find(x => x.maDon === maDon);
+    const prevGiao = existing ? ((existing.trangThaiGiao === "Mới tạo") ? "Đã duyệt" : (existing.trangThaiGiao || "Chờ duyệt")) : "Chờ duyệt";
+    const prevTT = existing ? getEffectiveAdminPayStatus(existing) : "Chưa thanh toán";
+    const finalGiao = giao || prevGiao;
+    const finalTT = tt || (giao === "Đã hủy" ? "Đã hủy" : prevTT);
+
     showToast("Đang cập nhật " + maDon + "...");
     if (IS_DEMO) {
-      const o = APP.orders.find(x => x.maDon === maDon);
-      if (o) { if (giao) o.trangThaiGiao = giao; if (tt) o.trangThaiTT = tt; }
+      if (existing) {
+        if (giao) existing.trangThaiGiao = giao;
+        if (tt) existing.trangThaiTT = tt;
+        else if (giao === "Đã hủy") existing.trangThaiTT = "Đã hủy";
+      }
+      if (!skipUndo) {
+        showUndoBar({ maDon, prevGiao, prevTT, newGiao: finalGiao, newTT: finalTT });
+      }
       applyLoadedData();
       showToast("✓ Đã cập nhật (Demo)");
       return;
@@ -1999,7 +2215,10 @@
     try {
       const res = await apiPost("updateOrder", { maDon: maDon, trangThaiGiao: giao, trangThaiTT: tt });
       if (!res.ok) throw new Error(res.error);
-      showToast(giao === "Đã duyệt" ? "✅ Đã duyệt đơn " + maDon : "✓ Đã cập nhật lên Google Sheets");
+      if (!skipUndo) {
+        showUndoBar({ maDon, prevGiao, prevTT, newGiao: finalGiao, newTT: finalTT });
+      }
+      showToast(giao === "Đã duyệt" ? "✅ Đã duyệt đơn " + maDon : "✓ Đã cập nhật trạng thái lên Google Sheets");
       initApp(CURRENT_PIN);
     } catch (err) {
       alert("Lỗi cập nhật: " + err.message);
