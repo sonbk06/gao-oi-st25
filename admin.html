@@ -427,6 +427,93 @@
       border-radius: 50%; animation: spin 0.7s linear infinite; margin: 0 auto 10px;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ===== BÁO CÁO THEO KỲ & IN PHIẾU GIAO HÀNG (v3.0) ===== */
+    .rep-date-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .rep-date-row input[type="date"] { padding: 9px 10px; font-size: 14px; }
+    .rep-kpis {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px;
+    }
+    .rep-kpi {
+      background: #fffdf5; border: 1px solid #ead9a6; border-radius: 11px; padding: 9px 10px;
+    }
+    .rep-kpi-lbl { font-size: 11px; font-weight: 700; color: var(--muted); }
+    .rep-kpi-val { font-size: 16px; font-weight: 900; color: var(--green-dark); margin-top: 2px; }
+    .rep-prod-list {
+      background: #fffdf8; border: 1px solid #efe2bc; border-radius: 11px;
+      padding: 8px 11px; margin-bottom: 10px; font-size: 12.5px;
+    }
+    .rep-prod-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 5px 0; border-bottom: 1px dashed #efe2bc;
+    }
+    .rep-prod-row:last-child { border-bottom: none; }
+    .rep-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    .print-opt-bar {
+      display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; flex-wrap: wrap;
+    }
+    .print-preview-wrap {
+      background: #f5f3ec; border: 1.5px solid #dfd2aa; border-radius: 12px;
+      padding: 10px; max-height: 54vh; overflow-y: auto; text-align: left;
+      margin-bottom: 10px;
+    }
+    .slip-box {
+      background: #ffffff; color: #000000; margin: 0 auto;
+      border: 1px dashed #94a3b8; padding: 12px 13px; border-radius: 6px;
+      font-family: -apple-system, Arial, sans-serif; line-height: 1.45;
+    }
+    .slip-box.mode-k80 { max-width: 300px; font-size: 12.5px; }
+    .slip-box.mode-a5 { max-width: 100%; font-size: 13.5px; padding: 16px 18px; }
+    .slip-center { text-align: center; }
+    .slip-shop { font-size: 15px; font-weight: 900; letter-spacing: 0.2px; text-transform: uppercase; }
+    .slip-sub { font-size: 11px; color: #334155; }
+    .slip-title {
+      font-size: 15px; font-weight: 900; margin: 8px 0 4px; padding: 5px 0;
+      border-top: 1.5px dashed #1e293b; border-bottom: 1.5px dashed #1e293b;
+      text-align: center; letter-spacing: 0.5px;
+    }
+    .slip-sec { margin: 7px 0; }
+    .slip-table { width: 100%; border-collapse: collapse; margin: 6px 0; }
+    .slip-table th {
+      font-size: 11px; text-transform: uppercase; border-bottom: 1px solid #0f172a;
+      padding: 4px 2px; text-align: left;
+    }
+    .slip-table td { padding: 5px 2px; border-bottom: 1px dotted #94a3b8; vertical-align: top; }
+    .slip-gift-box {
+      border: 1.5px solid #0f172a; background: #f8fafc; border-radius: 6px;
+      padding: 6px 8px; margin: 7px 0; font-weight: 800; font-size: 12.5px;
+    }
+    .slip-sum-row { display: flex; justify-content: space-between; margin: 3px 0; }
+    .slip-cod-box {
+      margin: 8px 0 4px; padding: 8px; border: 2px solid #0f172a; border-radius: 6px;
+      text-align: center; font-weight: 900;
+    }
+    .slip-qr { text-align: center; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #64748b; }
+    .slip-qr img { width: 155px; max-width: 100%; display: block; margin: 4px auto; }
+    .slip-foot { text-align: center; font-size: 11px; margin-top: 8px; padding-top: 6px; border-top: 1px dashed #64748b; }
+
+    .report-print-doc {
+      background: #fff; color: #0f172a; font-family: -apple-system, Arial, sans-serif;
+      font-size: 12.5px; line-height: 1.45;
+    }
+    .report-print-doc h2 { margin: 0 0 4px; font-size: 18px; color: #1a4430; }
+    .report-print-doc table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 11.5px; }
+    .report-print-doc th, .report-print-doc td { border: 1px solid #cbd5e1; padding: 5px 6px; text-align: left; }
+    .report-print-doc th { background: #f1f5f9; font-weight: 800; }
+
+    #printArea { display: none; }
+    @media print {
+      @page { margin: 6mm; }
+      body { background: #fff !important; padding: 0 !important; margin: 0 !important; }
+      body > *:not(#printArea) { display: none !important; }
+      #printArea { display: block !important; width: 100% !important; }
+      #printArea .slip-box { border: none !important; padding: 0 !important; margin: 0 auto !important; }
+      #printArea.print-k80 { width: 72mm !important; margin: 0 auto !important; }
+      #printArea.print-k80 .slip-box { max-width: 72mm !important; font-size: 11.5px !important; }
+      #printArea.print-a5 .slip-box { max-width: 148mm !important; font-size: 13px !important; }
+      #printArea.print-report { width: 100% !important; }
+    }
   </style>
 </head>
 <body>
@@ -654,6 +741,36 @@
       </div>
     </div>
 
+    <div class="card" style="border-color:#9cd1b4;background:linear-gradient(180deg,#f5fbf7 0%,#ffffff 100%)">
+      <div class="sec-head">
+        <span class="sec-title">📅 Báo cáo chi tiết theo kỳ & Xuất file</span>
+      </div>
+      <div class="pills" id="reportRangePills" style="margin-bottom:8px">
+        <button type="button" class="pill" onclick="setReportPreset('today', this)">Hôm nay</button>
+        <button type="button" class="pill" onclick="setReportPreset('7d', this)">7 ngày</button>
+        <button type="button" class="pill active" onclick="setReportPreset('month', this)">Tháng này</button>
+        <button type="button" class="pill" onclick="setReportPreset('prevMonth', this)">Tháng trước</button>
+        <button type="button" class="pill" onclick="setReportPreset('all', this)">Tất cả</button>
+      </div>
+      <div class="rep-date-row">
+        <div>
+          <label style="margin:0 0 4px;font-size:11.5px">Từ ngày</label>
+          <input type="date" id="repFrom" onchange="onReportDateManual()">
+        </div>
+        <div>
+          <label style="margin:0 0 4px;font-size:11.5px">Đến ngày</label>
+          <input type="date" id="repTo" onchange="onReportDateManual()">
+        </div>
+      </div>
+      <div id="reportPeriodKpis" class="rep-kpis"></div>
+      <div id="reportProductBreakdown" class="rep-prod-list"></div>
+      <div class="rep-actions">
+        <button type="button" class="btn-soft btn-green-soft" style="justify-content:center;padding:10px" onclick="exportReportCsv()">📥 Xuất Excel (.csv)</button>
+        <button type="button" class="btn-soft btn-amber-soft" style="justify-content:center;padding:10px" onclick="printPeriodReport()">🖨️ In / Lưu PDF</button>
+      </div>
+      <div id="reportScopeNote" style="font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.4"></div>
+    </div>
+
     <div class="card">
       <div class="sec-head">
         <span class="sec-title">📱 Thống kê doanh thu theo SĐT</span>
@@ -760,8 +877,9 @@
       💬 Copy phiếu & Mở Zalo chị Phi (0899992978)
     </button>
     <div style="display:flex;gap:8px;margin-top:8px">
-      <button type="button" class="btn-soft btn-blue-soft" style="flex:1;justify-content:center;padding:10px" onclick="copyReceiptText()">📋 Copy phiếu</button>
-      <button type="button" class="btn-soft btn-green-soft" style="flex:1;justify-content:center;padding:10px" onclick="shareOrderInfo()">📤 Chia sẻ</button>
+      <button type="button" class="btn-soft btn-amber-soft" style="flex:1;justify-content:center;padding:10px" onclick="printCurrentModalOrder()">🖨️ In đơn</button>
+      <button type="button" class="btn-soft btn-blue-soft" style="flex:1;justify-content:center;padding:10px" onclick="copyReceiptText()">📋 Copy</button>
+      <button type="button" class="btn-soft btn-green-soft" style="flex:1;justify-content:center;padding:10px" onclick="shareOrderInfo()">📤 Gửi</button>
     </div>
     <button type="button" class="btn-primary" style="margin-top:10px;padding:13px" onclick="closeQrModal()">Đóng / Tiếp tục</button>
   </div>
@@ -813,13 +931,35 @@
   </div>
 </div>
 
+<!-- MODAL XEM TRƯỚC & IN PHIẾU GIAO HÀNG -->
+<div id="printOrderModal" class="modal-bg hidden" onclick="if(event.target===this) closePrintOrderModal()">
+  <div class="modal" style="max-width:480px">
+    <h2 style="margin:0 0 8px;font-size:18px;color:var(--green-dark)">🖨️ In Phiếu Giao Hàng</h2>
+    <div class="print-opt-bar">
+      <button type="button" id="btnFmtK80" class="pill active" onclick="setPrintFormat('k80')">🧾 Bill nhiệt 80mm (K80)</button>
+      <button type="button" id="btnFmtA5" class="pill" onclick="setPrintFormat('a5')">📄 Phiếu A5 / PDF</button>
+    </div>
+    <label style="display:inline-flex;align-items:center;gap:7px;margin:0 0 10px;font-size:13px;cursor:pointer">
+      <input type="checkbox" id="chkPrintQr" checked onchange="renderPrintPreview()" style="width:17px;height:17px;margin:0;padding:0;-webkit-appearance:checkbox;appearance:checkbox;accent-color:#286346">
+      <span>In kèm mã VietQR chuyển khoản TPBank</span>
+    </label>
+    <div id="printPreviewWrap" class="print-preview-wrap"></div>
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <button type="button" class="btn-soft" style="flex:1;justify-content:center;padding:12px" onclick="closePrintOrderModal()">Đóng</button>
+      <button type="button" id="btnExecPrint" class="btn-primary" style="flex:2;margin:0;padding:12px" onclick="executeOrderPrint()">🖨️ In ngay / Lưu PDF</button>
+    </div>
+  </div>
+</div>
+
+<div id="printArea"></div>
+
 <div class="bottom-nav">
   <button id="navOrders" class="nav-btn active" onclick="switchTab('orders')">
     <span class="ico">📋</span><span>Đơn Hàng</span>
     <span id="navWaitBadge" class="nav-badge hidden">0</span>
   </button>
   <button id="navOrder" class="nav-btn" onclick="switchTab('order')"><span class="ico">➕</span><span>Lên Đơn</span></button>
-  <button id="navStats" class="nav-btn" onclick="switchTab('stats')"><span class="ico">📊</span><span>Doanh Thu</span></button>
+  <button id="navStats" class="nav-btn" onclick="switchTab('stats')"><span class="ico">📊</span><span>Báo Cáo</span></button>
   <button id="navSettings" class="nav-btn" onclick="switchTab('settings')"><span class="ico">⚙️</span><span>Cửa Hàng</span></button>
 </div>
 
@@ -1504,6 +1644,7 @@
           '<a class="btn-soft btn-blue-soft" href="' + mapsUrl + '" target="_blank">🗺️ Maps</a>' +
           '<a class="btn-soft" href="https://zalo.me/' + esc(o.sdt) + '" target="_blank">💬 Zalo</a>' +
           (!isCancel ? '<button class="btn-soft" onclick="openEditOrderModal(\'' + esc(o.maDon) + '\')">✏️ Ship / KM ĐB</button>' : '') +
+          (!isCancel ? '<button class="btn-soft btn-green-soft" onclick="openPrintOrderModal(\'' + esc(o.maDon) + '\')">🖨️ In đơn</button>' : '') +
           '<button class="btn-soft btn-amber-soft" onclick="showOrderQr(\'' + esc(o.maDon) + '\')">📱 QR</button>' +
         '</div>' +
       '</div>';
@@ -1627,6 +1768,8 @@
     PHONE_STAT_MODE = mode;
     document.querySelectorAll("#phoneFilterPills .pill").forEach(p => p.classList.remove("active"));
     if (btn) btn.classList.add("active");
+    ensureReportDefaultDates();
+    renderPeriodReport();
     renderPhoneStats();
   }
 
@@ -1830,8 +1973,10 @@
   function closeImgModal() { document.getElementById("imgModal").classList.add("hidden"); }
 
   let _shouldResetForm = false;
+  let LAST_MODAL_ORDER_ID = "";
   function openQrModal(opts) {
     _shouldResetForm = !!opts.resetAfterClose;
+    LAST_MODAL_ORDER_ID = opts.maDon || "";
     LAST_RECEIPT_TEXT = opts.receiptText || "";
     const qrUrl = buildVietQrUrl(opts.amount, "Thanh toan " + opts.maDon);
     document.getElementById("modalIcon").textContent = opts.icon || "✅";
@@ -1896,6 +2041,384 @@
   document.addEventListener("click", function(e) {
     if (!e.target.closest(".phone-wrap")) document.getElementById("suggestBox").classList.add("hidden");
   });
+
+  /* ==================== IN PHIẾU GIAO HÀNG (K80 / A5-PDF) ==================== */
+  let _printingOrder = null;
+  let _printFormat = "k80";
+
+  function parseOrderItemsForPrint(o) {
+    if (isComboOrder(o)) {
+      const parts = String(o.loaiGao || "").split(/\s*\+\s*/).filter(Boolean);
+      return parts.map(part => {
+        const m = part.match(/^(.+?)\s*\(([^×x]+?)\s*[×x]\s*(\d+)\)\s*$/);
+        if (m) {
+          return { name: m[1].trim(), spec: m[2].trim(), qty: Number(m[3]) || 1 };
+        }
+        return { name: part.trim(), spec: "", qty: "" };
+      });
+    }
+    return [{ name: o.loaiGao || "", spec: o.donViTinh || "", qty: o.soLuong || 1, price: o.donGia || 0, sub: o.tamTinh || 0 }];
+  }
+
+  function buildOrderSlipHtml(o, fmt, includeQr) {
+    const shopName = APP.config.Ten_Cua_Hang || "GẠO ƠI! - ĐẠI LÝ GẠO ST25";
+    const addr = getShopAddr();
+    const zalo = getOwnerZalo();
+    const bankCfg = APP.config.Link_ZaloPay_Hoac_VietQR || "TPB-0899992978";
+    const accName = APP.config.Chu_Tai_Khoan || "NGUYEN THI YEN PHI";
+
+    const items = parseOrderItemsForPrint(o);
+    const isPaid = o.trangThaiTT === "Đã thanh toán";
+    const codAmt = isPaid ? 0 : (Number(o.thanhTien) || 0);
+    const tamTinh = Number(o.tamTinh) || Number(o.thanhTien) || 0;
+    const ship = Number(o.phiVanChuyen) || 0;
+    const gg = Number(o.giamGia) || 0;
+    const kmDb = Number(o.kmDacBiet) || 0;
+    const cleanNote = String(o.ghiChu || "").replace(/^\[Khách tự đặt\]\s*/i, "").trim();
+
+    const rowsHtml = items.map(it =>
+      '<tr>' +
+        '<td><b>' + esc(it.name) + '</b>' + (it.spec ? '<div style="font-size:11px;color:#475569">' + esc(it.spec) + '</div>' : '') + '</td>' +
+        '<td style="text-align:center;font-weight:800">' + (it.qty !== "" ? it.qty : "-") + '</td>' +
+        '<td style="text-align:right;font-weight:700">' + (it.sub ? vnd(it.sub) : "") + '</td>' +
+      '</tr>'
+    ).join("");
+
+    let qrSection = "";
+    if (includeQr && Number(o.thanhTien) > 0) {
+      const qrUrl = buildVietQrUrl(o.thanhTien, "Thanh toan " + o.maDon);
+      if (qrUrl) {
+        qrSection =
+          '<div class="slip-qr">' +
+            '<div style="font-size:11px;font-weight:800">QUÉT MÃ VIETQR THANH TOÁN</div>' +
+            '<img src="' + qrUrl + '" alt="VietQR">' +
+            '<div style="font-size:11px"><b>' + esc(bankCfg) + '</b> • ' + esc(accName) + '</div>' +
+          '</div>';
+      }
+    }
+
+    return '<div class="slip-box mode-' + fmt + '">' +
+      '<div class="slip-center">' +
+        '<div class="slip-shop">' + esc(shopName) + '</div>' +
+        '<div class="slip-sub">' + esc(addr) + '</div>' +
+        '<div class="slip-sub"><b>Hotline / Zalo: ' + esc(zalo) + '</b></div>' +
+      '</div>' +
+      '<div class="slip-title">PHIẾU GIAO HÀNG</div>' +
+      '<div class="slip-sec">' +
+        '<div><b>Mã đơn:</b> ' + esc(o.maDon) + '</div>' +
+        '<div><b>Ngày đặt:</b> ' + esc(o.ngayGio) + '</div>' +
+      '</div>' +
+      '<div class="slip-sec" style="border-top:1px dotted #94a3b8;padding-top:6px">' +
+        '<div><b>Khách nhận:</b> ' + esc(o.tenKhach) + '</div>' +
+        '<div><b>SĐT:</b> ' + esc(o.sdt) + '</div>' +
+        '<div><b>Địa chỉ:</b> ' + esc(o.diaChi) + '</div>' +
+        (cleanNote ? '<div><b>Ghi chú:</b> ' + esc(cleanNote) + '</div>' : '') +
+      '</div>' +
+      '<table class="slip-table">' +
+        '<thead><tr><th>Loại gạo ST25</th><th style="text-align:center">SL</th><th style="text-align:right">T.Tiền</th></tr></thead>' +
+        '<tbody>' + rowsHtml + '</tbody>' +
+      '</table>' +
+      (isComboOrder(o) ? '<div style="font-size:11.5px;text-align:right;font-weight:700;margin-top:2px">Tổng số lượng: ' + o.soLuong + ' bao</div>' : '') +
+      (o.quaTang && o.quaTang !== "Không"
+        ? '<div class="slip-gift-box">🎁 QUÀ TẶNG / ƯU ĐÃI KÈM:<br>' + esc(o.quaTang) + '</div>'
+        : '') +
+      '<div class="slip-sec" style="border-top:1px solid #0f172a;padding-top:6px">' +
+        '<div class="slip-sum-row"><span>Tạm tính:</span><b>' + vnd(tamTinh) + '</b></div>' +
+        '<div class="slip-sum-row"><span>Phí vận chuyển:</span><b>' + (ship > 0 ? ('+' + vnd(ship)) : 'Miễn phí (0 ₫)') + '</b></div>' +
+        (gg > 0 ? '<div class="slip-sum-row"><span>Giảm giá KM:</span><b>-' + vnd(gg) + '</b></div>' : '') +
+        (kmDb > 0 ? '<div class="slip-sum-row"><span>KM đặc biệt:</span><b>-' + vnd(kmDb) + '</b></div>' : '') +
+        '<div class="slip-sum-row" style="font-size:14.5px;margin-top:4px"><span><b>TỔNG ĐƠN:</b></span><b>' + vnd(o.thanhTien) + '</b></div>' +
+      '</div>' +
+      '<div class="slip-cod-box">' +
+        (isPaid
+          ? '<div style="font-size:12px">TRẠNG THÁI: ĐÃ THANH TOÁN</div><div style="font-size:16px">THU COD: 0 ₫</div>'
+          : '<div style="font-size:11.5px">SỐ TIỀN CẦN THU KHI GIAO (COD)</div><div style="font-size:19px">' + vnd(codAmt) + '</div>') +
+      '</div>' +
+      qrSection +
+      '<div class="slip-foot">Cảm ơn quý khách đã ủng hộ Gạo Ơi!<br>Hết gạo kiếm em • ST25 nguyên chất không pha trộn</div>' +
+    '</div>';
+  }
+
+  function openPrintOrderModal(maDon) {
+    const o = APP.orders.find(x => x.maDon === maDon);
+    if (!o) { showToast("Không tìm thấy đơn hàng để in!"); return; }
+    _printingOrder = o;
+    document.getElementById("chkPrintQr").checked = (o.trangThaiTT !== "Đã thanh toán");
+    renderPrintPreview();
+    document.getElementById("printOrderModal").classList.remove("hidden");
+  }
+
+  function printCurrentModalOrder() {
+    if (!LAST_MODAL_ORDER_ID) return;
+    closeQrModal();
+    openPrintOrderModal(LAST_MODAL_ORDER_ID);
+  }
+
+  function closePrintOrderModal() {
+    document.getElementById("printOrderModal").classList.add("hidden");
+  }
+
+  function setPrintFormat(fmt) {
+    _printFormat = fmt;
+    document.getElementById("btnFmtK80").classList.toggle("active", fmt === "k80");
+    document.getElementById("btnFmtA5").classList.toggle("active", fmt === "a5");
+    renderPrintPreview();
+  }
+
+  function renderPrintPreview() {
+    if (!_printingOrder) return;
+    const includeQr = document.getElementById("chkPrintQr").checked;
+    document.getElementById("printPreviewWrap").innerHTML = buildOrderSlipHtml(_printingOrder, _printFormat, includeQr);
+  }
+
+  function triggerPrintArea(htmlContent, modeClass) {
+    const area = document.getElementById("printArea");
+    area.className = modeClass;
+    area.innerHTML = htmlContent;
+    const imgs = Array.from(area.querySelectorAll("img"));
+    const waitImgs = imgs.map(img => new Promise(resolve => {
+      if (img.complete) return resolve();
+      img.onload = resolve;
+      img.onerror = resolve;
+      setTimeout(resolve, 2500);
+    }));
+    Promise.all(waitImgs).then(() => {
+      setTimeout(() => { window.print(); }, 120);
+    });
+  }
+
+  function executeOrderPrint() {
+    if (!_printingOrder) return;
+    const includeQr = document.getElementById("chkPrintQr").checked;
+    const htmlSlip = buildOrderSlipHtml(_printingOrder, _printFormat, includeQr);
+    triggerPrintArea(htmlSlip, _printFormat === "k80" ? "print-k80" : "print-a5");
+  }
+
+  /* ==================== BÁO CÁO CHI TIẾT THEO KỲ & XUẤT EXCEL / IN PDF ==================== */
+  let _reportDatesInited = false;
+
+  function toIsoDateLocal(d) {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return y + "-" + m + "-" + day;
+  }
+
+  function parseOrderDateIso(ngayGioStr) {
+    const s = String(ngayGioStr || "").trim();
+    let m = s.match(/^(\d{2})\/(\d{2})\/(\d{4})/);
+    if (m) return m[3] + "-" + m[2] + "-" + m[1];
+    m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (m) return m[1] + "-" + m[2] + "-" + m[3];
+    return "";
+  }
+
+  function calcOrderKgClient(o) {
+    if (isComboOrder(o)) {
+      const re = /(\d+(?:\.\d+)?)\s*kg[^+]*?[×x]\s*(\d+)/gi;
+      let match, sum = 0;
+      const txt = String(o.loaiGao || "");
+      while ((match = re.exec(txt)) !== null) {
+        sum += (Number(match[1]) || 0) * (Number(match[2]) || 0);
+      }
+      if (sum > 0) return sum;
+    }
+    const m = String(o.donViTinh || o.maGao || "").match(/(\d+(?:\.\d+)?)\s*kg/i);
+    const unitKg = m ? (Number(m[1]) || 0) : 0;
+    return unitKg * (Number(o.soLuong) || 0);
+  }
+
+  function ensureReportDefaultDates() {
+    if (_reportDatesInited) return;
+    _reportDatesInited = true;
+    const now = new Date();
+    const firstOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+    document.getElementById("repFrom").value = toIsoDateLocal(firstOfMonth);
+    document.getElementById("repTo").value = toIsoDateLocal(now);
+  }
+
+  function setReportPreset(preset, btn) {
+    document.querySelectorAll("#reportRangePills .pill").forEach(p => p.classList.remove("active"));
+    if (btn) btn.classList.add("active");
+    const now = new Date();
+    let fromVal = "", toVal = toIsoDateLocal(now);
+    if (preset === "today") {
+      fromVal = toIsoDateLocal(now);
+    } else if (preset === "7d") {
+      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6);
+      fromVal = toIsoDateLocal(d);
+    } else if (preset === "month") {
+      fromVal = toIsoDateLocal(new Date(now.getFullYear(), now.getMonth(), 1));
+    } else if (preset === "prevMonth") {
+      const d1 = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+      const d2 = new Date(now.getFullYear(), now.getMonth(), 0);
+      fromVal = toIsoDateLocal(d1);
+      toVal = toIsoDateLocal(d2);
+    } else if (preset === "all") {
+      fromVal = "";
+      toVal = "";
+    }
+    document.getElementById("repFrom").value = fromVal;
+    document.getElementById("repTo").value = toVal;
+    renderPeriodReport();
+  }
+
+  function onReportDateManual() {
+    document.querySelectorAll("#reportRangePills .pill").forEach(p => p.classList.remove("active"));
+    renderPeriodReport();
+  }
+
+  function getFilteredReportData() {
+    const fromVal = document.getElementById("repFrom").value || "";
+    const toVal = document.getElementById("repTo").value || "";
+    const orders = APP.orders.filter(o => {
+      if (o.trangThaiGiao === "Chờ duyệt" || o.trangThaiGiao === "Đã hủy") return false;
+      const iso = parseOrderDateIso(o.ngayGio);
+      if (fromVal && iso && iso < fromVal) return false;
+      if (toVal && iso && iso > toVal) return false;
+      return true;
+    });
+
+    let revenue = 0, paidAmt = 0, unpaidAmt = 0, totalKg = 0, totalShip = 0, totalDiscount = 0;
+    const byType = {};
+
+    orders.forEach(o => {
+      const tt = Number(o.thanhTien) || 0;
+      const kg = calcOrderKgClient(o);
+      revenue += tt;
+      totalKg += kg;
+      totalShip += Number(o.phiVanChuyen) || 0;
+      totalDiscount += (Number(o.giamGia) || 0) + (Number(o.kmDacBiet) || 0);
+      if (o.trangThaiTT === "Đã thanh toán") paidAmt += tt;
+      else unpaidAmt += tt;
+
+      const parsedItems = parseOrderItemsForPrint(o);
+      parsedItems.forEach(it => {
+        const key = it.name || "Khác";
+        const mKg = String(it.spec || "").match(/(\d+(?:\.\d+)?)\s*kg/i);
+        const itemKg = (mKg ? Number(mKg[1]) : 0) * (Number(it.qty) || 0);
+        if (!byType[key]) byType[key] = { name: key, bags: 0, kg: 0 };
+        byType[key].bags += Number(it.qty) || 0;
+        byType[key].kg += itemKg;
+      });
+    });
+
+    const prodRows = Object.values(byType).sort((a, b) => b.kg - a.kg);
+    return { fromVal, toVal, orders, revenue, paidAmt, unpaidAmt, totalKg, totalShip, totalDiscount, prodRows };
+  }
+
+  function renderPeriodReport() {
+    const r = getFilteredReportData();
+    document.getElementById("reportPeriodKpis").innerHTML =
+      '<div class="rep-kpi"><div class="rep-kpi-lbl">Doanh thu trong kỳ</div><div class="rep-kpi-val">' + vnd(r.revenue) + '</div></div>' +
+      '<div class="rep-kpi"><div class="rep-kpi-lbl">Đơn duyệt / Sản lượng</div><div class="rep-kpi-val">' + r.orders.length + ' đơn · ' + r.totalKg + 'kg</div></div>' +
+      '<div class="rep-kpi"><div class="rep-kpi-lbl">Đã thu tiền</div><div class="rep-kpi-val" style="color:#15803d">' + vnd(r.paidAmt) + '</div></div>' +
+      '<div class="rep-kpi"><div class="rep-kpi-lbl">Còn công nợ</div><div class="rep-kpi-val" style="color:' + (r.unpaidAmt > 0 ? '#c2410c' : '#15803d') + '">' + vnd(r.unpaidAmt) + '</div></div>';
+
+    const pBox = document.getElementById("reportProductBreakdown");
+    if (!r.prodRows.length) {
+      pBox.innerHTML = '<div style="color:var(--muted);text-align:center;padding:4px 0">Chưa có đơn hàng đã duyệt nào trong khoảng thời gian này.</div>';
+    } else {
+      pBox.innerHTML =
+        '<div style="font-size:11.5px;font-weight:800;color:var(--green);margin-bottom:4px">SẢN LƯỢNG XUẤT KHO TRONG KỲ</div>' +
+        r.prodRows.map(p =>
+          '<div class="rep-prod-row">' +
+            '<span><b>' + esc(p.name) + '</b></span>' +
+            '<span><b>' + p.bags + ' bao</b>' + (p.kg > 0 ? (' (' + p.kg + ' kg)') : '') + '</span>' +
+          '</div>'
+        ).join("") +
+        '<div class="rep-prod-row" style="color:var(--muted);font-size:11.5px">' +
+          '<span>Tổng ship thu: <b>' + vnd(r.totalShip) + '</b></span>' +
+          '<span>Tổng giảm giá: <b>-' + vnd(r.totalDiscount) + '</b></span>' +
+        '</div>';
+    }
+
+    const noteEl = document.getElementById("reportScopeNote");
+    noteEl.textContent = APP.orders.length >= 150
+      ? "Lưu ý: App tải 150 đơn gần nhất. Để xem toàn bộ dữ liệu cả năm, mở trực tiếp Google Sheets."
+      : "Chỉ tính các đơn đã duyệt / đang giao / đã giao (không tính đơn Chờ duyệt và Đã hủy).";
+  }
+
+  function csvCell(v) {
+    const s = String(v === undefined || v === null ? "" : v).replace(/"/g, '""');
+    return '"' + s + '"';
+  }
+
+  function exportReportCsv() {
+    const r = getFilteredReportData();
+    if (!r.orders.length) {
+      showToast("⚠️ Không có đơn hàng nào trong kỳ để xuất!");
+      return;
+    }
+    const headers = [
+      "Mã đơn", "Ngày giờ", "SĐT", "Tên khách", "Địa chỉ",
+      "Chi tiết gạo", "Tổng SL (bao)", "Tổng Kg", "Tạm tính", "Phí ship",
+      "Giảm giá CT", "KM đặc biệt", "Quà tặng / Ưu đãi", "Thành tiền",
+      "Hình thức TT", "Trạng thái giao", "Trạng thái TT", "Ghi chú"
+    ];
+    const rows = [headers.map(csvCell).join(",")];
+    r.orders.forEach(o => {
+      rows.push([
+        o.maDon, o.ngayGio, "'" + o.sdt, o.tenKhach, o.diaChi,
+        formatOrderItemsText(o), o.soLuong, calcOrderKgClient(o), o.tamTinh, o.phiVanChuyen,
+        o.giamGia, o.kmDacBiet, o.quaTang, o.thanhTien,
+        o.hinhThucTT, o.trangThaiGiao, o.trangThaiTT, o.ghiChu
+      ].map(csvCell).join(","));
+    });
+    const bom = "\uFEFF";
+    const blob = new Blob([bom + rows.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    const suffix = (r.fromVal || "tatca") + (r.toVal ? ("_den_" + r.toVal) : "");
+    a.href = url;
+    a.download = "Bao_Cao_Gao_Oi_" + suffix + ".csv";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast("✓ Đã tải file báo cáo Excel (.csv)!");
+  }
+
+  function printPeriodReport() {
+    const r = getFilteredReportData();
+    const periodLabel = (r.fromVal || r.toVal)
+      ? ("Từ " + (r.fromVal || "đầu") + " đến " + (r.toVal || "hiện tại"))
+      : "Tất cả đơn gần đây";
+    const rowsHtml = r.orders.map((o, idx) =>
+      '<tr>' +
+        '<td style="text-align:center">' + (idx + 1) + '</td>' +
+        '<td><b>' + esc(o.maDon) + '</b><br>' + esc(o.ngayGio) + '</td>' +
+        '<td><b>' + esc(o.tenKhach) + '</b><br>' + esc(o.sdt) + '</td>' +
+        '<td>' + esc(formatOrderItemsText(o)) + (o.quaTang && o.quaTang !== "Không" ? '<br><i>🎁 ' + esc(o.quaTang) + '</i>' : '') + '</td>' +
+        '<td style="text-align:right"><b>' + vnd(o.thanhTien) + '</b></td>' +
+        '<td>' + esc(o.trangThaiGiao) + '<br>' + esc(o.trangThaiTT) + '</td>' +
+      '</tr>'
+    ).join("");
+
+    const prodHtml = r.prodRows.map(p =>
+      '<span><b>' + esc(p.name) + ':</b> ' + p.bags + ' bao (' + p.kg + ' kg)</span>'
+    ).join(" &nbsp;|&nbsp; ");
+
+    const docHtml =
+      '<div class="report-print-doc">' +
+        '<h2>BÁO CÁO BÁN HÀNG — ' + esc(APP.config.Ten_Cua_Hang || "GẠO ƠI! ST25") + '</h2>' +
+        '<div style="color:#475569;margin-bottom:8px">Kỳ báo cáo: <b>' + esc(periodLabel) + '</b> • Ngày in: ' + new Date().toLocaleString("vi-VN") + '</div>' +
+        '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px">' +
+          '<div style="border:1px solid #cbd5e1;padding:7px;border-radius:6px"><div style="font-size:10.5px;color:#64748b">DOANH THU</div><b style="font-size:14px">' + vnd(r.revenue) + '</b></div>' +
+          '<div style="border:1px solid #cbd5e1;padding:7px;border-radius:6px"><div style="font-size:10.5px;color:#64748b">SỐ ĐƠN / KG</div><b style="font-size:14px">' + r.orders.length + ' đơn (' + r.totalKg + 'kg)</b></div>' +
+          '<div style="border:1px solid #cbd5e1;padding:7px;border-radius:6px"><div style="font-size:10.5px;color:#64748b">ĐÃ THU TIỀN</div><b style="font-size:14px">' + vnd(r.paidAmt) + '</b></div>' +
+          '<div style="border:1px solid #cbd5e1;padding:7px;border-radius:6px"><div style="font-size:10.5px;color:#64748b">CÔNG NỢ</div><b style="font-size:14px">' + vnd(r.unpaidAmt) + '</b></div>' +
+        '</div>' +
+        (prodHtml ? '<div style="margin-bottom:8px;padding:6px 8px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px"><b>Sản lượng theo loại:</b> ' + prodHtml + '</div>' : '') +
+        '<table>' +
+          '<thead><tr><th>#</th><th>Mã / Ngày</th><th>Khách hàng</th><th>Chi tiết gạo & Quà tặng</th><th style="text-align:right">Thành tiền</th><th>Trạng thái</th></tr></thead>' +
+          '<tbody>' + (rowsHtml || '<tr><td colspan="6" style="text-align:center">Không có đơn hàng trong kỳ.</td></tr>') + '</tbody>' +
+        '</table>' +
+      '</div>';
+
+    triggerPrintArea(docHtml, "print-report");
+  }
+
   window.addEventListener("load", () => initApp());
 </script>
 </body>
