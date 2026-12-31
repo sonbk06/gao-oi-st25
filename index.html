@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="app-version" content="4.1">
+  <meta name="app-version" content="4.2">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
@@ -349,7 +349,7 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* ===== PHIẾU XÁC NHẬN ĐƠN HÀNG KHỔ A5 (CHẾ ĐỘ KHÁCH - v3.4) ===== */
+    /* ===== PHIẾU XÁC NHẬN ĐƠN HÀNG (CHẾ ĐỘ KHÁCH) ===== */
     .print-preview-wrap {
       background: #f5f3ec; border: 1.5px solid #dfd2aa; border-radius: 12px;
       padding: 10px; max-height: 58vh; overflow-y: auto; text-align: left;
@@ -735,7 +735,7 @@
           <div id="lblGiftBox" class="sum-gift hidden"></div>
           <div class="sum-total"><span>TỔNG THANH TOÁN:</span><span id="lblThanhTien">0 ₫</span></div>
           <button type="button" id="btnPreviewDraft" class="btn-soft btn-green-soft hidden" style="width:100%;justify-content:center;margin-top:10px;padding:9px" onclick="openDraftPrintModal()">
-            🧾 Xem phiếu xác nhận đơn hàng (A5)
+            🧾 Xem phiếu xác nhận đơn hàng
           </button>
         </div>
 
@@ -891,7 +891,7 @@
     </div>
 
     <div style="text-align:center;padding:6px 0 10px">
-      <a href="admin.html" style="font-size:12px;color:#8c8266;text-decoration:none">🔒 Quản trị cửa hàng (Dành cho chủ shop) • v4.1</a>
+      <a href="admin.html" style="font-size:12px;color:#8c8266;text-decoration:none">🔒 Quản trị cửa hàng (Dành cho chủ shop) • v4.2</a>
     </div>
   </div>
 </div>
@@ -931,7 +931,7 @@
     </div>
 
     <button type="button" class="btn-soft btn-green-soft" style="width:100%;justify-content:center;padding:11px;margin-top:10px;font-size:14px" onclick="openLastOrderPrintModal()">
-      🧾 Xem lại phiếu đơn hàng (A5)
+      🧾 Xem lại phiếu đơn hàng
     </button>
     <button type="button" class="btn-zalo" style="margin-top:8px" onclick="copyAndOpenOwnerZalo()">
       💬 Nhắn Zalo chị Phi xác nhận nhanh
@@ -940,10 +940,10 @@
   </div>
 </div>
 
-<!-- MODAL XEM PHIẾU ĐƠN HÀNG KHỔ A5 -->
+<!-- MODAL XEM PHIẾU ĐƠN HÀNG -->
 <div id="printOrderModal" class="modal-bg hidden" onclick="if(event.target===this) closePrintOrderModal()">
   <div class="modal" style="max-width:540px">
-    <h2 id="slipModalTitle" style="margin:0 0 8px;font-size:18px;color:var(--green-dark)">🧾 Phiếu Xác Nhận Đơn Hàng (A5)</h2>
+    <h2 id="slipModalTitle" style="margin:0 0 8px;font-size:18px;color:var(--green-dark)">🧾 Phiếu Xác Nhận Đơn Hàng</h2>
     <div id="printPreviewWrap" class="print-preview-wrap"></div>
     <div style="display:flex;gap:8px;margin-top:8px">
       <button type="button" class="btn-soft" style="flex:1;justify-content:center;padding:12px" onclick="closePrintOrderModal()">Đóng</button>
@@ -994,7 +994,7 @@
 <div id="toast" class="toast hidden"></div>
 
 <script>
-  const APP_BUILD_ID = "4.1";
+  const APP_BUILD_ID = "4.2";
   let WEB_APP_URL = (window.GAO_OI_WEB_APP_URL || "").trim();
   let IS_DEMO = !WEB_APP_URL || WEB_APP_URL.indexOf("http") !== 0;
   let LAST_UPDATE_CHECK_TS = 0;
@@ -2265,6 +2265,7 @@
     const obj = {
       fromServer: true,
       maDon: o.maDon,
+      items: (Array.isArray(o.items) && o.items.length > 0) ? o.items : undefined,
       ngayGio: o.ngayGio,
       sdt: o.sdt,
       tenKhach: o.tenKhach,
@@ -2702,7 +2703,7 @@
   }
 
 
-  /* ==================== XEM PHIẾU ĐƠN HÀNG KHỔ A5 (CHẾ ĐỘ KHÁCH) ==================== */
+  /* ==================== XEM PHIẾU ĐƠN HÀNG (CHẾ ĐỘ KHÁCH) ==================== */
   let _previewOrder = null;
 
   function lookupCustProductPrice(name, spec, code) {
@@ -2905,8 +2906,8 @@
     _previewOrder = orderObj;
     const isDraft = !!(orderObj && orderObj.isDraft);
     document.getElementById("slipModalTitle").textContent = isDraft
-      ? "🧾 Kiểm Tra Phiếu Đơn Hàng (A5)"
-      : "🧾 Phiếu Đơn Hàng (A5)";
+      ? "🧾 Kiểm Tra Phiếu Đơn Hàng"
+      : "🧾 Phiếu Đơn Hàng";
     const btn = document.getElementById("btnSlipPrimary");
     if (isDraft) {
       btn.textContent = "GỬI ĐƠN ĐẶT GẠO NGAY";

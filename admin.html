@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="app-version" content="4.1">
+  <meta name="app-version" content="4.2">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
@@ -553,7 +553,7 @@
       padding: 10px; max-height: 60vh; overflow-y: auto; text-align: left;
       margin-bottom: 10px;
     }
-    /* ===== PHIẾU GIAO HÀNG A5 CÂN ĐỐI (v3.6) ===== */
+    /* ===== PHIẾU GIAO HÀNG CÂN ĐỐI (IN A4 / A5 LINH HOẠT) ===== */
     .slip-a5 {
       background: #ffffff; color: #0f172a; margin: 0 auto; width: 100%;
       border: 1px solid #cbd5e1; border-radius: 8px;
@@ -740,10 +740,10 @@
       body { background: #fff !important; padding: 0 !important; margin: 0 !important; }
       body > *:not(#printArea) { display: none !important; }
       #printArea { display: block !important; width: 100% !important; }
-      #printArea.print-a5 { width: 100% !important; max-width: 136mm !important; margin: 0 auto !important; }
+      #printArea.print-a5 { width: 100% !important; max-width: 185mm !important; margin: 0 auto !important; }
       #printArea.print-a5 .slip-a5 {
         border: none !important; box-shadow: none !important; border-radius: 0 !important;
-        padding: 0 !important; font-size: 8.3pt !important; line-height: 1.24 !important;
+        padding: 0 !important; font-size: 9.2pt !important; line-height: 1.3 !important;
       }
       #printArea.print-a5 .slip-a5-head { padding-bottom: 3px !important; }
       #printArea.print-a5 .slip-a5-td-logo { width: 25mm !important; }
@@ -1028,7 +1028,7 @@
   <!-- TAB KHO: NHẬP HÀNG & KIỂM TRA NHẬP - XUẤT - TỒN KHO (v4.0) -->
   <div id="tabInventory" class="hidden">
     <div id="invBackendNotice" class="inv-notice-amber hidden">
-      ⚠️ <b>Lưu ý:</b> Google Apps Script đang chạy bản cũ chưa có API lưu kho (<code>Code_gs_v40.txt</code>). Hiện tại hệ thống vẫn tính sẵn số lượng <b>Xuất kho</b> từ đơn hàng — hãy dán <b>Code_gs_v40.txt</b> và Deploy <i>Phiên bản mới</i> để lưu phiếu Nhập kho vào tab <code>Nhap_Kho</code>.
+      ⚠️ <b>Lưu ý:</b> Google Apps Script đang chạy bản cũ chưa có API lưu kho (<code>Code_gs_v42.txt</code>). Hiện tại hệ thống vẫn tính sẵn số lượng <b>Xuất kho</b> từ đơn hàng — hãy dán <b>Code_gs_v42.txt</b> và Deploy <i>Phiên bản mới</i> để lưu phiếu Nhập kho vào tab <code>Nhap_Kho</code>.
     </div>
 
     <div id="invNegAlertCard" class="inv-neg-card hidden">
@@ -1153,8 +1153,9 @@
         <button type="button" class="btn-soft btn-green-soft" style="justify-content:center;padding:10px" onclick="exportInventoryCsv()">📥 Xuất Excel NXT</button>
         <button type="button" class="btn-soft btn-amber-soft" style="justify-content:center;padding:10px" onclick="printInventoryReport()">🖨️ In / Lưu PDF</button>
       </div>
+      <div id="invGiftPeriodNote" class="hidden" style="margin-top:8px;padding:7px 10px;border-radius:9px;background:#eef8f2;border:1px solid #9cd1b4;font-size:12px;font-weight:700;color:#14532d"></div>
       <div style="font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.4">
-        * <b>Xuất kho</b> tự động trừ từ các đơn đã duyệt / đang giao / đã giao (không tính đơn Chờ duyệt &amp; Đã hủy). <b>Tồn HT</b> là tồn kho thực tế tính đến hiện tại.
+        * <b>Xuất kho</b> tự động trừ chính xác từng mặt hàng từ tab <code>Chi_Tiet_Don_Hang</code> của các đơn đã duyệt / đang giao / đã giao (không tính Chờ duyệt &amp; Đã hủy). <b>Tồn HT</b> là tồn kho thực tế tính đến hiện tại.
       </div>
     </div>
 
@@ -1304,7 +1305,7 @@
       <button class="btn-soft btn-reject" style="width:100%;justify-content:center;padding:11px" onclick="lockApp()">
         🔒 Khóa ứng dụng / Đổi phiên PIN
       </button>
-      <div style="text-align:center;font-size:11.5px;color:#8c8266;margin-top:10px">Gạo Ơi! Admin • Phiên bản v4.1 (Tự cập nhật &amp; Quản lý Kho)</div>
+      <div style="text-align:center;font-size:11.5px;color:#8c8266;margin-top:10px">Gạo Ơi! Admin • Phiên bản v4.2 (Chi tiết đơn &amp; Quản lý Kho)</div>
     </div>
   </div>
 </div>
@@ -1425,10 +1426,10 @@
   </div>
 </div>
 
-<!-- MODAL XEM TRƯỚC & IN PHIẾU GIAO HÀNG (KHỔ A5) -->
+<!-- MODAL XEM TRƯỚC & IN PHIẾU GIAO HÀNG -->
 <div id="printOrderModal" class="modal-bg hidden" onclick="if(event.target===this) closePrintOrderModal()">
   <div class="modal" style="max-width:580px">
-    <h2 style="margin:0 0 6px;font-size:18px;color:var(--green-dark)">🖨️ In Phiếu Giao Hàng (Khổ A5)</h2>
+    <h2 style="margin:0 0 6px;font-size:18px;color:var(--green-dark)">🖨️ In Phiếu Giao Hàng</h2>
     <div style="font-size:12px;color:var(--muted);margin-bottom:8px">Góc trên phải tự động gắn mã QR link đặt gạo cho khách quét đặt lại lần sau</div>
     <label style="display:inline-flex;align-items:center;gap:7px;margin:0 0 10px;font-size:13px;cursor:pointer">
       <input type="checkbox" id="chkPrintQr" checked onchange="renderPrintPreview()" style="width:17px;height:17px;margin:0;padding:0;-webkit-appearance:checkbox;appearance:checkbox;accent-color:#286346">
@@ -1437,7 +1438,7 @@
     <div id="printPreviewWrap" class="print-preview-wrap"></div>
     <div style="display:flex;gap:8px;margin-top:8px">
       <button type="button" class="btn-soft" style="flex:1;justify-content:center;padding:12px" onclick="closePrintOrderModal()">Đóng</button>
-      <button type="button" id="btnExecPrint" class="btn-primary" style="flex:2;margin:0;padding:12px" onclick="executeOrderPrint()">🖨️ In phiếu A5 / Lưu PDF</button>
+      <button type="button" id="btnExecPrint" class="btn-primary" style="flex:2;margin:0;padding:12px" onclick="executeOrderPrint()">🖨️ In phiếu / Lưu PDF</button>
     </div>
   </div>
 </div>
@@ -1461,7 +1462,7 @@
 <div id="toast" class="toast hidden"></div>
 
 <script>
-  const APP_BUILD_ID = "4.1";
+  const APP_BUILD_ID = "4.2";
   let WEB_APP_URL = (window.GAO_OI_WEB_APP_URL || "").trim();
   let IS_DEMO = !WEB_APP_URL || WEB_APP_URL.indexOf("http") !== 0;
   let LAST_UPDATE_CHECK_TS = 0;
@@ -2781,7 +2782,7 @@
     if (!e.target.closest(".phone-wrap")) document.getElementById("suggestBox").classList.add("hidden");
   });
 
-  /* ==================== IN PHIẾU GIAO HÀNG KHỔ A5 (KÈM QR ĐẶT HÀNG KHÁCH) ==================== */
+  /* ==================== IN PHIẾU GIAO HÀNG (KÈM QR ĐẶT HÀNG KHÁCH) ==================== */
   let _printingOrder = null;
 
   function buildCustomerOrderQrUrl() {
@@ -3040,8 +3041,8 @@
       document.head.appendChild(st);
     }
     st.textContent = isA5
-      ? "@page { size: A5 portrait; margin: 6mm; }"
-      : "@page { size: A4 portrait; margin: 10mm; }";
+      ? "@page { margin: 8mm; }"
+      : "@page { margin: 10mm; }";
   }
 
   function triggerPrintArea(htmlContent, modeClass) {
@@ -3088,6 +3089,13 @@
   }
 
   function calcOrderKgClient(o) {
+    if (Array.isArray(o.items) && o.items.length > 0) {
+      return o.items.reduce((s, it) => {
+        if (Number(it.kg) > 0) return s + Number(it.kg);
+        const m = String(it.spec || it.maGao || "").match(/(\d+(?:\.\d+)?)\s*kg/i);
+        return s + (m ? Number(m[1]) : 0) * (Number(it.qty) || 0);
+      }, 0);
+    }
     if (isComboOrder(o)) {
       const re = /(\d+(?:\.\d+)?)\s*kg[^+]*?[×x]\s*(\d+)/gi;
       let match, sum = 0;
@@ -3679,6 +3687,20 @@
       '</tr>';
     }
 
+    // 5b. Thống kê gạo tặng khuyến mãi trong kỳ (từ Chi_Tiet_Don_Hang)
+    const giftEl = document.getElementById("invGiftPeriodNote");
+    if (giftEl) {
+      const gifts = Array.isArray(APP.giftOutEvents) ? APP.giftOutEvents : [];
+      const inRangeGifts = gifts.filter(g => !g.d || (g.d >= data.range.from && g.d <= data.range.to));
+      const totalGiftKg = inRangeGifts.reduce((s, g) => s + (Number(g.k) || 0), 0);
+      if (totalGiftKg > 0) {
+        giftEl.innerHTML = '🎁 Gạo tặng khuyến mãi trong kỳ (đã tách riêng ở <code>Chi_Tiet_Don_Hang</code>): <b>' + totalGiftKg + ' kg</b> (' + inRangeGifts.length + ' lượt tặng)';
+        giftEl.classList.remove("hidden");
+      } else {
+        giftEl.classList.add("hidden");
+      }
+    }
+
     // 6. Lịch sử phiếu nhập / điều chỉnh kho
     const histEl = document.getElementById("invHistoryList");
     const cntEl = document.getElementById("invHistCount");
@@ -3761,7 +3783,7 @@
       showToast("✓ Đã lưu phiếu " + loaiPhieu + " lên Google Sheets!");
       initApp(CURRENT_PIN, { silent: true });
     } catch (err) {
-      alert("Lỗi lưu phiếu kho: " + err.message + (String(err.message).indexOf("Action không hợp lệ") !== -1 ? "\n\nVui lòng cập nhật Code_gs_v40.txt vào Google Apps Script và Deploy phiên bản mới." : ""));
+      alert("Lỗi lưu phiếu kho: " + err.message + (String(err.message).indexOf("Action không hợp lệ") !== -1 ? "\n\nVui lòng cập nhật Code_gs_v42.txt vào Google Apps Script và Deploy phiên bản mới." : ""));
     } finally {
       btn.disabled = false;
       btn.textContent = "💾 LƯU PHIẾU NHẬP KHO";
