@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="app-version" content="4.9.3">
+  <meta name="app-version" content="4.9.4">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
@@ -1503,7 +1503,7 @@
         <button type="button" class="btn-soft btn-amber-soft" style="justify-content:center;padding:10px" onclick="printPnlReport()">🖨️ In / Lưu PDF P&amp;L</button>
       </div>
       <div style="font-size:11px;color:var(--muted);margin-top:8px;line-height:1.4">
-        * Đơn giá vốn tự lấy theo cột <code>Gia_Von_1kg</code> trong tab <code>Danh_Muc_Gao</code> (Lúa Tôm 31.000đ/kg, Daklak 25.000đ/kg). Lợi nhuận gộp chưa trừ chi phí cố định (mặt bằng, điện nước, phí ship shop tự bù ngoài đơn nếu có).
+        * Đơn giá vốn tự lấy theo cột <code>Gia_Von_1kg</code> trong tab <code>Danh_Muc_Gao</code> (Lúa Tôm 30.000đ/kg, Daklak 24.000đ/kg). Lợi nhuận gộp chưa trừ chi phí cố định (mặt bằng, điện nước, phí ship shop tự bù ngoài đơn nếu có).
       </div>
     </div>
 
@@ -1580,7 +1580,7 @@
       <button class="btn-soft btn-reject" style="width:100%;justify-content:center;padding:11px" onclick="lockApp()">
         🔒 Khóa ứng dụng / Đổi phiên PIN
       </button>
-      <div style="text-align:center;font-size:11.5px;color:#8c8266;margin-top:10px">Gạo Ơi! Admin • Phiên bản v4.9.3 (PIN 6 số, Repo DEV/TEST &amp; P&amp;L)</div>
+      <div style="text-align:center;font-size:11.5px;color:#8c8266;margin-top:10px">Gạo Ơi! Admin • Phiên bản v4.9.4 (PIN 6 số, Giá vốn 30k/24k &amp; P&amp;L)</div>
     </div>
   </div>
 </div>
@@ -1737,7 +1737,7 @@
 <div id="toast" class="toast hidden"></div>
 
 <script>
-  const APP_BUILD_ID = "4.9.3";
+  const APP_BUILD_ID = "4.9.4";
   let WEB_APP_URL = (window.GAO_OI_WEB_APP_URL || "").trim();
   let IS_DEMO = !WEB_APP_URL || WEB_APP_URL.indexOf("http") !== 0;
   let LAST_UPDATE_CHECK_TS = 0;
@@ -1781,16 +1781,16 @@
 
   const DEMO_DATA = {
     products: [
-      { maGao: "ST25-LT-5KG",  tenGao: "Gạo ST25 Lúa Tôm", quyCach: "Bao 5kg",  donGia: 175000, soKg: 5,  giaVon1Kg: 31000, giaVonBao: 155000, hinhAnh: "img-luatom-5kg.jpg" },
-      { maGao: "ST25-LT-10KG", tenGao: "Gạo ST25 Lúa Tôm", quyCach: "Bao 10kg", donGia: 350000, soKg: 10, giaVon1Kg: 31000, giaVonBao: 310000, hinhAnh: "img-luatom-10kg.jpg" },
-      { maGao: "ST25-LT-20KG", tenGao: "Gạo ST25 Lúa Tôm", quyCach: "Bao 20kg", donGia: 700000, soKg: 20, giaVon1Kg: 31000, giaVonBao: 620000, hinhAnh: "img-luatom-20kg.jpg" },
-      { maGao: "ST25-DL-5KG",  tenGao: "Gạo ST25 Daklak",  quyCach: "Bao 5kg",  donGia: 145000, soKg: 5,  giaVon1Kg: 25000, giaVonBao: 125000, hinhAnh: "img-daklak-5kg.jpg" },
-      { maGao: "ST25-DL-10KG", tenGao: "Gạo ST25 Daklak",  quyCach: "Bao 10kg", donGia: 290000, soKg: 10, giaVon1Kg: 25000, giaVonBao: 250000, hinhAnh: "img-daklak-10kg.jpg" },
-      { maGao: "ST25-DL-20KG", tenGao: "Gạo ST25 Daklak",  quyCach: "Bao 20kg", donGia: 580000, soKg: 20, giaVon1Kg: 25000, giaVonBao: 500000, hinhAnh: "img-daklak-20kg.jpg" }
+      { maGao: "ST25-LT-5KG",  tenGao: "Gạo ST25 Lúa Tôm", quyCach: "Bao 5kg",  donGia: 175000, soKg: 5,  giaVon1Kg: 30000, giaVonBao: 150000, hinhAnh: "img-luatom-5kg.jpg" },
+      { maGao: "ST25-LT-10KG", tenGao: "Gạo ST25 Lúa Tôm", quyCach: "Bao 10kg", donGia: 350000, soKg: 10, giaVon1Kg: 30000, giaVonBao: 300000, hinhAnh: "img-luatom-10kg.jpg" },
+      { maGao: "ST25-LT-20KG", tenGao: "Gạo ST25 Lúa Tôm", quyCach: "Bao 20kg", donGia: 700000, soKg: 20, giaVon1Kg: 30000, giaVonBao: 600000, hinhAnh: "img-luatom-20kg.jpg" },
+      { maGao: "ST25-DL-5KG",  tenGao: "Gạo ST25 Daklak",  quyCach: "Bao 5kg",  donGia: 145000, soKg: 5,  giaVon1Kg: 24000, giaVonBao: 120000, hinhAnh: "img-daklak-5kg.jpg" },
+      { maGao: "ST25-DL-10KG", tenGao: "Gạo ST25 Daklak",  quyCach: "Bao 10kg", donGia: 290000, soKg: 10, giaVon1Kg: 24000, giaVonBao: 240000, hinhAnh: "img-daklak-10kg.jpg" },
+      { maGao: "ST25-DL-20KG", tenGao: "Gạo ST25 Daklak",  quyCach: "Bao 20kg", donGia: 580000, soKg: 20, giaVon1Kg: 24000, giaVonBao: 480000, hinhAnh: "img-daklak-20kg.jpg" }
     ],
     bulkProducts: [
-      { maGao: "ST25-LT-XA", tenGao: "Gạo ST25 Lúa Tôm (Xá)", quyCach: "Kg", donGia: 35000, soKg: 1, isBulk: true, giaVon1Kg: 31000, giaVonBao: 31000, hinhAnh: "img-luatom-20kg.jpg" },
-      { maGao: "ST25-DL-XA", tenGao: "Gạo ST25 Daklak (Xá)",  quyCach: "Kg", donGia: 29000, soKg: 1, isBulk: true, giaVon1Kg: 25000, giaVonBao: 25000, hinhAnh: "img-daklak-20kg.jpg" }
+      { maGao: "ST25-LT-XA", tenGao: "Gạo ST25 Lúa Tôm (Xá)", quyCach: "Kg", donGia: 35000, soKg: 1, isBulk: true, giaVon1Kg: 30000, giaVonBao: 30000, hinhAnh: "img-luatom-20kg.jpg" },
+      { maGao: "ST25-DL-XA", tenGao: "Gạo ST25 Daklak (Xá)",  quyCach: "Kg", donGia: 29000, soKg: 1, isBulk: true, giaVon1Kg: 24000, giaVonBao: 24000, hinhAnh: "img-daklak-20kg.jpg" }
     ],
     promos: [
       { maKM: "KM-NONE", tenCT: "Không áp dụng", loaiKM: "Không", giaTriGiam: 0, quaTang: "Không", dieuKien: "Mặc định", minKg: 0, minTien: 0, active: true, chiDonDau: false },
@@ -3585,8 +3585,8 @@
     if (bMatch && getProductCostPerKg(bMatch) > 0) return getProductCostPerKg(bMatch);
     const pMatch = (APP.products || []).find(x => getRiceFamilyKey(x.maGao, x.tenGao) === fam);
     if (pMatch && getProductCostPerKg(pMatch) > 0) return getProductCostPerKg(pMatch);
-    if (fam === "DL") return 25000;
-    if (fam === "LT") return 31000;
+    if (fam === "DL") return 24000;
+    if (fam === "LT") return 30000;
     return 0;
   }
 
@@ -4032,8 +4032,8 @@
   function getBulkProductsList() {
     if (Array.isArray(APP.bulkProducts) && APP.bulkProducts.length > 0) return APP.bulkProducts;
     return [
-      { maGao: "ST25-LT-XA", tenGao: "Gạo ST25 Lúa Tôm (Xá)", quyCach: "Kg", donGia: 35000, soKg: 1, isBulk: true, giaVon1Kg: 31000, giaVonBao: 31000 },
-      { maGao: "ST25-DL-XA", tenGao: "Gạo ST25 Daklak (Xá)",  quyCach: "Kg", donGia: 29000, soKg: 1, isBulk: true, giaVon1Kg: 25000, giaVonBao: 25000 }
+      { maGao: "ST25-LT-XA", tenGao: "Gạo ST25 Lúa Tôm (Xá)", quyCach: "Kg", donGia: 35000, soKg: 1, isBulk: true, giaVon1Kg: 30000, giaVonBao: 30000 },
+      { maGao: "ST25-DL-XA", tenGao: "Gạo ST25 Daklak (Xá)",  quyCach: "Kg", donGia: 29000, soKg: 1, isBulk: true, giaVon1Kg: 24000, giaVonBao: 24000 }
     ];
   }
 
